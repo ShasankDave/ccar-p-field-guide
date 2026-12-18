@@ -53,6 +53,21 @@ npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker
 
 Then ask Claude "what should I study next for CCAR-P?" The script also works without the skill: `python skills/ccar-p-tracker/scripts/tracker.py next`.
 
+## Add the architect skill
+
+```bash
+npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p
+```
+
+It designs, reviews and troubleshoots systems built on Claude, and writes architecture decision records. Try "review this agent design" or "write an ADR for this decision". Two scripts also work on their own:
+
+```bash
+python skills/ccar-p/scripts/calc.py task-cost --option "A=0.06,0.94" --option "B=0.15,0.98" --failure-cost 4
+python skills/ccar-p/scripts/adr.py new "Run the assistant as our own loop" --dir docs/adr
+```
+
+Its references are built from `content/` by `python build.py`, so edit the notes and not those files.
+
 ## Change something
 
 | To change | Edit | Then run |

@@ -16,6 +16,9 @@ import subprocess
 import sys
 import tokenize
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import architect  # noqa: E402
+
 ROOT = pathlib.Path(__file__).parent
 SOURCES = json.loads((ROOT / "content/sources.json").read_text())
 ORDER = list(SOURCES)
@@ -332,6 +335,9 @@ python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in do
 python recipes/run_all.py 3          # one domain</pre></div>
 <p>Two recipes (2.3 and 5.2) can also send their request to Claude. Install the <code>anthropic</code> package, set <code>ANTHROPIC_API_KEY</code> and add <code>--live</code>. That uses paid tokens.</p>
 <details class="more"><summary>All recipes</summary><div class="body"><table><thead><tr><th>No.</th><th>File</th><th>What you build</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
+<div class="sect"><h2>Work with the architect</h2><p>The <code>ccar-p</code> skill turns these notes into a working colleague. It designs and reviews systems built on Claude, does the arithmetic, and writes numbered decision records into your project.</p>
+<div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div>
+<p>Then ask Claude "review this agent design" or "write an ADR for this decision". It advises, and people decide.</p></div>
 <div class="sect"><h2>Track it with Claude</h2><p>The <code>ccar-p-tracker</code> skill is in the repository. It picks your next objective, runs the recipe before it marks it done, quizzes you one question at a time and keeps the score in <code>ccar-p-progress.json</code>.</p>
 <div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker</pre></div>
 <p>Then ask Claude "what should I study next for CCAR-P?" Without the skill, the script works alone:</p>
@@ -471,6 +477,7 @@ def build():
                  "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "asks": plain(o["asks"]), "recipe": f"recipes/{o['file']}",
                                  "question": plain(o["q"]), "answer": plain(o["a"])} for d in domains for o in d["objectives"]]}
     return {"docs/index.html": page, "docs/.nojekyll": "", "recipes/README.md": gallery(domains),
+            **architect.references(domains, architectures()[1], PATHS, (ROOT / "content/patterns.md").read_text(), SOURCES),
             "skills/ccar-p-tracker/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
 
 

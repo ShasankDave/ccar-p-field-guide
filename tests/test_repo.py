@@ -117,6 +117,47 @@ class Questions(unittest.TestCase):
         self.assertLess(longest / len(self.everything), 0.35, "the right answer is too often the longest")
 
 
+class Architect(unittest.TestCase):
+    skill = ROOT / "skills/ccar-p"
+
+    def run_it(self, name, *args, code=0):
+        done = subprocess.run([sys.executable, str(self.skill / "scripts" / name), *map(str, args)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, code, done.stdout + done.stderr)
+        return done.stdout
+
+    def test_skill_file(self):
+        text = (self.skill / "SKILL.md").read_text()
+        self.assertTrue(text.startswith("---\nname: ccar-p\n"))
+        self.assertLessEqual(len(re.search(r"^description: (.+)$", text, re.M)[1]), 1024)
+        for path in re.findall(r"`((?:references|assets)/[\w.-]+)`", text):
+            self.assertTrue((self.skill / path).exists(), path)
+        for path in (self.skill / "references").glob("*.md"):
+            self.assertIn(f"references/{path.name}", text)
+            self.assertNotRegex(path.read_text().partition("## Sources")[0], r"\b[Tt]he exam\b|[Tt]he guide", path.name)
+
+    def test_adr_from_new_to_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            first = self.run_it("adr.py", "new", "Run our own loop: yes/no?", "--dir", folder).strip()
+            self.assertTrue(first.endswith("0001-run-our-own-loop-yes-no.md"))
+            second = self.run_it("adr.py", "new", "Second", "--dir", folder).strip()
+            self.assertIn("0002-second", second)
+            self.assertIn("still say TODO", self.run_it("adr.py", "check", first, code=1))
+            example = (self.skill / "references/example-adr.md").read_text().partition("---\n\n")[2]
+            pathlib.Path(second).write_text(example)
+            self.assertIn("passes", self.run_it("adr.py", "check", second))
+            for old, new, finding in (("| Security lead |", "| |", "without an owner"), ("noise floor", "number", "no margin"), ("## Review", "## Later", "missing section: Review"),
+                                      ("We gain control", "Claude won't hallucinate. We gain control", "false certainty")):
+                pathlib.Path(second).write_text(example.replace(old, new))
+                self.assertIn(finding, self.run_it("adr.py", "check", second, code=1))
+            self.run_it("adr.py", "index", "--dir", folder)
+            self.assertIn("| 0002 |", (pathlib.Path(folder) / "README.md").read_text())
+
+    def test_calculator(self):
+        self.assertIn("inside the ceiling: B", self.run_it("calc.py", "task-cost", "--option", "A=0.06,0.94", "--option", "B=0.15,0.98", "--failure-cost", 4, "--ceiling", 0.2))
+        self.assertIn("0.1680", self.run_it("calc.py", "cache", "--prefix", 20000, "--tail", 200, "--requests", 50, "--price-in", 2, "--read", 0.05, "--write", 1.25))
+        self.assertIn("about 4 trials", self.run_it("calc.py", "noise", "--cases", 200, "--trials", 2, "--effect", 4))
+
+
 class Tracker(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
