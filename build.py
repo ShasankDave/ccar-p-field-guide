@@ -366,8 +366,8 @@ def build():
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
-{(ROOT / "site/style.css").read_text()}</style></head><body>
-<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Overview</span><span>Menu</span></button><div id="links">{nav}</div></div></nav>
+{(ROOT / "site/style.css").read_text()}{(ROOT / "shared/search.css").read_text()}</style></head><body>
+<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Overview</span><span>Menu</span></button><div id="links">{nav}</div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button></div></nav>
 <main>{plan_section(domains)}
 {week_section(domains)}
 {chr(10).join(domain_section(d) for d in domains)}
@@ -381,7 +381,9 @@ def build():
 <script>
 {(ROOT / "site/app.js").read_text()}</script>
 <script>
-{(ROOT / "site/practice.js").read_text()}</script></body></html>
+{(ROOT / "site/practice.js").read_text()}</script>
+<script>window.SEARCH = {{name:"the exam guide",other:{{name:"the AI architecture hub",href:"hub/index.html"}},tries:["prompt caching","3.8","hooks"],sets:[["Objective",".obj","h2"],["Foundations","#foundations .pair","h3"],["Pattern","#patterns .pair","h3"],["Exam fact","#plan .facts div","dt"],["Study day","#week .day","summary b"],["Help",".sect:not(#mock .sect):not(#lab details *)","h2"],["Source","#sources .src li","a"]]}};
+{(ROOT / "shared/search.js").read_text()}</script></body></html>
 """
     reference = {"exam": "CCAR-P", "guide": "1.1", "domains": [{"id": d["id"], "title": plain(d["title"]), "weight": d["weight"]} for d in domains],
                  "week": json.loads((ROOT / "content/week.json").read_text()),

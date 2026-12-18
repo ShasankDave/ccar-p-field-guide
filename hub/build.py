@@ -168,9 +168,9 @@ def page():
 <meta name="description" content="Architecture decisions for AI systems that hold for any model: from workflow or agent through evals, retrieval and security to tuning. With Pareto charts and decision records.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-{(HERE / "site/style.css").read_text()}</style></head><body>
-<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Start</span><span>Menu</span></button><div id="links">{nav}</div><a class="exam" href="../index.html">CCAR-P<span> exam guide</span></a></div></nav>
-<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Choose the architecture.<br>Then prove it.</h1><p>Ten areas of an AI system, for any model. Each one has the decisions to make, an experiment that shows the trade-off and a decision record you can copy.</p></div>
+{(HERE / "site/style.css").read_text()}{(HERE.parent / "shared/search.css").read_text()}</style></head><body>
+<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Start</span><span>Menu</span></button><div id="links">{nav}</div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button><a class="exam" href="../index.html">CCAR-P<span> exam guide</span></a></div></nav>
+<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Choose the architecture.<br>Then prove it.</h1><p>Ten areas of an AI system, for any model. Each one has the decisions to make, an experiment that shows the trade-off and a decision record you can copy.</p><button type="button" class="big" data-search aria-haspopup="dialog"><span>Search decisions and records</span></button></div>
 <div class="two"><div><h2>Work in this order</h2><ol class="steps">{steps}</ol></div>
 <div><h2>Or start from what's wrong</h2><ul class="sym">{sym}</ul></div></div>
 <div class="read"><h2>How to read the charts</h2><p>Each dot is a design. The red line joins the ones that no other design beats on both axes: the Pareto frontier. Anything off the line costs you something for nothing. Where to stand on the line is your decision, and it depends on your limits.</p>
@@ -192,7 +192,9 @@ def page():
 <p class="read">The retrieval experiment uses documentation chunks and questions from anthropics/claude-cookbooks, under the MIT licence. The digits come with scikit-learn.</p></div></section></main>
 <script type="application/json" id="data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script>
-{(HERE / "site/app.js").read_text()}</script></body></html>
+{(HERE / "site/app.js").read_text()}</script>
+<script>window.SEARCH = {{name:"the hub",other:{{name:"the CCAR-P exam guide",href:"../index.html"}},tries:["idempotency","forgets","canary"],sets:[["Area",".steps li","b"],["Problem",".sym li","span"],["Experiment",".lab","h2"],["Decision",".dec","h3"],["Best practice",".do:not(.wide) tbody tr","td"],["Decision record",".sheet:not(.draft)","header h3"],["Audit rule",".wide tbody tr","td"],["Source","#sources .src li","a"]]}};
+{(HERE.parent / "shared/search.js").read_text()}</script></body></html>
 """
 
 

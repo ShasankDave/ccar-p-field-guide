@@ -43,6 +43,12 @@ class Hub(unittest.TestCase):
             self.assertNotIn("{{", r["text"])
             self.assertEqual(re.findall(r"^## (.+)$", r["text"], re.M), ["Context", "What matters", "Options", "Decision", "Consequences", "How we'll check", "Evidence to keep", "Revisit when"])
 
+    def test_both_sites_have_search(self):
+        for page in (hub.page(), (HUB.parent / "docs/index.html").read_text()):
+            self.assertIn("data-search", page)
+            self.assertIn("window.SEARCH = {", page)
+            self.assertIn((HUB.parent / "shared/search.js").read_text(), page)
+
     def test_page_links(self):
         page = hub.page()
         ids = set(re.findall(r'id="([^"]+)"', page))

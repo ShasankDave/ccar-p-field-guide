@@ -1,6 +1,6 @@
 /* The Hybrid Layer, October 2026 brand: a dark ground with one red light source.
    Decision records are the only pale thing on the page, like paper on a dark desk. */
-:root{color-scheme:dark;--obsidian:#0b0a0c;--oxide:#52110d;--forge:#96271a;--ember:#c4452e;--bone:#ede9e4;--ash:#9a8b88;--line:#332b2b;--raised:#171316;--soft:#c4bab5;
+:root{color-scheme:dark;--s-bg:#0b0a0c;--s-ink:#ede9e4;--s-soft:#c4bab5;--s-edge:#9a8b88;--s-line:#332b2b;--s-plane:#1d1719;--s-mark:#c4452e;--obsidian:#0b0a0c;--oxide:#52110d;--forge:#96271a;--ember:#c4452e;--bone:#ede9e4;--ash:#9a8b88;--line:#332b2b;--raised:#171316;--soft:#c4bab5;
 --sans:Archivo,'Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;overflow-x:clip}main{overflow-x:clip}
 body{margin:0;background:var(--obsidian);color:var(--bone);font:17px/1.55 var(--sans);overflow-x:clip}
@@ -52,3 +52,5 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 #links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:var(--obsidian);border-block:1px solid var(--ash);padding:6px 0;max-height:calc(100dvh - 56px);overflow-y:auto}#menu[aria-expanded=true]~#links{display:block}#links a{display:block;padding:12px 28px}#links a[aria-current]{box-shadow:inset 5px 0 var(--ember)}}
 @media(max-width:700px){.wrap,nav.top .wrap{padding:0 20px}#links a,#sub a{padding-inline:20px!important}.near{grid-template-columns:1fr}.near a:last-child{grid-column:1}.decs,.src{grid-template-columns:minmax(0,1fr)}.spark{width:96px}.sheet{margin-inline:-20px}.log i{display:none}h2{margin-top:56px}}
 @media(prefers-reduced-motion:no-preference){.pt{transition:opacity .2s}}
+.big{min-height:58px!important;width:min(460px,100%);margin-top:34px;font-size:17px!important;background:#0b0a0ccc!important;color:var(--bone)!important}
+@media(max-width:760px){nav.top [data-search]{order:3;min-height:38px;width:42px;padding:0 13px}nav.top [data-search] span{display:none}nav.top [data-search]::after{left:24px}}
