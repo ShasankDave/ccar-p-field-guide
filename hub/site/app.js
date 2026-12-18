@@ -4,23 +4,15 @@ const fmt = v => Math.abs(v) >= 1000 || Number.isInteger(v) ? Math.round(v).toLo
 const el = (tag, attrs = {}, ...kids) => { const n = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k === 'onclick' ? n.addEventListener('click', v) : n.setAttribute(k, v); n.append(...kids); return n; };
 
 /* sections and menu */
-const fold = keep => ['#menu', '#areas'].forEach(b => { if (b !== keep) $(b).setAttribute('aria-expanded', 'false'); });
 function route() {
   const id = location.hash.slice(1) || 'start', target = document.getElementById(id), view = target?.closest('main>section') || $('#start');
   $$('main>section').forEach(s => s.classList.toggle('on', s === view));
   $$('#links a').forEach(a => a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#here').textContent = $('#links [aria-current]').textContent;
-  $('#areas').classList.toggle('in', view.id in DATA.labs);
-  fold();
+  if (view.matches('.lesson')) $('#links a').setAttribute('aria-current', 'page'); else if (!$('#links [aria-current]')) $('#links a:last-child').setAttribute('aria-current', 'page');
   if (target && target !== view) target.scrollIntoView(); else scrollTo(0, 0);
   if (DATA.labs[view.id]) draw(view.id);
 }
-addEventListener('click', e => {
-  const b = e.target.closest('#menu, #areas');
-  if (b) { fold('#' + b.id); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); }
-  else if (!e.target.closest('#links') || e.target.closest('#links a')) fold();
-});
-addEventListener('keydown', e => { const open = e.key === 'Escape' && $('nav.top [aria-expanded=true]'); if (open) { fold(); open.focus(); } });
+$$('.fold').forEach(d => d.addEventListener('toggle', () => { const lab = $('[data-lab]', d); if (d.open && lab) draw(lab.dataset.lab); }));
 
 /* Pareto explorer */
 const state = {};

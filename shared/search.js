@@ -104,7 +104,7 @@
     const move = () => {
       for (let p = d.el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
       d.el.scrollIntoView({ block: d.el.offsetHeight > innerHeight * .6 ? 'start' : 'center' });
-      d.el.classList.add('s-hit'); setTimeout(() => d.el.classList.remove('s-hit'), 2200);
+      if (d.el !== d.section) d.el.classList.add('s-hit'); setTimeout(() => d.el.classList.remove('s-hit'), 2200);
       d.el.tabIndex = -1; d.el.focus({ preventScroll: true });
     };
     const hash = '#' + (d.el.id || d.section.id);

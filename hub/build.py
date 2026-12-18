@@ -17,13 +17,7 @@ HERE = pathlib.Path(__file__).parent
 ORDER = ["flow", "evals", "models", "context", "rag", "tools", "mcp", "security", "ops", "tuning"]
 RESULTS = json.loads((HERE / "labs/results.json").read_text())
 SOURCES = json.loads((HERE / "content/sources.json").read_text())
-SYMPTOMS = [
-    ("It's slow, and nobody can say why it took a step", "flow"),
-    ("We can't tell if the new version is better", "evals"), ("A vendor is retiring our model", "models"), ("It forgets things in long conversations", "context"),
-    ("The bill grows faster than the traffic", "context"), ("Answers are out of date or made up", "rag"),
-    ("It did something twice, or something it shouldn't", "tools"), ("It picks the wrong tool", "mcp"),
-    ("It reads files or email from strangers", "security"), ("Customers find the problems before we do", "ops"),
-    ("The prompt is long and parts of it get ignored", "context"), ("One narrow task runs at huge volume on a big model", "tuning")]
+LESSONS = json.loads((HERE / "content/lessons.json").read_text())
 
 
 def fmt(v):
@@ -62,20 +56,6 @@ def parse(key):
         else:
             area["decisions"].append({"title": title, **dict(re.findall(r"^(Choose|Switch|Avoid|Evidence): (.+)$", body, re.M))})
     return area
-
-
-def spark(key):
-    """A small frontier for the home page."""
-    r = RESULTS[key]
-    (xk, x), (yk, y) = list(r["metrics"].items())[:2]
-    import math
-    f = (lambda v: math.log10(max(v, 1))) if len(x) > 2 else (lambda v: v)
-    xs, ys = [f(o["m"][xk]) for o in r["options"]], [o["m"][yk] for o in r["options"]]
-    at = lambda v, lo, hi, size: 6 + (v - lo) / ((hi - lo) or 1) * (size - 12)
-    pts = [(at(a, min(xs), max(xs), 150), 70 - at(b, min(ys), max(ys), 70), o["front"]) for a, b, o in zip(xs, ys, r["options"])]
-    line = " ".join(f"{a:.1f},{b:.1f}" for a, b, front in sorted(pts) if front)
-    dots = "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{3 if front else 2}" class="{"f" if front else "d"}"/>' for a, b, front in pts)
-    return f'<svg viewBox="0 0 150 70" class="spark" aria-hidden="true"><polyline points="{line}"/>{dots}</svg>'
 
 
 def table(r):
@@ -158,14 +138,14 @@ def designer():
 def section(a, adr):
     ds = "".join(f"""<article class="dec"><h3>{inline(d['title'])}</h3><dl><dt>Choose</dt><dd class="main">{inline(d['Choose'])}</dd><dt>Exceptions</dt><dd>{inline(d['Switch'])}</dd><dt>Avoid</dt><dd>{inline(d['Avoid'])}</dd><dt>Keep as evidence</dt><dd>{inline(d['Evidence'])}</dd></dl></article>""" for d in a["decisions"])
     ps = "".join(f"<tr><td>{inline(x)}</td><td>{inline(y)}</td></tr>" for x, y in a["practices"])
-    return f"""<section id="{a['id']}"><div class="wrap"><header><p class="ask">{inline(a['question'])}</p><h1>{a['title']}</h1><p class="stance">{inline(a['stance'])}</p></header>
+    return f"""<section id="{a['id']}"><div class="wrap"><header><a class="up" href="#lesson-{a["id"]}">Back to the lesson</a><p class="ask">{inline(a['question'])}</p><h1>{a['title']}</h1><p class="stance">{inline(a['stance'])}</p></header>
 {blueprint(a)}
 {BREAK_EVEN if a['id'] == 'tuning' else ''}
 <h2>Decisions</h2><div class="decs">{ds}</div>
-{explorer(a)}
-<h2>Best practices</h2><table class="do"><thead><tr><th>Do</th><th>Instead of</th></tr></thead><tbody>{ps}</tbody></table>
-<h2>What changes between models</h2><p class="read">{inline(a['portable'])}</p>
-<h2>Example decision record</h2>{sheet(adr)}
+<details class="fold"><summary>The experiment behind it</summary>{explorer(a)}</details>
+<details class="fold"><summary>Best practices</summary><table class="do"><thead><tr><th>Do</th><th>Instead of</th></tr></thead><tbody>{ps}</tbody></table></details>
+<details class="fold"><summary>What changes between models</summary><p class="read">{inline(a['portable'])}</p></details>
+<details class="fold"><summary>Example decision record</summary>{sheet(adr)}</details>
 <h2>Read further</h2><ul class="src">{"".join(f"<li>{link(k)}<span>{html.escape(SOURCES[k][2])}</span></li>" for k in a['sources'])}</ul>{step(a['id'])}</div></section>"""
 
 
@@ -205,33 +185,61 @@ def sheet(r):
     return f"""<article class="sheet"><header><span>ADR {r['n']}</span><h3>{html.escape(r['title'])}</h3><p>Example, for a made-up payment company. 18 December 2026.</p></header>{"".join(out)}<p class="btns"><button type="button" data-md="{r['n']}">Copy as Markdown</button></p></article>"""
 
 
-def tabs(areas):
-    return "".join(f'<a href="#{a["id"]}">{n}. {a["nav"]}</a>' for n, a in enumerate(areas, 1))
+def lesson(n, l):
+    esc = lambda t: html.escape(t, quote=False)
+    q = l["quiz"]
+    turn = (n * 2 + 1) % 3  # the right answer is first in the file, so move it around
+    options = [(t, i == 0) for i, t in enumerate(q["options"])]
+    options = options[-turn:] + options[:-turn] if turn else options
+    answers = "".join(f'<li><button type="button"{" data-right" if ok else ""}>{esc(t)}</button></li>' for t, ok in options)
+    after = LESSONS[n] if n < len(LESSONS) else None
+    go = f'<a class="cta" href="#lesson-{after["id"]}">Next: {esc(after["title"])}</a>' if after else '<a class="cta" href="#patterns">See all the patterns</a>'
+    return f"""<section id="lesson-{l['id']}" class="lesson" data-lesson="{l['id']}"><div class="wrap">
+<p class="count">Lesson {n} of {len(LESSONS)}</p><h1>{esc(l['title'])}</h1><p class="story">{esc(l['story'])}</p>
+<div class="tabs" role="group" aria-label="Steps of the lesson"><button type="button" data-phase="run" aria-pressed="true">Run it</button><button type="button" data-phase="brk" aria-pressed="false">Break it</button><button type="button" data-phase="fix" aria-pressed="false">Fix it</button></div>
+<div class="stage" role="group" aria-label="Diagram. Each step is told in the text below it."></div>
+<p class="tell" aria-live="polite"></p>
+<div class="controls"><button type="button" data-do="back">Back</button><button type="button" data-do="play">Play</button><button type="button" data-do="next">Next step</button><span class="dots" aria-hidden="true"></span></div>
+<button type="button" class="cta on-go" hidden></button>
+<div class="cards"><div class="anti" hidden><p>Antipattern</p><h2>{esc(l['anti'][0])}</h2><p>{esc(l['anti'][1])}</p></div>
+<div class="pat" hidden><p>Pattern</p><h2>{esc(l['pattern'][0])}</h2><p>{esc(l['pattern'][1])}</p><dl><dt>Use it when</dt><dd>{esc(l['use'])}</dd><dt>Skip it when</dt><dd>{esc(l['skip'])}</dd></dl></div></div>
+<div class="quiz" hidden><h2>{esc(q['q'])}</h2><ul>{answers}</ul><p class="why" role="status" hidden></p></div>
+<p class="after" hidden>{go}<a href="#{l['id']}">Code and details</a></p></div></section>"""
+
+
+def patterns_page():
+    esc = lambda t: html.escape(t, quote=False)
+    row = lambda a, b, c, d, href="": f'<li class="pp"><div class="no"><b>{esc(a)}</b><p>{esc(b)}</p></div><div class="yes"><b>{esc(c)}</b><p>{esc(d)}</p></div></li>'
+    out = "".join(f'<h2><a href="#lesson-{l["id"]}">{esc(l["title"])}</a></h2><ul>{row(*l["anti"], *l["pattern"])}{row(*l["more"])}</ul>' for l in LESSONS)
+    return f"""<section id="patterns"><div class="wrap"><header><h1>Patterns and antipatterns</h1><p class="stance">Twenty pairs: a design that looks fine until it breaks, and what to build instead.</p></header>{out}</div></section>"""
 
 
 def page():
     areas, adrs = [parse(k) for k in ORDER], records()
     by = {a["id"]: a for a in areas}
-    steps = "".join(f'<li><a href="#{a["id"]}"><div><b>{a["title"]}</b><span>{inline(a["question"])}</span></div>{spark(a["id"])}</a></li>' for a in areas)
-    sym = "".join(f'<li><a href="#{k}"><span>{html.escape(t)}</span><b>{by[k]["title"]}</b></a></li>' for t, k in SYMPTOMS)
     tab = lambda items: "".join(f'<a href="#{k}">{t}</a>' for k, t in items)
-    nav = tab([("start", "Start")]) + f'<div class="drop"><button type="button" id="areas" aria-expanded="false" aria-controls="sub">Areas</button><div id="sub">{tabs(areas)}</div></div>' + tab([("adr", "Decision records"), ("sources", "Sources")])
+    nav = tab([("start", "Lessons"), ("patterns", "Patterns"), ("more", "Reference")])
+    path = "".join(f'<li data-id="{l["id"]}"><a href="#lesson-{l["id"]}"><i>{n}</i><span class="no">{html.escape(l["anti"][0])}</span><span class="yes">{html.escape(l["pattern"][0])}</span></a></li>' for n, l in enumerate(LESSONS, 1))
     log = "".join(f'<li><a href="#{k}"><span>{r["n"]}</span><b>{html.escape(r["title"])}</b><i>{by[k]["title"]}</i></a></li>' for k, r in sorted(adrs.items(), key=lambda x: x[1]["n"]))
     data = {"labs": RESULTS, "adrs": {r["n"]: r["text"] for r in adrs.values()},
             "areas": {a["id"]: {"pick": a["pick"], "title": a["title"], "evidence": [plain(d["Evidence"]) for d in a["decisions"]], "kind": a["kind"], "limits": plain(a["limits"])} for a in areas}}
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI architecture hub</title>
-<meta name="description" content="Architecture decisions for AI systems that hold for any model: from workflow or agent through evals, retrieval and security to tuning. With Pareto charts and decision records.">
+<meta name="description" content="Ten short lessons on patterns and antipatterns in AI system design. Run a design, break it and fix it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 {(HERE / "site/style.css").read_text()}{(HERE.parent / "shared/search.css").read_text()}</style></head><body>
-<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Start</span><span>Menu</span></button><div id="links">{nav}</div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button><a class="exam" href="../index.html">CCAR-P<span> exam guide</span></a></div></nav>
-<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Change the architecture.<br>Watch the bill.</h1><p>Pick a system and switch its parts. You see what each choice costs, what still goes wrong and which of thousands of designs would be better.</p></div>
-{designer()}
-<h2 class="learn">Learn each part</h2><button type="button" class="big" data-search aria-haspopup="dialog"><span>Search decisions and records</span></button><div class="two"><div><h2>Work in this order</h2><ol class="steps">{steps}</ol></div>
-<div><h2>Or start from what's wrong</h2><ul class="sym">{sym}</ul></div></div>
-<div class="read"><h2>About the figures</h2><p>Each part below has a small experiment in the repository. Some measure real data and some simulate a process. Each chart says which, and what it can't tell you. Replace them with your own before you spend money on them.</p>
-<p>Part of the <a href="../index.html">CCAR-P field guide</a>, by The Hybrid Layer. The exam notes there use only official Anthropic sources. This hub also draws on other vendors, papers and standards.</p></div></div></section>
+<nav class="top" aria-label="Sections"><div class="wrap"><div id="links">{nav}</div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button><a class="exam" href="../index.html">CCAR-P<span> exam guide</span></a></div></nav>
+<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Ten ways AI systems break.</h1><p>And the pattern that fixes each one. Short lessons: run a design, break it, fix it.</p><a class="cta" id="begin" href="#lesson-{LESSONS[0]["id"]}">Start the first lesson</a></div>
+<div class="heads" aria-hidden="true"><span>Antipattern</span><span>Pattern</span></div><ol class="path">{path}</ol></div></section>
+{"".join(lesson(n, l) for n, l in enumerate(LESSONS, 1))}
+{patterns_page()}
+<section id="more"><div class="wrap"><header><h1>Reference</h1><p class="stance">For when you build it: the same ten topics with code, starting values, decisions and sources.</p></header>
+<ol class="ref">{"".join(f'<li><a href="#{a["id"]}">{a["title"]}</a></li>' for a in areas)}</ol>
+<h2>Tools</h2><ul class="ref"><li><a href="#design">System designer</a><span>Switch the parts of a system and see cost and failures change</span></li><li><a href="#adr">Decision records</a><span>Ten examples, and a blank one to fill in</span></li><li><a href="#sources">Sources</a><span>Papers, standards and vendor documentation</span></li></ul>
+<p class="read quiet">Part of the <a href="../index.html">CCAR-P field guide</a>, by The Hybrid Layer. The systems in the lessons are made up, and their figures are examples.</p></div></section>
+<section id="design"><div class="wrap"><header><a class="up" href="#more">Reference</a><h1>System designer</h1><p class="stance">Pick a system and switch its parts. You see what each choice costs and what still goes wrong.</p></header>
+{designer()}</div></section>
 {"".join(section(a, adrs[a["id"]]) for a in areas)}
 <section id="adr"><div class="wrap"><header><h1>Decision records</h1><p class="stance">A record says what you chose, what you turned down and what would change your mind. Write it while the choice is fresh, on one page.</p></header>
 <h2>Write yours</h2><p class="read">Press "Write the decision record" in the system designer, or "Start a decision record" under any experiment. It arrives here with the numbers filled in. The text in square brackets is for you.</p>
@@ -246,13 +254,15 @@ def page():
 <p class="read">The high-risk duties under the AI Act were due in August 2026 and now start on 2 December 2027 for stand-alone systems. Source: {link("omnibus")}. Whether your system is in scope is a legal question. This isn't legal advice.</p></div></section>
 <section id="sources"><div class="wrap"><header><h1>Sources</h1><p class="stance">Read in December 2026. Products and prices move fast, so open the link before you rely on a detail.</p></header><ol class="src all">{"".join(f"<li>{link(k)}<span>{html.escape(s[2])}</span></li>" for k, s in SOURCES.items())}</ol>
 <p class="read">The retrieval experiment uses documentation chunks and questions from anthropics/claude-cookbooks, under the MIT licence. The digits come with scikit-learn.</p></div></section></main>
+<script type="application/json" id="lessons">{json.dumps(LESSONS, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")}</script>
 <script type="application/json" id="data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script>
-{(HERE / "site/app.js").read_text()}</script>
+{(HERE / "site/app.js").read_text()}
+{(HERE / "site/lessons.js").read_text()}</script>
 <script>
 {(HERE / "site/engine.js").read_text()}
 {(HERE / "site/designer.js").read_text()}</script>
-<script>window.SEARCH = {{name:"the hub",other:{{name:"the CCAR-P exam guide",href:"../index.html"}},tries:["idempotency","forgets","canary"],sets:[["Area",".steps li","b"],["Problem",".sym li","span"],["Experiment",".lab","h2"],["Blueprint",".blue","h2"],["Decision",".dec","h3"],["Best practice",".do:not(.wide) tbody tr","td"],["Decision record",".sheet:not(.draft)","header h3"],["Audit rule",".wide tbody tr","td"],["Source","#sources .src li","a"]]}};
+<script>window.SEARCH = {{name:"the hub",other:{{name:"the CCAR-P exam guide",href:"../index.html"}},tries:["pays twice","forgets","toolbox"],sets:[["Lesson",".lesson","h1"],["Pattern",".pp",".yes b"],["Antipattern",".pp",".no b"],["Experiment",".lab","h2"],["Blueprint",".blue","h2"],["Decision",".dec","h3"],["Best practice",".do:not(.wide) tbody tr","td"],["Decision record",".sheet:not(.draft)","header h3"],["Audit rule",".wide tbody tr","td"],["Source","#sources .src li","a"]]}};
 {(HERE.parent / "shared/search.js").read_text()}</script></body></html>
 """
 
