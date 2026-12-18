@@ -321,7 +321,8 @@ def plan_section(domains):
     return f"""<section id="plan" class="on"><div class="wrap"><div class="hero"><div><h1>CCAR-P field guide</h1>
 <p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
 <p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p>
-<p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p></div>
+<p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p>
+<p>Beyond the exam: the <a href="hub/index.html">AI architecture hub</a> covers design decisions for any model, with Pareto charts and decision records.</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
@@ -358,7 +359,8 @@ def build():
 
     nav = (tabs([("plan", "Overview"), ("week", "7-day plan")])
            + f'<div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub">{tabs((k, f"{k[1]}. {SHORT[k]}") for k in WEIGHTS)}</div></div>'
-           + tabs([("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
+           + tabs([("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")])
+           + '<a href="hub/index.html">AI architecture hub</a>')
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">

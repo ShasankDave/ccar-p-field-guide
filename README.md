@@ -14,6 +14,19 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 
 > This is an independent study guide. It isn't affiliated with or endorsed by Anthropic and contains no exam questions.
 
+## AI architecture hub
+
+A second site in `hub/`, for any model: https://shasankdave.github.io/ccar-p-field-guide/hub/
+
+Six areas (evals, context, RAG, tool calls, MCP and Skills, tuning). Each has four decisions, an experiment with a Pareto chart and an example decision record. Unlike the exam notes, it also uses papers, standards and other vendors.
+
+```
+python hub/labs/run.py    # run the experiments (pip install numpy scikit-learn)
+python hub/build.py       # write docs/hub/ and hub/adr/
+```
+
+Text pulls its numbers from `hub/labs/results.json`, so a changed experiment changes the page.
+
 ## Weights
 
 | Domain | v1.0 | v1.1 |

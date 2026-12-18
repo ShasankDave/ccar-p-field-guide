@@ -30,7 +30,7 @@ nav.top{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(-
 .drop{position:relative}#sub{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--bg);border:2px solid var(--ink);padding:6px 0}#domains[aria-expanded=true]+#sub{display:block}
 #sub a{display:block;padding:10px 16px}#sub a:hover{background:var(--plane)}#sub a[aria-current]{box-shadow:inset 5px 0 var(--ink)}
 #menu{display:none}
-@media(max-width:780px){nav.top .wrap{padding:0}#menu{display:flex;align-items:center;width:100%;min-height:52px;padding:0 24px;border:0;font-weight:600}#menu:hover{background:none}#here{margin-right:auto}#menu span+span{font-weight:400}
+@media(max-width:940px){nav.top .wrap{padding:0}#menu{display:flex;align-items:center;width:100%;min-height:52px;padding:0 24px;border:0;font-weight:600}#menu:hover{background:none}#here{margin-right:auto}#menu span+span{font-weight:400}
 #links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:4px 0 12px;background:var(--bg);border-block:2px solid var(--ink);max-height:calc(100dvh - 54px);overflow-y:auto}#menu[aria-expanded=true]+#links{display:block}
 #links a,#sub a{display:block;padding:11px 24px}#links a[aria-current]{box-shadow:inset 5px 0 var(--ink)}#domains{display:none}#sub{display:block;position:static;border:0;padding:0}}
 main>section{display:none;padding:44px 0 88px}main>section.on{display:block}
