@@ -28,7 +28,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-## Retrieval dataset in the architecture hub
-
-`hub/labs/data/docs.json` holds documentation chunks, summaries and questions from [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) (`capabilities/retrieval_augmented_generation`), MIT License, Copyright (c) 2023 Anthropic.

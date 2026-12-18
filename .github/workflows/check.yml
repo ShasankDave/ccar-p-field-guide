@@ -12,10 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: python recipes/run_all.py
-      - run: node --test figures/machine/model.test.mjs tests/engine.test.mjs
+      - run: node --test figures/machine/model.test.mjs
       - run: node figures/src/build.mjs && node figures/machine/build.mjs
       - run: python build.py --check
-      - run: python hub/build.py --check
-      - run: pip install numpy==2.5.3 scikit-learn==1.9.1 && python hub/labs/run.py --check
       - run: python -m unittest discover tests
       - run: git diff --exit-code

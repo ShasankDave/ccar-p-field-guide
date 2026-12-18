@@ -1,5 +1,5 @@
-/* Search for both sites. It reads the page itself, so there is no index to keep up to date.
-   window.SEARCH = { name, other: { name, href }, sets: [[kind, selector, title selector], ...] } */
+/* Search. It reads the page itself, so there is no index to keep up to date.
+   window.SEARCH = { name, sets: [[kind, selector, title selector], ...] } */
 (() => {
   const C = window.SEARCH, $ = (s, n = document) => n.querySelector(s), make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const clean = s => s.replace(/\s+/g, ' ').trim(), fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -23,7 +23,7 @@
       const head = title ? $(title, el) : el, section = el.closest('main>section'), page = $('h1', section);
       if (!head) continue;
       const name = text(head, 'small'), body = text(el, 'details details, .ticks');
-      docs.push({ el, section, kind, name: kind === 'Experiment' ? 'Experiment: ' + text(page) : name, body, where: page && !['Area', 'Problem'].includes(kind) ? text(page) : '', low: ' ' + words(body).join(' '), lowName: ' ' + words(name).join(' '), n: docs.length });
+      docs.push({ el, section, kind, name, body, where: page ? text(page) : '', low: ' ' + words(body).join(' '), lowName: ' ' + words(name).join(' '), n: docs.length });
     }
   }
   /* one wrong, missing, extra or swapped letter */
@@ -75,10 +75,10 @@
 
   const input = make('input', { type: 'search', id: 'find', placeholder: 'Search ' + C.name, autocomplete: 'off', spellcheck: false });
   input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'found'); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-label', 'Search ' + C.name);
-  const status = make('p', { className: 's-status' }), list = make('ul', { id: 'found' }), other = make('a', { className: 's-other', href: C.other.href });
+  const status = make('p', { className: 's-status' }), list = make('ul', { id: 'found' });
   status.setAttribute('role', 'status'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
   const close = make('button', { type: 'button', textContent: 'Close' });
-  const box = make('dialog', { className: 'search' }, make('div', { className: 's-top' }, input, close), status, list, other);
+  const box = make('dialog', { className: 'search' }, make('div', { className: 's-top' }, input, close), status, list);
   box.setAttribute('aria-label', 'Search'); document.body.append(box);
 
   function pick(i) {
@@ -88,11 +88,9 @@
   function show() {
     const q = input.value.trim(), { hits, terms, fixed, loose } = find(q);
     shown = hits.slice(0, 30).map(h => h.d); list.replaceChildren(); at = -1;
-    other.textContent = q ? `Search ${C.other.name} for "${q}"` : `Search ${C.other.name}`;
-    other.href = C.other.href + (q ? '?q=' + encodeURIComponent(q) : '');
     status.textContent = !q ? 'Type a word, a tool or a problem. Try "' + C.tries.join('", "') + '".' : !hits.length ? `Nothing here for "${q}". Try fewer or simpler words.` : (fixed ? `Showing "${fixed}". ` : loose ? 'No exact match. These come closest. ' : '') + (hits.length > 30 ? `Best 30 of ${hits.length} results.` : `${hits.length} result${hits.length === 1 ? '' : 's'}.`);
     shown.forEach((d, i) => {
-      const li = make('li', { id: 'r' + i }, make('b', {}, marked(d.name, terms)), make('span', { className: 's-where', textContent: !d.where || d.kind === 'Experiment' || d.kind === 'Source' || d.name.startsWith(d.where) ? d.kind : `${d.where}, ${d.kind.toLowerCase()}` }), make('span', { className: 's-text' }, marked(snippet(d, terms), terms)));
+      const li = make('li', { id: 'r' + i }, make('b', {}, marked(d.name, terms)), make('span', { className: 's-where', textContent: !d.where || d.kind === 'Source' || d.name.startsWith(d.where) ? d.kind : `${d.where}, ${d.kind.toLowerCase()}` }), make('span', { className: 's-text' }, marked(snippet(d, terms), terms)));
       li.setAttribute('role', 'option'); li.addEventListener('click', () => go(d)); list.append(li);
     });
     if (shown.length) pick(0);

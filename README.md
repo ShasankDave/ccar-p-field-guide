@@ -14,21 +14,6 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 
 > This is an independent study guide. It isn't affiliated with or endorsed by Anthropic and contains no exam questions.
 
-## AI architecture hub
-
-A second site in `hub/`, for any model: https://shasankdave.github.io/ccar-p-field-guide/hub/
-
-Ten short lessons on patterns and antipatterns in AI system design. Each one has a diagram that you run, break and fix, and one question. The lessons are data in `hub/content/lessons.json`: boxes, steps and the text for each step.
-
-Behind them, under Reference: code and starting values for each topic (`hub/blueprints/`, `hub/content/`), experiments (`hub/labs/`), a system designer (`hub/site/engine.js`) and example decision records. Unlike the exam notes, the hub also uses papers, standards and other vendors.
-
-```
-python hub/labs/run.py    # run the experiments (pip install numpy scikit-learn)
-python hub/build.py       # write docs/hub/ and hub/adr/
-```
-
-Text pulls its numbers from `hub/labs/results.json`, so a changed experiment changes the page.
-
 ## Weights
 
 | Domain | v1.0 | v1.1 |

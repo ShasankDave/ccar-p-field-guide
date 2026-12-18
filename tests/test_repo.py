@@ -39,6 +39,11 @@ class Content(unittest.TestCase):
             self.assertIn(shown, page, path.name)
             self.assertEqual(html.unescape(re.sub(r"</?span[^>]*>", "", shown)), path.read_text().rstrip(), path.name)
 
+    def test_page_has_search(self):
+        page = (ROOT / "docs/index.html").read_text()
+        self.assertIn("data-search", page)
+        self.assertIn((ROOT / "shared/search.js").read_text(), page)
+
     def test_links_inside_the_page(self):
         page = (ROOT / "docs/index.html").read_text()
         ids = set(re.findall(r'\bid="([^"]+)"', page))

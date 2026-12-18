@@ -5,6 +5,5 @@ dialog.search{width:min(760px,calc(100vw - 32px));max-width:none;margin:9vh auto
 .s-status{padding:12px 20px;font-size:15px;color:var(--s-soft)}#found{list-style:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}#found:empty{display:none}
 #found li{padding:13px 20px;border-top:1px solid var(--s-line);cursor:pointer;margin:0}#found li:hover{background:var(--s-plane)}#found li[aria-selected=true]{background:var(--s-plane);box-shadow:inset 4px 0 var(--s-mark)}#found b{font-size:17px;font-weight:600}#found span{display:block}.s-where{font-size:14px;color:var(--s-soft);margin:1px 0 4px}.s-text{font-size:15px;line-height:1.45;color:var(--s-soft)}
 #found mark{background:none;color:var(--s-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--s-mark);text-decoration-thickness:2px;text-underline-offset:3px}
-.s-other{display:block;padding:15px 20px;border-top:1px solid var(--s-line);font-size:15px;font-weight:600}
 .s-hit{outline:3px solid var(--s-mark);outline-offset:10px}
 @media(max-width:600px){dialog.search{width:100vw;height:100dvh;max-height:none;margin:0;border:0}.s-top{padding:10px}.s-top button{padding:0 14px}}

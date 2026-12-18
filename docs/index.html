@@ -149,16 +149,14 @@ dialog.search{width:min(760px,calc(100vw - 32px));max-width:none;margin:9vh auto
 .s-status{padding:12px 20px;font-size:15px;color:var(--s-soft)}#found{list-style:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}#found:empty{display:none}
 #found li{padding:13px 20px;border-top:1px solid var(--s-line);cursor:pointer;margin:0}#found li:hover{background:var(--s-plane)}#found li[aria-selected=true]{background:var(--s-plane);box-shadow:inset 4px 0 var(--s-mark)}#found b{font-size:17px;font-weight:600}#found span{display:block}.s-where{font-size:14px;color:var(--s-soft);margin:1px 0 4px}.s-text{font-size:15px;line-height:1.45;color:var(--s-soft)}
 #found mark{background:none;color:var(--s-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--s-mark);text-decoration-thickness:2px;text-underline-offset:3px}
-.s-other{display:block;padding:15px 20px;border-top:1px solid var(--s-line);font-size:15px;font-weight:600}
 .s-hit{outline:3px solid var(--s-mark);outline-offset:10px}
 @media(max-width:600px){dialog.search{width:100vw;height:100dvh;max-height:none;margin:0;border:0}.s-top{padding:10px}.s-top button{padding:0 14px}}
 </style></head><body>
-<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Overview</span><span>Menu</span></button><div id="links"><a href="#plan">Overview</a><a href="#week">7-day plan</a><div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub"><a href="#d1">1. Design</a><a href="#d2">2. Models</a><a href="#d3">3. Integration</a><a href="#d4">4. Evaluation</a><a href="#d5">5. Safety</a><a href="#d6">6. Handoff</a><a href="#d7">7. Enablement</a></div></div><a href="#foundations">Foundations</a><a href="#patterns">Patterns</a><a href="#lab">Lab</a><a href="#mock">Mock exam</a><a href="#sources">Sources</a><a href="hub/index.html">AI architecture hub</a></div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button></div></nav>
+<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Overview</span><span>Menu</span></button><div id="links"><a href="#plan">Overview</a><a href="#week">7-day plan</a><div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub"><a href="#d1">1. Design</a><a href="#d2">2. Models</a><a href="#d3">3. Integration</a><a href="#d4">4. Evaluation</a><a href="#d5">5. Safety</a><a href="#d6">6. Handoff</a><a href="#d7">7. Enablement</a></div></div><a href="#foundations">Foundations</a><a href="#patterns">Patterns</a><a href="#lab">Lab</a><a href="#mock">Mock exam</a><a href="#sources">Sources</a></div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button></div></nav>
 <main><section id="plan" class="on"><div class="wrap"><div class="hero"><div><h1>CCAR-P field guide</h1>
 <p>Study notes for Claude Certified Architect, Professional. All 39 objectives, with facts from official sources and a recipe you can run for each.</p>
 <p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p>
-<p>Official exam guides (PDF): <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Professional, v1.1</a> and <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener">Foundations, v1.1</a></p>
-<p>Beyond the exam: the <a href="hub/index.html">AI architecture hub</a> has ten short lessons on patterns and antipatterns, for any model.</p></div>
+<p>Official exam guides (PDF): <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Professional, v1.1</a> and <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener">Foundations, v1.1</a></p></div>
 <div><div class="dims" aria-hidden="true"><span>39%</span><span>33%</span><span>28%</span></div><div class="plan"><div style="grid-template-rows:21fr 18fr"><a class="room" href="#d3" data-room="d3"><b>Integration</b><i>21%</i></a><a class="room" href="#d1" data-room="d1"><b>Design</b><i>18%</i></a></div><div style="grid-template-rows:17fr 16fr"><a class="room" href="#d4" data-room="d4"><b>Evaluation</b><i>17%</i></a><a class="room" href="#d5" data-room="d5"><b>Safety</b><i>16%</i></a></div><div style="grid-template-rows:13fr 8fr 7fr"><a class="room" href="#d2" data-room="d2"><b>Models and context</b><i>13%</i></a><a class="room" href="#d7" data-room="d7"><b>Enablement</b><i>8%</i></a><a class="room" href="#d6" data-room="d6"><b>Handoff</b><i>7%</i></a></div></div></div></div>
 <dl class="facts"><div><dt>Questions</dt><dd>70, of which 60 score</dd></div><div><dt>Time</dt><dd>120 minutes</dd></div><div><dt>To pass</dt><dd>720 of 1,000</dd></div><div><dt>Fee</dt><dd>$175</dd></div><div><dt>Valid for</dt><dd>12 months</dd></div><div><dt>Guide</dt><dd>v1.1, 7 Dec 2026</dd></div><div><dt>Objectives</dt><dd>39</dd></div><div><dt>Retake waits</dt><dd>14, 30, 90 days</dd></div></dl><p class="cap">From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change.<sup class="c"><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener" title="CCAR-P Exam Guide v1.1" aria-label="Source: CCAR-P Exam Guide v1.1">1</a></sup></p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta"><span>Design</span><div class="bar" style="width:85.7%;--o:94.4%"></div><span>17% to 18%</span><span>Models</span><div class="bar" style="width:61.9%;--o:100.0%"></div><span>13% to 13%</span><span>Integration</span><div class="bar" style="width:100.0%;--o:90.5%"></div><span>19% to 21%</span><span>Evaluation</span><div class="bar" style="width:81.0%;--o:94.1%"></div><span>16% to 17%</span><span>Safety</span><div class="bar" style="width:76.2%;--o:87.5%"></div><span>14% to 16%</span><span>Handoff</span><div style="position:relative;width:66.7%;border-right:2px solid var(--ink);padding-block:3px;margin-block:-3px"><div class="bar" style="width:50.0%;--o:-9999px;overflow:hidden"></div></div><span>14% to 7%</span><span>Enablement</span><div class="bar" style="width:38.1%;--o:87.5%"></div><span>7% to 8%</span></div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
@@ -3610,9 +3608,9 @@ document.addEventListener('click', e => {
 drawQuiz();
 }
 </script>
-<script>window.SEARCH = {name:"the exam guide",other:{name:"the AI architecture hub",href:"hub/index.html"},tries:["prompt caching","3.8","hooks"],sets:[["Objective",".obj","h2"],["Foundations","#foundations .pair","h3"],["Pattern","#patterns .pair","h3"],["Exam fact","#plan .facts div","dt"],["Study day","#week .day","summary b"],["Help",".sect:not(#mock .sect):not(#lab details *)","h2"],["Source","#sources .src li","a"]]};
-/* Search for both sites. It reads the page itself, so there is no index to keep up to date.
-   window.SEARCH = { name, other: { name, href }, sets: [[kind, selector, title selector], ...] } */
+<script>window.SEARCH = {name:"the exam guide",tries:["prompt caching","3.8","hooks"],sets:[["Objective",".obj","h2"],["Foundations","#foundations .pair","h3"],["Pattern","#patterns .pair","h3"],["Exam fact","#plan .facts div","dt"],["Study day","#week .day","summary b"],["Help",".sect:not(#mock .sect):not(#lab details *)","h2"],["Source","#sources .src li","a"]]};
+/* Search. It reads the page itself, so there is no index to keep up to date.
+   window.SEARCH = { name, sets: [[kind, selector, title selector], ...] } */
 (() => {
   const C = window.SEARCH, $ = (s, n = document) => n.querySelector(s), make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const clean = s => s.replace(/\s+/g, ' ').trim(), fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -3636,7 +3634,7 @@ drawQuiz();
       const head = title ? $(title, el) : el, section = el.closest('main>section'), page = $('h1', section);
       if (!head) continue;
       const name = text(head, 'small'), body = text(el, 'details details, .ticks');
-      docs.push({ el, section, kind, name: kind === 'Experiment' ? 'Experiment: ' + text(page) : name, body, where: page && !['Area', 'Problem'].includes(kind) ? text(page) : '', low: ' ' + words(body).join(' '), lowName: ' ' + words(name).join(' '), n: docs.length });
+      docs.push({ el, section, kind, name, body, where: page ? text(page) : '', low: ' ' + words(body).join(' '), lowName: ' ' + words(name).join(' '), n: docs.length });
     }
   }
   /* one wrong, missing, extra or swapped letter */
@@ -3688,10 +3686,10 @@ drawQuiz();
 
   const input = make('input', { type: 'search', id: 'find', placeholder: 'Search ' + C.name, autocomplete: 'off', spellcheck: false });
   input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'found'); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-label', 'Search ' + C.name);
-  const status = make('p', { className: 's-status' }), list = make('ul', { id: 'found' }), other = make('a', { className: 's-other', href: C.other.href });
+  const status = make('p', { className: 's-status' }), list = make('ul', { id: 'found' });
   status.setAttribute('role', 'status'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
   const close = make('button', { type: 'button', textContent: 'Close' });
-  const box = make('dialog', { className: 'search' }, make('div', { className: 's-top' }, input, close), status, list, other);
+  const box = make('dialog', { className: 'search' }, make('div', { className: 's-top' }, input, close), status, list);
   box.setAttribute('aria-label', 'Search'); document.body.append(box);
 
   function pick(i) {
@@ -3701,11 +3699,9 @@ drawQuiz();
   function show() {
     const q = input.value.trim(), { hits, terms, fixed, loose } = find(q);
     shown = hits.slice(0, 30).map(h => h.d); list.replaceChildren(); at = -1;
-    other.textContent = q ? `Search ${C.other.name} for "${q}"` : `Search ${C.other.name}`;
-    other.href = C.other.href + (q ? '?q=' + encodeURIComponent(q) : '');
     status.textContent = !q ? 'Type a word, a tool or a problem. Try "' + C.tries.join('", "') + '".' : !hits.length ? `Nothing here for "${q}". Try fewer or simpler words.` : (fixed ? `Showing "${fixed}". ` : loose ? 'No exact match. These come closest. ' : '') + (hits.length > 30 ? `Best 30 of ${hits.length} results.` : `${hits.length} result${hits.length === 1 ? '' : 's'}.`);
     shown.forEach((d, i) => {
-      const li = make('li', { id: 'r' + i }, make('b', {}, marked(d.name, terms)), make('span', { className: 's-where', textContent: !d.where || d.kind === 'Experiment' || d.kind === 'Source' || d.name.startsWith(d.where) ? d.kind : `${d.where}, ${d.kind.toLowerCase()}` }), make('span', { className: 's-text' }, marked(snippet(d, terms), terms)));
+      const li = make('li', { id: 'r' + i }, make('b', {}, marked(d.name, terms)), make('span', { className: 's-where', textContent: !d.where || d.kind === 'Source' || d.name.startsWith(d.where) ? d.kind : `${d.where}, ${d.kind.toLowerCase()}` }), make('span', { className: 's-text' }, marked(snippet(d, terms), terms)));
       li.setAttribute('role', 'option'); li.addEventListener('click', () => go(d)); list.append(li);
     });
     if (shown.length) pick(0);
