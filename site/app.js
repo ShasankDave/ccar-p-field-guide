@@ -70,7 +70,8 @@ function route() {
   const target = document.getElementById(id);
   const view = target?.closest('main>section') || $('#plan');
   $$('main>section').forEach(s => s.classList.toggle('on', s === view));
-  $$('nav.top a').forEach(a => { a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  const tab = $$('nav.top a').some(a => a.hash === '#' + view.id) ? view.id : 'plan';   // the skill page has no tab of its own
+  $$('nav.top a').forEach(a => { a.hash === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   $('#here').textContent = $('nav.top [aria-current]').textContent;
   $('#domains').classList.toggle('in', /^d\d$/.test(view.id));
   fold();

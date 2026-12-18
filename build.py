@@ -327,7 +327,7 @@ def skills_section():
             ("Diagnose", "Why did our Claude bill double this month?", "The first broken layer, the evidence and how to confirm the fix."),
             ("Document", "Write an ADR for this decision.", "A numbered decision record in your project, checked for gaps.")]
     rows = "".join(f"<tr><td><b>{a}</b></td><td>“{b}”</td><td>{c}</td></tr>" for a, b, c in asks)
-    return f"""<section id="skills"><div class="wrap"><div class="dhead"><h1>Architect skill</h1><p>The <code>ccar-p</code> skill lets Claude work as a solution architect with the knowledge in this guide. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p></div>
+    return f"""<section id="skills"><div class="wrap"><p><a href="#plan">Back to the overview</a></p><div class="dhead"><h1>Architect skill</h1><p>The <code>ccar-p</code> skill lets Claude work as a solution architect with the knowledge in this guide. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p></div>
 <div class="sect"><h2>Get the skill</h2><div class="split"><div><h3>Claude app</h3><p>Download the file, then upload it where you manage your skills. Your organization may have to allow that.</p><p style="margin-top:14px"><a class="go" href="{SITE}ccar-p.skill" download>Download ccar-p.skill</a></p></div>
 <div><h3>Claude Code and other coding agents</h3><p>Run this in your project folder.</p><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div></div></div>
 <p style="margin-top:18px">Read it first: {link("the skill and its files on GitHub", tree)}.</p></div>
@@ -436,10 +436,13 @@ def plan_section(domains):
 <p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
 <p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p>
 <p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p>
-<p>Code, recipes and figures: {link("GitHub repository", REPO)}</p>
-<p>Put it to work: <a href="#skills">the architect skill</a> designs, reviews and writes decision records with Claude.</p></div>
+<p>Code, recipes and figures: {link("GitHub repository", REPO)}</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
+<div class="sect" id="skill"><div class="split"><div><h2>Put it to work: the architect skill</h2><p>Let Claude work as a solution architect with the knowledge in this guide. It designs and reviews systems, finds out why they fail or cost too much, and writes decision records (ADRs) into your project.</p>
+<p class="btns"><a class="cta" href="{SITE}ccar-p.skill" download>Download the skill</a><a class="cta alt" href="#skills">What it does</a></p></div>
+<div><h3>Claude Code and other coding agents</h3><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div>
+<p>Then ask: "Review this agent design", or "Write an ADR for this decision".</p></div></div></div>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
 <div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Look at its recipe picture and say what it proves. Then open the code, press "Edit and run" and make the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
 <p>Small numbers open the official page behind a fact, and "Go deeper" lists what to read next. Explanations, decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
@@ -476,7 +479,7 @@ def build():
 
     nav = (tabs([("plan", "Overview"), ("week", "7-day plan")])
            + f'<div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub">{tabs((k, f"{k[1]}. {SHORT[k]}") for k in WEIGHTS)}</div></div>'
-           + tabs([("foundations", "Foundations"), ("architectures", "Architectures"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("skills", "Skill"), ("sources", "Sources")]))
+           + tabs([("foundations", "Foundations"), ("architectures", "Architectures"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
