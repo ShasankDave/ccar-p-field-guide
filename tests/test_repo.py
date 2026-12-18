@@ -46,7 +46,8 @@ class Content(unittest.TestCase):
 
 
 class Questions(unittest.TestCase):
-    bank = json.loads((ROOT / "content/questions.json").read_text())
+    everything = json.loads((ROOT / "content/questions.json").read_text())
+    bank = [q for q in everything if "set" not in q]
 
     def test_bank_follows_the_blueprint(self):
         ids = {o["id"] for k in build.WEIGHTS for o in build.parse_domain(k)["objectives"]}
@@ -55,15 +56,20 @@ class Questions(unittest.TestCase):
             share = 100 * sum(q["o"][0] == key[1] for q in self.bank) / len(self.bank)
             self.assertLess(abs(share - weight), 1.5, key)
 
+    def test_foundations_cover_all_30_statements(self):
+        text = (ROOT / "content/foundations.md").read_text()
+        self.assertEqual([sum(i[0] == d for i in re.findall(r"^### (\d)\.\d", text, re.M)) for d in "12345"], [7, 5, 6, 6, 6])
+        self.assertEqual(text.count("**Trap.**"), 30)
+
     def test_options_are_fair(self):
         longest = 0
-        for q in self.bank:
+        for q in self.everything:
             options = q["a"] + q["x"]
             self.assertEqual(len(set(options)), len(options), q["q"])
             self.assertEqual(len(q["a"]), q.get("n", 1), q["q"])
             self.assertTrue(q["why"])
             longest += len(q["a"][0]) == max(map(len, options))
-        self.assertLess(longest / len(self.bank), 0.35, "the right answer is too often the longest")
+        self.assertLess(longest / len(self.everything), 0.35, "the right answer is too often the longest")
 
 
 class Tracker(unittest.TestCase):

@@ -10,6 +10,7 @@ const domainOf = q => 'd' + q.o[0];
 const nameOf = id => DATA.domains.find(d => d.id === id).name;
 
 /* ---------- mock exams ---------- */
+/* saved quizzes point at questions by position, so add new questions at the end of the file */
 const PACE = 120 / 70; /* minutes a question, the real exam's pace */
 const QUIZ = 'ccar-p-quiz-v1', PAST = 'ccar-p-quiz-history-v1';
 const BANK = DATA.questions;
@@ -22,10 +23,12 @@ let clock = 0;
 function start(kind) {
   let pool;
   const all = BANK.map((_, i) => i);
-  if (kind === 'diagnostic') pool = DATA.domains.flatMap(d => { const seen = new Set(); return shuffle(all.filter(i => domainOf(BANK[i]) === d.id)).filter(i => !seen.has(BANK[i].o) && seen.add(BANK[i].o)).slice(0, 2); });
-  else if (kind === 'full') pool = all;
+  const core = all.filter(i => !BANK[i].set);
+  if (kind === 'diagnostic') pool = DATA.domains.flatMap(d => { const seen = new Set(); return shuffle(core.filter(i => domainOf(BANK[i]) === d.id)).filter(i => !seen.has(BANK[i].o) && seen.add(BANK[i].o)).slice(0, 2); });
+  else if (kind === 'full') pool = core;
+  else if (kind === 'found' || kind === 'artifact') pool = all.filter(i => BANK[i].set === kind);
   else if (kind === 'missed') pool = all.filter(i => of(BANK[i].o, true)?.missed);
-  else pool = all.filter(i => domainOf(BANK[i]) === kind);
+  else pool = core.filter(i => domainOf(BANK[i]) === kind);
   if (!pool.length) { $('#mock-note').textContent = 'Nothing is marked missed. Take a quiz first, or pick another set.'; return; }
   const items = shuffle(pool).map(q => ({ q, order: shuffle([...Array(BANK[q].a.length + BANK[q].x.length).keys()]), pick: [], flag: false }));
   quiz = { kind, items, at: 0, ends: Date.now() + Math.round(items.length * PACE) * 6e4, done: false };
@@ -45,18 +48,19 @@ function finish() {
   past = past.slice(-20);
   store(PAST, past); store(QUIZ, quiz); save(); drawQuiz(true); scrollTo(0, 0);
 }
-const label = kind => ({ diagnostic: 'Diagnostic', full: 'Full mock', missed: 'Missed questions' })[kind] || `${nameOf(kind)} quiz`;
+const label = kind => ({ diagnostic: 'Diagnostic', full: 'Full mock', missed: 'Missed questions', found: 'Foundations check', artifact: 'Artifact clinic' })[kind] || `${nameOf(kind)} quiz`;
 
 function drawQuiz(focus) {
   clearInterval(clock);
   $('#mock-start').hidden = !!quiz; $('#mock-run').hidden = !quiz || quiz.done; $('#mock-end').hidden = !quiz?.done;
-  $('#mock-past').replaceChildren(...past.slice().reverse().map(p => el('li', {}, `${p.day}: ${DATA.domains.some(d => d.id === p.kind) || ['diagnostic', 'full', 'missed'].includes(p.kind) ? label(p.kind) : 'Quiz'}, ${Number(p.right)} of ${Number(p.of)} (${Math.round(p.right / p.of * 100)}%)`)));
+  $('#mock-past').replaceChildren(...past.slice().reverse().map(p => el('li', {}, `${p.day}: ${DATA.domains.some(d => d.id === p.kind) || ['diagnostic', 'full', 'missed', 'found', 'artifact'].includes(p.kind) ? label(p.kind) : 'Quiz'}, ${Number(p.right)} of ${Number(p.of)} (${Math.round(p.right / p.of * 100)}%)`)));
   $('#mock-past-box').hidden = !past.length;
   if (!quiz) return;
   if (quiz.done) return drawResult(focus);
   const item = quiz.items[quiz.at], q = BANK[item.q], need = q.a.length;
   $('#mock-title').textContent = `${label(quiz.kind)}: question ${quiz.at + 1} of ${quiz.items.length}`;
   $('#mock-q').textContent = q.q;
+  $('#mock-art').hidden = !q.art; $('#mock-art').textContent = q.art || '';
   $('#mock-pick').textContent = need > 1 ? `Select ${need}.` : 'Select one.';
   $('#mock-options').replaceChildren(...item.order.map(i => {
     const input = el('input', { type: need > 1 ? 'checkbox' : 'radio', name: 'mock-option', checked: item.pick.includes(i) });
@@ -119,6 +123,7 @@ function drawResult(focus) {
     const q = BANK[item.q], good = right(item);
     const box = el('details', { className: 'more', open: !good }, el('summary', {}, `${good ? 'Correct' : item.pick.length ? 'Wrong' : 'Not answered'}${item.flag ? ', flagged' : ''}: ${q.o} ${DATA.objectives.find(o => o.id === q.o).title}`));
     const body = el('div', { className: 'body' }, el('p', {}, q.q));
+    if (q.art) body.append(el('pre', {}, q.art));
     body.append(el('ul', { className: 'marks' }, ...item.order.map(i => {
       const li = el('li', { className: i < q.a.length ? 'yes' : item.pick.includes(i) ? 'no' : '' }, text(q, i));
       if (item.pick.includes(i)) li.append(el('b', {}, ' (your answer)'));

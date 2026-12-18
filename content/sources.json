@@ -45,5 +45,12 @@
   "prreview": ["Cookbook: review pull requests", "https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_review_pull_requests.ipynb", "anthropics/claude-cookbooks. Find, prove and fix bugs."],
   "mcpsec": ["MCP security best practices", "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices", "MCP docs. Tokens, scopes, handles, local servers."],
   "mcpspec": ["MCP 2026-07-28 changelog", "https://modelcontextprotocol.io/specification/2026-07-28/changelog", "MCP specification. Stateless protocol."],
-  "mcpschema": ["MCP schema: ToolAnnotations", "https://modelcontextprotocol.io/specification/2026-07-28/schema", "MCP specification. Hints are not guarantees."]
+  "mcpschema": ["MCP schema: ToolAnnotations", "https://modelcontextprotocol.io/specification/2026-07-28/schema", "MCP specification. Hints are not guarantees."],
+  "found": ["CCAR-F Exam Guide v1.1", "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf", "Anthropic, effective November 2026. The Foundations scope."],
+  "memory": ["How Claude remembers your project", "https://code.claude.com/docs/en/memory", "Claude Code docs. CLAUDE.md, imports and path rules."],
+  "headless": ["Run Claude Code programmatically", "https://code.claude.com/docs/en/headless", "Claude Code docs. Non-interactive runs, schemas and bare mode."],
+  "workspaces": ["Workspaces", "https://platform.claude.com/docs/en/manage-claude/workspaces", "Claude Platform docs. Keys, members and limits."],
+  "files": ["Files API: tenants and audit logging", "https://platform.claude.com/docs/en/build-with-claude/files", "Claude Platform docs. Workspace isolation and the Activity Feed."],
+  "cachedocs": ["Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", "Claude Platform docs. Who shares a cache."],
+  "cmamemory": ["Managed Agents: memory stores", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/managed-agents-memory.md", "anthropics/skills. Versions, audit trail and redaction."]
 }

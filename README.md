@@ -5,8 +5,9 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 - **39 objectives** in seven domains. Each has cited facts, a decision rule, a best practice, an anti-pattern and a practice question.
 - **39 recipes.** Plain Python files that run offline, print a result and check it.
 - **Architecture patterns.** Eighteen anti-patterns with their replacements, and an interactive machine.
+- **A Foundations primer.** All 30 Foundations task statements, which the Professional exam assumes.
 - **A 7-day plan.** Timed steps for each day, with a go or no-go before the exam.
-- **Mock exams.** 60 original questions, split by exam weight and timed at the real pace.
+- **Mock exams.** 60 original questions, split by exam weight and timed at the real pace, plus a Foundations check and an artifact clinic.
 - **A lab.** Run and edit recipes in the page, drill, track progress, or use the skill from your terminal.
 
 **Read it online: https://shasankdave.github.io/ccar-p-field-guide/** or open `docs/index.html` in a browser.
@@ -55,7 +56,7 @@ Then ask Claude "what should I study next for CCAR-P?" The script also works wit
 
 | To change | Edit | Then run |
 |---|---|---|
-| Notes or questions | `content/d1.md` to `d7.md`, `patterns.md` | `python build.py` |
+| Notes or questions | `content/d1.md` to `d7.md`, `patterns.md`, `foundations.md` | `python build.py` |
 | Mock questions or the 7-day plan | `content/questions.json`, `content/week.json` | `python build.py` |
 | A source | `content/sources.json` | `python build.py` |
 | A recipe | `recipes/` | `python build.py` (it runs them all) |

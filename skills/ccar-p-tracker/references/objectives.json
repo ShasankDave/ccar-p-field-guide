@@ -56,6 +56,16 @@
      "mock"
     ],
     [
+     15,
+     "Take the Foundations check.",
+     "mock"
+    ],
+    [
+     35,
+     "Read the Foundations primer. Slow down where the check went wrong.",
+     "foundations"
+    ],
+    [
      50,
      "Read the six objectives in Domain 1. Say each decision rule aloud.",
      "d1"
@@ -271,6 +281,11 @@
     [
      30,
      "Answer your missed questions again.",
+     "mock"
+    ],
+    [
+     25,
+     "Take the artifact clinic: logs, configs and eval results.",
      "mock"
     ],
     [

@@ -3,6 +3,8 @@
 Rows copied from "API and data retention" (read December 2026). Your signed
 agreement decides. This recipe is a study aid, not compliance advice.
 """
+import re
+
 from _kit import check, table
 
 ELIGIBLE = {  # feature: (zero data retention, HIPAA)
@@ -41,3 +43,33 @@ def schema_is_clean(schema, personal_terms):
 
 
 check(not schema_is_clean({"enum": ["Jan Jansen", "other"]}, ["jan jansen"]), "a patient name in an enum is caught")
+
+
+# Redact before the request, isolate tenants in code, and log without the content.
+PATTERNS = {"email": r"[\w.+-]+@[\w-]+\.[\w.]+", "phone": r"\+\d[\d ]{7,}\d", "record": r"\bMRN-\d+\b"}
+RECORDS = {"clinic-a": ["MRN-1001 called from +31 20 555 0100"], "clinic-b": ["MRN-2002 wrote from kim@example.org"]}
+AUDIT = []
+
+
+def redact(text):
+    found = []
+    for name, pattern in PATTERNS.items():
+        text, n = re.subn(pattern, f"[{name}]", text)
+        found += [name] * n
+    return text, found
+
+
+def read_records(signed_in_tenant, requested_tenant):
+    """The tenant comes from the session, never from the model's arguments."""
+    allowed = signed_in_tenant == requested_tenant
+    AUDIT.append((signed_in_tenant, f"read {requested_tenant}", "ok" if allowed else "DENIED"))
+    return [redact(r)[0] for r in RECORDS[requested_tenant]] if allowed else []
+
+
+safe = read_records("clinic-a", "clinic-a")
+blocked = read_records("clinic-a", "clinic-b")
+print()
+table(("tenant", "action", "result"), AUDIT)
+check(safe == ["[record] called from [phone]"], "personal data is replaced before any request is built")
+check(blocked == [] and AUDIT[-1][2] == "DENIED", "a tenant can't read another tenant, and the attempt is logged")
+check(not any(re.search(p, str(AUDIT)) for p in PATTERNS.values()), "the audit log itself holds no personal data")

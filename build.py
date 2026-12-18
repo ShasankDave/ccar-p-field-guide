@@ -176,6 +176,19 @@ def domain_section(d):
 <ol class="toc">{toc}</ol>{figure(d['id'])}{extra}{"".join(objective(o) for o in d['objectives'])}</div></section>"""
 
 
+def foundations_section():
+    head, *groups = re.split(r"^## ", (ROOT / "content/foundations.md").read_text(), flags=re.M)
+    out = []
+    for group in groups:
+        rows = []
+        for item in re.split(r"^### ", group, flags=re.M)[1:]:
+            title, fact, trap = item.strip().split("\n")[:3]
+            rows.append(f'<div class="pair"><h3>{inline(title)}</h3><p>{inline(fact)}</p><p class="bad">{inline(trap.replace("**Trap.** ", ""))}</p></div>')
+        out.append(f'<div class="layer"><h2>{group.partition(chr(10))[0]}</h2>{"".join(rows)}</div>')
+    return f"""<section id="foundations"><div class="wrap"><div class="dhead"><h1>Foundations primer</h1><p>{inline(head.strip().split(chr(10) * 2)[1])}</p></div>
+<p class="cap">The red cross marks the trap. Numbers here follow the Foundations guide, not the Professional one. <a href="#mock">Take the 12-question check</a></p>{"".join(out)}</div></section>"""
+
+
 def patterns_section():
     text = (ROOT / "content/patterns.md").read_text()
     out = []
@@ -231,7 +244,7 @@ python skills/ccar-p-tracker/scripts/tracker.py missed 4.4</pre></div></div>
 
 def week_section(domains):
     days = json.loads((ROOT / "content/week.json").read_text())
-    links = {"mock": "Mock exam", "lab": "Lab", "patterns": "Patterns", "sources": "Sources", "week": "Exam day"}
+    links = {"foundations": "Foundations", "mock": "Mock exam", "lab": "Lab", "patterns": "Patterns", "sources": "Sources", "week": "Exam day"}
     out = []
     for n, day in enumerate(days):
         steps = "".join(
@@ -248,18 +261,20 @@ def week_section(domains):
 
 
 def mock_section(domains):
-    count = len(json.loads((ROOT / "content/questions.json").read_text()))
+    count = sum("set" not in q for q in json.loads((ROOT / "content/questions.json").read_text()))
     quizzes = "".join(f'<button type="button" data-mock="{d["id"]}">{d["id"][1]}. {SHORT[d["id"]]}</button>' for d in domains)
     return f"""<section id="mock"><div class="wrap">
 <div id="mock-start"><div class="dhead"><h1>Mock exam</h1><p>{count} original scenario questions, split across domains by exam weight and timed at the real exam's pace.</p></div>
 <div class="choose"><div><h2>Diagnostic</h2><p>14 questions, 24 minutes. Two from each domain, to show where to start.</p><button type="button" class="go" data-mock="diagnostic">Start the diagnostic</button></div>
 <div><h2>Full mock</h2><p>All {count} questions, {round(count * 120 / 70)} minutes. Save it for day 6. If you skip the quizzes below until then, only the 14 diagnostic questions repeat.</p><button type="button" class="go" data-mock="full">Start the full mock</button></div>
 <div><h2>Missed questions</h2><p>Everything from objectives you have marked missed. A right answer clears one miss.</p><button type="button" class="go" data-mock="missed">Review missed questions</button></div></div>
+<div class="choose two"><div><h2>Foundations check</h2><p>12 questions, 21 minutes. Tests the knowledge the Professional exam takes for granted.</p><button type="button" class="go" data-mock="found">Start the check</button></div>
+<div><h2>Artifact clinic</h2><p>10 questions, 17 minutes. Find the fault in a log, a config, a decision record or an eval result, as the guide advises you to practise.</p><button type="button" class="go" data-mock="artifact">Start the clinic</button></div></div>
 <div class="sect"><h2>One domain</h2><div class="btns">{quizzes}</div><p>For after the full mock. These come from the same questions, so taking them first would inflate your mock score.</p><p id="mock-note" role="status"></p></div>
 <div class="sect" id="mock-past-box" hidden><h2>Your results</h2><ul class="know" id="mock-past"></ul></div>
 <p class="cap">Written for this guide from the official sources. They are not exam questions. Scores are plain percentages, and the real exam uses a scaled score.</p></div>
 <div id="mock-run" hidden><div class="runbar"><h1 id="mock-title" tabindex="-1"></h1><span id="mock-time"></span></div>
-<p class="q" id="mock-q"></p><fieldset><legend id="mock-pick"></legend><div id="mock-options"></div></fieldset>
+<p class="q" id="mock-q"></p><pre id="mock-art" tabindex="0" hidden></pre><fieldset><legend id="mock-pick"></legend><div id="mock-options"></div></fieldset>
 <div class="btns"><button type="button" id="mock-prev">Previous</button><button type="button" id="mock-next">Next</button><button type="button" id="mock-flag" aria-pressed="false">Flag</button><button type="button" class="go" id="mock-finish">Finish</button></div>
 <div id="mock-strip" aria-label="Questions"></div><p id="mock-open" class="cap"></p></div>
 <div id="mock-end" hidden><h1 id="mock-score" tabindex="-1"></h1><p id="mock-advice" style="margin:14px 0 28px"></p><div class="meter" id="mock-by"></div><div class="sect"><h2>Review</h2><div id="mock-review"></div><button type="button" class="go" id="mock-again">Back to all sets</button></div></div>
@@ -286,7 +301,17 @@ def plan_section(domains):
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
 <div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Predict what its recipe prints, then press "Edit and run". Make the "then try" change and run it again.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
-<p>Small numbers link to the source of a fact. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div></div></section>"""
+<p>Small numbers link to the source of a fact. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
+<div class="sect" id="coverage"><h2>Is this all you need?</h2><p style="max-width:72ch">For the syllabus, yes. For passing, no site can promise that. Checked against both exam guides on 18 December 2026.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What the guide asks for</th><th>Here</th><th>Where</th></tr></thead><tbody>
+<tr><td>All 39 Professional objectives</td><td>Covered</td><td><a href="#d1">Domains 1 to 7</a></td></tr>
+<tr><td>Foundations scope, treated as known</td><td>Covered, as a primer</td><td><a href="#foundations">Foundations</a></td></tr>
+<tr><td>Practice with diagrams, configs, logs and eval results</td><td>Covered</td><td><a href="#mock">Artifact clinic</a> and 39 recipes</td></tr>
+<tr><td>Anthropic API against Bedrock, Vertex AI and Foundry</td><td>Covered</td><td><a href="#o1-6">1.6</a> and <a href="#o5-5">5.5</a></td></tr>
+<tr><td>The guide's own sample questions</td><td>Not copied</td><td><a href="{html.escape(SOURCES["guide"][1])}">Section 7 of the guide</a>, on day 7</td></tr>
+<tr><td>Prices, limits and betas on the day you sit</td><td>May have changed</td><td><a href="#sources">Linked sources</a></td></tr>
+<tr><td>Delivering a Claude system in production</td><td>Can't be replaced by reading</td><td>Your own work. The recipes help, but they are small.</td></tr>
+</tbody></table></div></div></div></section>"""
 
 
 def sources_section():
@@ -303,7 +328,7 @@ def build():
             "domains": [{"id": d["id"], "name": SHORT[d["id"]], "weight": d["weight"]} for d in domains],
             "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "q": plain(o["q"]), "a": plain(o["a"]),
                             "share": round(d["weight"] / len(d["objectives"]), 2)} for d in domains for o in d["objectives"]]}
-    nav = [("plan", "Overview"), ("week", "7-day plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]
+    nav = [("plan", "Overview"), ("week", "7-day plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
@@ -314,6 +339,7 @@ def build():
 <main>{plan_section(domains)}
 {week_section(domains)}
 {chr(10).join(domain_section(d) for d in domains)}
+{foundations_section()}
 {patterns_section()}
 {lab_section(domains)}
 {mock_section(domains)}
