@@ -23,6 +23,8 @@ class Content(unittest.TestCase):
         for d in domains:
             for o in d["objectives"]:
                 self.assertTrue((ROOT / "recipes" / o["file"]).exists(), o["file"])
+                self.assertGreater(len(o["idea"].split()), 70, o["id"])
+                self.assertGreater(len(o["example"].split()), 20, o["id"])
                 self.assertRegex(o["file"], rf"^r{o['id'].replace('.', '_')}_")
 
     def test_every_fact_names_a_known_source(self):

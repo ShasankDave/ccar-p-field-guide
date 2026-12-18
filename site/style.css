@@ -73,7 +73,7 @@ footer{background:var(--concrete);padding:32px 0;font-size:15px}footer p{max-wid
 .obj header{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:start}.obj h2{max-width:26ch}
 .obj h2 span{color:var(--soft);margin-right:.35em;font-variant-numeric:tabular-nums}
 .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;margin-top:20px}
-.asks{color:var(--soft);max-width:66ch}.know{margin-top:16px;padding-left:1.1em;max-width:68ch}.know li+li{margin-top:9px}
+.idea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;margin:22px 0 34px}.idea h3,.cols>div:first-child>h3{font-size:16px;margin-bottom:3px}.idea p{max-width:68ch}.idea>div:first-child p{font-size:18px;line-height:1.55}.know+h3,.asks+h3{margin-top:20px}.asks{color:var(--soft);max-width:66ch}.know{margin-top:4px;padding-left:1.1em;max-width:68ch}.know li+li{margin-top:9px}
 .further{margin-top:24px;border-top:1px solid var(--concrete);padding-top:16px}.further h3{font-size:16px}.further ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}.further li a{font-weight:600;display:inline-block;padding:3px 0}.further li span{display:block;font-size:15px;color:var(--soft)}.further p{font-size:14px;color:var(--soft)}
 @media(max-width:700px){.further ul{grid-template-columns:minmax(0,1fr)}}
 .rule{background:var(--plane);padding:18px 20px}.rule+.rule{margin-top:6px}.rule h3{font-size:16px;margin-bottom:3px}
@@ -87,7 +87,7 @@ pre .s{color:var(--m-green-ink)}pre .k{color:var(--m-violet-ink)}pre .r{color:va
 .tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);cursor:pointer;font-size:15px}
 .tick input{appearance:none;width:16px;height:16px;border:1.5px solid currentColor;margin:0}.tick:has(:checked){background:var(--mark);color:var(--mark-ink)}.tick input:checked{background:currentColor;box-shadow:inset 0 0 0 2px var(--mark)}
 .tick:has(:focus-visible){outline:3px solid light-dark(#0a58ff,#8fb3ff);outline-offset:2px}.tick input:focus-visible{outline:none}
-@media(max-width:900px){.dhead,.cols{grid-template-columns:minmax(0,1fr)}.toc{columns:1}}
+@media(max-width:900px){.dhead,.cols,.idea{grid-template-columns:minmax(0,1fr)}.toc{columns:1}}
 @media(max-width:600px){.fig .in{padding:8px}.fig svg{min-width:540px}.obj details .body{padding:12px}}
 
 /* the recipe: one picture, with its code folded below */

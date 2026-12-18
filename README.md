@@ -2,7 +2,7 @@
 
 Study notes and hands-on recipes for **Claude Certified Architect, Professional**, built on exam guide v1.1 (7 December 2026).
 
-- **39 objectives** in seven domains. Each has cited facts, a decision rule, a best practice, an anti-pattern and a practice question.
+- **39 objectives** in seven domains. Each has an explanation in plain words with an example, cited facts, a decision rule, a best practice, an anti-pattern and a practice question.
 - **39 recipes, each one a picture.** 15 move and 24 are blueprints. Behind each is a plain Python file that runs offline and checks its own result. [See them all](recipes/README.md).
 - **Agent architectures.** Seven shapes in motion, from one model call to a team of agents, with how each works, when to use it, how it breaks and what it costs.
 - **Architecture patterns.** Eighteen anti-patterns with their replacements, and an interactive machine.
@@ -71,7 +71,7 @@ Every bullet in the notes must end with a source mark such as `[cache]`. `build.
 
 ## Where the facts come from
 
-Only Anthropic and Model Context Protocol material, listed in `content/sources.json`. Decision rules, questions, recipes and example figures are original study material. Prices, limits and beta features were read in December 2026 and will change.
+Only Anthropic and Model Context Protocol material, listed in `content/sources.json`. Explanations, decision rules, questions, recipes and example figures are original study material. Prices, limits and beta features were read in December 2026 and will change.
 
 ## Credits
 
