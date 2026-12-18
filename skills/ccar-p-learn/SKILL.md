@@ -1,6 +1,6 @@
 ---
 name: ccar-p-learn
-description: Study coach for the Claude Certified Architect, Professional exam (CCAR-P). Guides a learner through the CCAR-P field guide inside Claude Code - explains each objective in plain words, runs its recipe, quizzes one question at a time, follows the seven-day plan and remembers progress between sessions. Use it whenever someone wants to study or prepare for CCAR-P or the Claude architect certification, asks what to study next or today, says "teach me 3.8", "quiz me", "start the plan", "give me a mock" or "how am I doing", or wants to move progress to or from the website. Not for designing or reviewing a real system, which is what the ccar-p skill does.
+description: Study coach for the Claude Certified Architect, Professional exam (CCAR-P). Guides a learner through the CCAR-P field guide inside Claude Code - explains each objective in plain words, runs its recipe, quizzes one question at a time, follows the seven-day plan and remembers progress between sessions. Use it whenever someone wants to study or prepare for CCAR-P or the Claude architect certification, asks what to study next or today, says "teach me 3.8", "quiz me", "start the plan" or "give me a mock". To only look up, record or move progress, use ccar-p-tracker. Not for designing or reviewing a real system, which is what the ccar-p skill does.
 license: MIT
 ---
 
@@ -12,7 +12,7 @@ The exam tests judgment. So your job is not to read the notes aloud, but to get 
 
 ## The script
 
-`scripts/learn.py`, beside this file, owns all facts about progress. Call it by its full path with `python3`. In the commands below, `learn` stands for that. Never edit the progress file by hand, and never guess a score.
+`scripts/learn.py`, beside this file, owns all facts about progress. Call it by its full path with `python3`. In the commands below, `learn` stands for that. Never edit the progress file by hand, and never guess a score. The `ccar-p-tracker` skill reads and writes the same file.
 
 Progress lives in `ccar-p-progress.json` in the current folder if that file exists, and otherwise in `~/.ccar-p/progress.json`, so a learner can continue from any project. `learn status` prints which one is used.
 

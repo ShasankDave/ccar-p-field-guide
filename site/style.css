@@ -124,6 +124,9 @@ textarea{width:100%;min-height:104px;padding:12px;border:1px solid var(--ink);ba
 
 /* seven-day plan, mock exam, editor */
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}.cta.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+/* three skills on the home page */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 30px;border-block:2px solid var(--ink)}.three>div{padding:20px 24px 22px}.three>div:first-child{padding-left:0}.three>div+div{border-left:1px solid var(--concrete)}.three h3{font-size:20px}.three p{margin-top:8px}.three .say{font-weight:600}
+@media(max-width:800px){.three{grid-template-columns:minmax(0,1fr)}.three>div{padding-inline:0}.three>div+div{border-left:0;border-top:1px solid var(--concrete)}}
 a.go{display:inline-block;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}a.go:hover{background:var(--soft)}
 button.go{background:var(--ink);color:var(--bg)}button.go:hover{background:var(--soft)}button:disabled{opacity:.4;cursor:default}
 .field{min-height:44px;padding:0 10px;border:1px solid var(--ink);background:var(--bg);color:inherit;font:inherit}

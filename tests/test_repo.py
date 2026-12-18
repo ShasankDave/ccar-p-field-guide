@@ -3,6 +3,7 @@ import html
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -224,6 +225,22 @@ class Tracker(unittest.TestCase):
         plugin = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"][0]
         for path in plugin["skills"]:
             self.assertTrue((ROOT / path / "SKILL.md").exists(), path)
+
+    def test_tracker_shares_the_record_and_works_alone(self):
+        self.run_it("read", "3.8")
+        with tempfile.TemporaryDirectory() as folder:
+            alone = shutil.copytree(ROOT / "skills/ccar-p-tracker", pathlib.Path(folder) / "ccar-p-tracker") / "scripts/tracker.py"
+            call = lambda *a: subprocess.run([sys.executable, str(alone), "--file", str(self.file), *a], capture_output=True, text=True, cwd=folder)
+            self.assertIn("3.8 (run the recipe)", call("day", "2").stdout)
+            before = self.file.read_text()
+            self.assertIn("ccar-p-learn", call("lab", "3.8").stderr)
+            self.assertEqual(self.file.read_text(), before)
+            shutil.copytree(TRACKER.parent.parent, pathlib.Path(folder) / "ccar-p-learn")
+            self.assertEqual(call("lab", "3.8").returncode, 0)
+        commands = set(re.findall(r"\| `(\w+)", (ROOT / "skills/ccar-p-tracker/SKILL.md").read_text()))
+        self.assertGreaterEqual(len(commands), 10)
+        for c in commands:
+            self.assertEqual(self.run_it(c, "--help").returncode, 0, c)
 
     def test_bad_input_changes_nothing(self):
         self.run_it("read", "1.1")

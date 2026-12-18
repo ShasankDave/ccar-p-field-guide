@@ -321,23 +321,61 @@ def patterns_section():
 {"".join(out)}</div></section>"""
 
 
+SKILLS = [
+    ("ccar-p-learn", "Study coach", "Teaches one objective at a time, runs its recipe and asks you to defend the answer.", "“Teach me 3.8”"),
+    ("ccar-p-tracker", "Progress tracker", "Keeps the record: what is done, what you missed and what to do next.", "“How am I doing?”"),
+    ("ccar-p", "Architect", "Designs and reviews real systems built on Claude, and writes decision records.", "“Review this agent design”"),
+]
+
+
 def skills_section():
-    tree = f"{REPO}/tree/main/skills/ccar-p"
-    asks = [("Design", "Design a Claude assistant that answers policy questions for 2,000 branch staff.", "The simplest design that meets your constraints, what it costs and which options lost."),
-            ("Review", "Review this agent design before we go live.", "Findings ranked by exposure, each with its smallest fix."),
-            ("Decide", "Should we run this on Bedrock or on the Claude API?", "One choice, why the other lost, and what would change it."),
-            ("Diagnose", "Why did our Claude bill double this month?", "The first broken layer, the evidence and how to confirm the fix."),
-            ("Document", "Write an ADR for this decision.", "A numbered decision record in your project, checked for gaps.")]
-    rows = "".join(f"<tr><td><b>{a}</b></td><td>“{b}”</td><td>{c}</td></tr>" for a, b, c in asks)
-    return f"""<section id="skills"><div class="wrap"><p><a href="#plan">Back to the overview</a></p><div class="dhead"><h1>Architect skill</h1><p>The <code>ccar-p</code> skill lets Claude work as a solution architect with the knowledge in this guide. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p></div>
-<div class="sect"><h2>Get the skill</h2><div class="split"><div><h3>Claude app</h3><p>Download the file, then upload it where you manage your skills. Your organization may have to allow that.</p><p style="margin-top:14px"><a class="go" href="{SITE}ccar-p.skill" download>Download ccar-p.skill</a></p></div>
-<div><h3>Claude Code and other coding agents</h3><p>Run this in your project folder.</p><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div></div></div>
-<p style="margin-top:18px">Read it first: {link("the skill and its files on GitHub", tree)}.</p></div>
-<div class="sect"><h2>What to ask</h2><div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>For example</th><th>What you get</th></tr></thead><tbody>{rows}</tbody></table></div></div>
-<div class="sect"><h2>How it writes a decision record</h2><ol class="steps"><li>It creates the next numbered file in <code>docs/adr</code>, or in the folder that your project already uses.</li><li>It fills in the constraints of each stakeholder, the rejected options, the evidence and the risks. What it doesn't know stays marked as TODO.</li><li>A script looks for risks without an owner, percentages without a margin and promises such as "it won't hallucinate".</li><li>The record stays "proposed" until you say who accepted it.</li></ol>
-<p>See {link("a finished example", tree.replace("/tree/", "/blob/") + "/references/example-adr.md")}, with an invented company and invented figures.</p></div>
-<div class="sect"><h2>What it won't do</h2><p>It isn't certified, doesn't speak for Anthropic and won't declare a system compliant. It advises, and people decide. Its facts date from December 2026, so it checks prices and features on the official page, or tells you to.</p>
-<p>Studying for the exam? The <a href="#lab">Lab</a> has a second skill, <code>ccar-p-learn</code>, that teaches, quizzes you and keeps your progress.</p></div></div></section>"""
+    files = lambda name: f"{REPO}/tree/main/skills/{name}"
+
+    def asks(head, rows):
+        return (f'<div class="scroll"><table class="stack"><thead><tr><th>You say</th><th>{head}</th></tr></thead><tbody>'
+                + "".join(f"<tr><td>“{a}”</td><td>{b}</td></tr>" for a, b in rows) + "</tbody></table></div>")
+
+    def steps(*items):
+        return '<ol class="steps">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
+
+    compare = "".join(f'<tr><td><a href="#skill-{n}">{t}</a><br><code>{n}</code></td><td>{when}</td><td>{keeps}</td><td>{where}</td></tr>' for (n, t, _, _), (when, keeps, where) in zip(SKILLS, [
+        ("You want to learn or be quizzed", "Your progress, between sessions", "Claude Code"),
+        ("You want to know or record where you stand", "The same progress file", "Claude Code"),
+        ("You design, review or document a real system", "Decision records in your project", "Claude Code and the Claude app")]))
+    learn = asks("What happens", [
+        ("Teach me CCAR-P", "It asks for your exam date and offers the 14-question diagnostic, then starts where you are weakest."),
+        ("Teach me 3.8", "Explanation, your prediction, the recipe, then one question to defend."),
+        ("Quiz me on domain 3", "One question at a time. A script shows it without the answer and grades your reply."),
+        ("Give me the hard scenarios", "The 14 cases in which every option sounds reasonable, with a score at the end."),
+        ("What should I study today?", "The steps of your day in the 7-day plan, and the check before you move on.")])
+    track = asks("What you get", [
+        ("How am I doing?", "Progress for each domain, weighted as in the exam, with missed questions and days left."),
+        ("What should I do next?", "The three objectives that add most. A missed question moves its objective up."),
+        ("I finished 3.8", "It asks for the evidence, then marks the stage."),
+        ("My exam is on 15 January", "It stores the date and counts down."),
+        ("Copy my progress to the website", 'One line to paste in the <a href="#lab">Lab</a>. The other direction works too.')])
+    work = asks("What you get", [
+        ("Design a Claude assistant that answers policy questions for 2,000 branch staff", "The simplest design that meets your constraints, what it costs and which options lost."),
+        ("Review this agent design before we go live", "Findings ranked by exposure, each with its smallest fix."),
+        ("Should we run this on Bedrock or on the Claude API?", "One choice, why the other lost, and what would change it."),
+        ("Why did our Claude bill double this month?", "The first broken layer, the evidence and how to confirm the fix."),
+        ("Write an ADR for this decision", "A numbered decision record in your project, checked for gaps.")])
+    return f"""<section id="skills"><div class="wrap"><p><a href="#plan">Back to the overview</a></p><div class="dhead"><h1>Three skills</h1><p>A skill is a folder of instructions that Claude opens when your request needs it. These three carry the knowledge of this guide into your own work with Claude.</p></div>
+<div class="sect"><h2>Which one does what</h2><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Use it when</th><th>What it keeps</th><th>Works in</th></tr></thead><tbody>{compare}</tbody></table></div>
+<p>You don't have to name a skill. Claude picks the one that fits what you ask.</p></div>
+<div class="sect"><h2>Install</h2><div class="split"><div><h3>All three, in Claude Code</h3><p>Paste in your terminal, then start Claude Code.</p>{CONNECT}<p>Update later with <code>claude plugin marketplace update ccar-p-field-guide</code>, and then <code>claude plugin update ccar-p@ccar-p-field-guide</code>.</p></div>
+<div><h3>One skill, or another coding agent</h3><p>Replace the last word with the skill that you want.</p><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn</pre></div>
+<h3 style="margin-top:22px">The architect, in the Claude app</h3><p>Download the file, then upload it where you manage your skills. Your organization may have to allow that.</p><p style="margin-top:12px"><a class="go" href="{SITE}ccar-p.skill" download>Download ccar-p.skill</a></p></div></div></div>
+<div class="sect" id="skill-ccar-p-learn"><h2>Study coach</h2><p><code>ccar-p-learn</code> takes you through all 39 objectives. It doesn't read the notes aloud. It makes you choose, predict and defend, because that is what the exam asks.</p>{learn}
+<h3 style="margin-top:26px">How one objective goes</h3>{steps("It explains the idea in plain words, with an example from your own work.", "You say it back. That earns <b>read</b>.", "You predict what the recipe shows, and it runs the recipe. A pass earns <b>lab</b>.", "You answer a question and say why another option loses. That earns <b>defend</b>.")}
+<p><b>Comes with</b> the notes, 39 recipes and 96 practice questions, so you don't need a copy of the repository. {link("See its files", files("ccar-p-learn"))}.</p></div>
+<div class="sect" id="skill-ccar-p-tracker"><h2>Progress tracker</h2><p><code>ccar-p-tracker</code> is the short version: no lessons, only your record. Use it for a quick look or to note what you did elsewhere.</p>{track}
+<p><b>Where the record is.</b> In <code>~/.ccar-p/progress.json</code> on your computer, or in <code>ccar-p-progress.json</code> if your folder has that file. The coach uses the same file. Nothing is sent to this website.</p>
+<p><b>What the percentage means.</b> How much of the exam's content you have read, run and defended. It doesn't predict your score. {link("See its files", files("ccar-p-tracker"))}.</p></div>
+<div class="sect" id="skill-ccar-p"><h2>Architect</h2><p><code>ccar-p</code> lets Claude work as a solution architect. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p>{work}
+<h3 style="margin-top:26px">How it writes a decision record</h3>{steps("It creates the next numbered file in <code>docs/adr</code>, or in the folder that your project already uses.", "It fills in the constraints of each stakeholder, the rejected options, the evidence and the risks. What it doesn't know stays marked as TODO.", 'A script looks for risks without an owner, percentages without a margin and promises such as "it won\'t hallucinate".', 'The record stays "proposed" until you say who accepted it.')}
+<p><b>Comes with</b> eight reference files, a calculator for cost, latency, caching and test noise, and templates for reviews and records. See {link("a finished example", files("ccar-p").replace("/tree/", "/blob/") + "/references/example-adr.md")}, with an invented company and invented figures, or {link("all its files", files("ccar-p"))}.</p></div>
+<div class="sect"><h2>What they won't do</h2><p>They aren't certified and don't speak for Anthropic. The architect advises and people decide, and it won't declare a system compliant. The coach never presents its questions as real exam items. The facts date from December 2026, so check prices, limits and features on the linked pages.</p></div></div></section>"""
 
 
 def skill_file():
@@ -369,10 +407,10 @@ python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in do
 python recipes/run_all.py 3          # one domain</pre></div>
 <p>Two recipes (2.3 and 5.2) can also send their request to Claude. Install the <code>anthropic</code> package, set <code>ANTHROPIC_API_KEY</code> and add <code>--live</code>. That uses paid tokens.</p>
 <details class="more"><summary>All recipes</summary><div class="body"><table><thead><tr><th>No.</th><th>File</th><th>What you build</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
-<div class="sect"><h2>Learn inside Claude Code</h2><p>The <code>ccar-p-learn</code> skill is a study coach. It explains an objective, lets you predict and run its recipe, asks one question at a time and remembers where you were. Paste these in your terminal:</p>
+<div class="sect"><h2>Learn inside Claude Code</h2><p>The <a href="#skill-ccar-p-learn"><code>ccar-p-learn</code></a> skill is a study coach. It explains an objective, lets you predict and run its recipe, asks one question at a time and remembers where you were. Paste these in your terminal:</p>
 {CONNECT}
 <p>Then start Claude Code and say "teach me CCAR-P", "quiz me on domain 3" or "what should I study today?" The notes, recipes and questions come with it, so you don't need a copy of the repository.</p>
-<p>Using another coding agent? Run <code>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn</code>. It replaces the older <code>ccar-p-tracker</code> and reads the same progress file.</p></div>
+<p>Using another coding agent? Run <code>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn</code>. The <a href="#skills">skills page</a> explains all three skills.</p></div>
 <div class="sect"><h2>Move your progress</h2><p>This page keeps progress in this browser only. Save it as a file and ask the study coach to import it, or paste the coach's export here.</p>
 <div class="split" style="margin-top:14px"><div><label for="export">Progress from this page</label><textarea id="export" readonly></textarea><div class="btns"><button type="button" data-copy="#export">Copy progress</button><button type="button" id="reset">Clear progress</button></div></div>
 <div><label for="import">Progress from the skill</label><textarea id="import" placeholder='{{"version":1,"exam":"CCAR-P", …'></textarea><div class="btns"><button type="button" id="load">Load progress</button></div><p id="said" role="status"></p></div></div></div></div></section>"""
@@ -438,13 +476,10 @@ def plan_section(domains):
 <p>Code, recipes and figures: {link("GitHub repository", REPO)}</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
-<div class="sect" id="learn"><div class="split"><div><h2>Follow this guide inside Claude Code</h2><p>Connect the study coach once. It teaches one objective at a time, runs the recipes, quizzes you and remembers your progress between sessions.</p></div>
-<div><h3>Paste in your terminal</h3>{CONNECT}
-<p>Then start Claude Code and say: "Teach me CCAR-P", or "What should I study today?"</p></div></div></div>
-<div class="sect" id="skill"><div class="split"><div><h2>Put it to work: the architect skill</h2><p>Let Claude work as a solution architect with the knowledge in this guide. It designs and reviews systems, finds out why they fail or cost too much, and writes decision records (ADRs) into your project.</p>
-<p class="btns"><a class="cta" href="{SITE}ccar-p.skill" download>Download the skill</a><a class="cta alt" href="#skills">What it does</a></p></div>
-<div><h3>Claude Code and other coding agents</h3><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div>
-<p>Then ask: "Review this agent design", or "Write an ADR for this decision".</p></div></div></div>
+<div class="sect" id="skill"><h2>Three skills that go with this guide</h2><p style="max-width:72ch">Study with Claude, keep your record and then put the knowledge to work. One install gives you all three.</p>
+<div class="three">{"".join(f'<div><h3>{title}</h3><p><code>{name}</code></p><p>{short}</p><p class="say">{say}</p><p><a href="#skill-{name}">How it works</a></p></div>' for name, title, short, say in SKILLS)}</div>
+<div class="split"><div><h3>Paste in your terminal, then start Claude Code</h3>{CONNECT}</div>
+<div><h3>Claude app</h3><p>The architect also works without Claude Code.</p><p class="btns"><a class="cta" href="{SITE}ccar-p.skill" download>Download the architect</a><a class="cta alt" href="#skills">All details</a></p></div></div></div>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
 <div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Look at its recipe picture and say what it proves. Then open the code, press "Edit and run" and make the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
 <p>Small numbers open the official page behind a fact, and "Go deeper" lists what to read next. Explanations, decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
@@ -517,7 +552,8 @@ def build():
             **architect.lessons(domains, architectures()[1], PATHS, (ROOT / "content/foundations.md").read_text(), READING, SOURCES),
             **{f"skills/ccar-p-learn/recipes/{p.name}": p.read_text() for p in sorted((ROOT / "recipes").glob("*.py")) if p.name != "run_all.py"},
             "skills/ccar-p-learn/references/questions.json": "[\n" + ",\n".join(json.dumps({"id": n, **q}, ensure_ascii=False) for n, q in enumerate(data["questions"], 1)) + "\n]\n",
-            "skills/ccar-p-learn/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
+            **{f"skills/{name}/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n" for name in ("ccar-p-learn", "ccar-p-tracker")},
+            "skills/ccar-p-tracker/scripts/tracker.py": (ROOT / "skills/ccar-p-learn/scripts/learn.py").read_text()}
 
 
 if __name__ == "__main__":

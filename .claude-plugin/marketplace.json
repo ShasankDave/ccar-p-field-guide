@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ccar-p",
-      "description": "A study coach for CCAR-P that teaches, quizzes and keeps progress, and an architect that designs, reviews and writes decision records",
+      "description": "Three skills: a study coach for CCAR-P, a progress tracker, and an architect that designs, reviews and writes decision records",
       "source": "./",
       "strict": false,
       "homepage": "https://shasankdave.github.io/ccar-p-field-guide/",
@@ -16,6 +16,7 @@
       "category": "learning",
       "skills": [
         "./skills/ccar-p-learn",
+        "./skills/ccar-p-tracker",
         "./skills/ccar-p"
       ]
     }

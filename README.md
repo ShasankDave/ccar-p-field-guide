@@ -45,35 +45,32 @@ Recipes 2.3 and 5.2 can also send their request to Claude: `pip install anthropi
 
 Fork the repository, open **Settings, Pages**, choose **Deploy from a branch**, then `main` and `/docs`.
 
-## Learn inside Claude Code
+## Three skills
 
-Paste these two lines in your terminal:
+| Skill | Job | Say, for example |
+|---|---|---|
+| [`ccar-p-learn`](skills/ccar-p-learn) | Study coach: explains an objective, runs its recipe, quizzes you and follows the 7-day plan | "Teach me 3.8" |
+| [`ccar-p-tracker`](skills/ccar-p-tracker) | Progress tracker: shows and records progress, names the next objective, moves progress to and from the website | "How am I doing?" |
+| [`ccar-p`](skills/ccar-p) | Architect: designs, reviews and troubleshoots systems built on Claude, and writes decision records | "Review this agent design" |
+
+Install all three in Claude Code. Paste this in your terminal, then start Claude Code:
 
 ```bash
 claude plugin marketplace add ShasankDave/ccar-p-field-guide
 claude plugin install ccar-p@ccar-p-field-guide
 ```
 
-Then start Claude Code and say "teach me CCAR-P", "quiz me on domain 3" or "what should I study today?" The study coach explains each objective, runs its recipe, asks one question at a time and keeps your progress in `~/.ccar-p/progress.json`. The notes, recipes and questions come with it. The plugin also contains the architect skill below.
+One skill, or another coding agent: `npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn`, with the skill that you want. For the Claude app, [download the architect as one file](https://shasankdave.github.io/ccar-p-field-guide/ccar-p.skill). The site [explains all three](https://shasankdave.github.io/ccar-p-field-guide/#skills).
 
-For another coding agent: `npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn`. This skill replaces `ccar-p-tracker` and reads the same progress file.
-
-## Add the architect skill
+The coach and the tracker share one file, `~/.ccar-p/progress.json`. Their scripts and those of the architect also work on their own:
 
 ```bash
-npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p
-```
-
-Or [download the skill as one file](https://shasankdave.github.io/ccar-p-field-guide/ccar-p.skill) for the Claude app. The site has [a page about it](https://shasankdave.github.io/ccar-p-field-guide/#skills).
-
-It designs, reviews and troubleshoots systems built on Claude, and writes architecture decision records. Try "review this agent design" or "write an ADR for this decision". Two scripts also work on their own:
-
-```bash
+python skills/ccar-p-tracker/scripts/tracker.py next
 python skills/ccar-p/scripts/calc.py task-cost --option "A=0.06,0.94" --option "B=0.15,0.98" --failure-cost 4
 python skills/ccar-p/scripts/adr.py new "Run the assistant as our own loop" --dir docs/adr
 ```
 
-Its references are built from `content/` by `python build.py`, so edit the notes and not those files.
+The references, the recipes inside the coach and `tracker.py` are built by `python build.py`. Edit `content/`, `recipes/` and `skills/ccar-p-learn/scripts/learn.py` instead.
 
 ## Change something
 

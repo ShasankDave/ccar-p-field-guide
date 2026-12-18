@@ -100,8 +100,17 @@ def progress_file():
     return here if here.exists() else pathlib.Path.home() / ".ccar-p/progress.json"
 
 
+def find(name):
+    """A file of the study coach: here, in the coach beside this skill, or in a clone of the repository."""
+    here = pathlib.Path.cwd()
+    for folder in (SKILL, SKILL.parent / "ccar-p-learn", *(f / "skills/ccar-p-learn" for f in (here, *here.parents))):
+        if (folder / name).exists():
+            return folder / name
+    sys.exit(f"{pathlib.Path(name).name} comes with the ccar-p-learn skill, which isn't installed beside this one. Nothing was recorded.")
+
+
 def bank():
-    return {q["id"]: q for q in json.loads((SKILL / "references/questions.json").read_text(encoding="utf-8"))}
+    return {q["id"]: q for q in json.loads(find("references/questions.json").read_text(encoding="utf-8"))}
 
 
 def pool(questions, name):
@@ -264,7 +273,7 @@ def main():
             print("Open objectives: " + ", ".join(waiting))
     elif args.command == "show":
         o = OBJECTIVES[key]
-        print(f"{key} {o['title']}\n{o['asks']}\nNotes: {SKILL / 'references/notes' / (o['domain'] + '.md')}\nRecipe: {SKILL / o['recipe']}\nPicture: {SITE}#o{key.replace('.', '-')}")
+        print(f"{key} {o['title']}\n{o['asks']}\nNotes: {find('references/notes/' + o['domain'] + '.md')}\nRecipe: {find(o['recipe'])}\nPicture: {SITE}#o{key.replace('.', '-')}")
     elif args.command in ("question", "answer"):
         print(OBJECTIVES[key][args.command])
     elif args.command == "import":
@@ -277,7 +286,7 @@ def main():
         save(args.file, progress)
         print(f"Imported {len(progress['objectives'])} objectives into {args.file}")
     elif args.command == "lab":
-        path = SKILL / OBJECTIVES[key]["recipe"]
+        path = find(OBJECTIVES[key]["recipe"])
         done = subprocess.run([sys.executable, path.name], cwd=path.parent)
         if done.returncode:
             sys.exit(f"\n{path.name} failed, so {key} is not marked.")
