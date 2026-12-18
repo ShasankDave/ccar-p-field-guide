@@ -24,6 +24,13 @@ WEIGHTS = {"d1": 18, "d2": 13, "d3": 21, "d4": 17, "d5": 16, "d6": 7, "d7": 8}
 OLD = {"d1": 17, "d2": 13, "d3": 19, "d4": 16, "d5": 14, "d6": 14, "d7": 7}
 SHORT = {"d1": "Design", "d2": "Models", "d3": "Integration", "d4": "Evaluation", "d5": "Safety", "d6": "Handoff", "d7": "Enablement"}
 
+BASES = {"P": "https://platform.claude.com/docs/en", "C": "https://code.claude.com/docs/en", "A": "https://www.anthropic.com",
+         "B": "https://github.com/anthropics/claude-cookbooks/blob/main", "M": "https://modelcontextprotocol.io"}
+READING = {}
+for _line in re.findall(r"^F?\d\.\d \| .+$", (ROOT / "content/reading.md").read_text(), re.M):
+    _id, _title, _url, *_why = _line.split(" | ")
+    READING.setdefault(_id, []).append((_title, BASES[_url[0]] + _url[1:], _why[0] if _why else ""))
+
 CAPTIONS = {
     "d1": ("Each runtime moves another layer from you to Anthropic.", "Read across a row to see who supplies that layer. From the Claude API skill."),
     "d2": ("Breakpoints belong where the prompt stops repeating.", "Read top to bottom in render order. From Anthropic's prompt caching reference."),
@@ -53,7 +60,22 @@ def inline(text):
 def cite(match):
     key = match[1]
     title = html.escape(SOURCES[key][0])
-    return f'<sup class="c"><a href="#s-{key}" title="{title}" aria-label="Source: {title}">{ORDER.index(key) + 1}</a></sup>'
+    return f'<sup class="c"><a href="{html.escape(SOURCES[key][1])}" target="_blank" rel="noopener" title="{title}" aria-label="Source: {title}">{ORDER.index(key) + 1}</a></sup>'
+
+
+def link(title, url):
+    return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(title)}</a>'
+
+
+def cited(*texts):
+    keys = dict.fromkeys(k for t in texts for k in re.findall(r"\[([a-z]+)\]", t))
+    return ", ".join(link(*SOURCES[k][:2]) for k in keys)
+
+
+def further(o):
+    """The official pages behind an objective, then two that go deeper."""
+    items = "".join(f"<li>{link(t, u)}<span>{inline(why)}</span></li>" for t, u, why in READING[o["id"]])
+    return f'<div class="further"><h3>Go deeper</h3><ul>{items}</ul><p>Sources for these notes: {cited(*o["know"])}.</p></div>'
 
 
 def plain(text):
@@ -163,6 +185,7 @@ def objective(o):
     return f"""<article class="obj" id="o{o['id'].replace('.', '-')}"><header><h2><span>{o['id']}</span>{inline(o['title'])}</h2>{ticks(o)}</header>
 <div class="cols"><div><p class="asks">{inline(o['asks'])}</p><ul class="know">{know}</ul></div>
 <div><div class="rule"><h3>How to decide</h3><p>{inline(o['decide'])}</p></div><div class="rule"><h3>Best practice</h3><p>{inline(o['do'])}</p></div><div class="rule"><h3>Anti-pattern</h3><p>{inline(o['avoid'])}</p></div></div></div>
+{further(o)}
 <details><summary>Check yourself</summary><div class="body"><p>{inline(o['q'])}</p><details><summary>Show the answer</summary><div class="body"><p>{inline(o['a'])}</p></div></details></div></details>
 <details><summary>Recipe: {o['file']}</summary><div class="body"><p>{inline(o['recipe_text'])}</p><p><code>python recipes/{o['file']}</code></p>{note}
 <div class="code tall"><div class="btns">{play}<button type="button" data-copy>Copy</button></div><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre class="printed" tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details></article>"""
@@ -183,7 +206,8 @@ def foundations_section():
         rows = []
         for item in re.split(r"^### ", group, flags=re.M)[1:]:
             title, fact, trap = item.strip().split("\n")[:3]
-            rows.append(f'<div class="pair"><h3>{inline(title)}</h3><p>{inline(fact)}</p><p class="bad">{inline(trap.replace("**Trap.** ", ""))}</p></div>')
+            more = ", ".join(link(t, u) for t, u, _ in READING["F" + title[:3]])
+            rows.append(f'<div class="pair"><h3>{inline(title)}<small>Read: {more}</small></h3><p>{inline(fact)}</p><p class="bad">{inline(trap.replace("**Trap.** ", ""))}</p></div>')
         out.append(f'<div class="layer"><h2>{group.partition(chr(10))[0]}</h2>{"".join(rows)}</div>')
     return f"""<section id="foundations"><div class="wrap"><div class="dhead"><h1>Foundations primer</h1><p>{inline(head.strip().split(chr(10) * 2)[1])}</p></div>
 <p class="cap">The red cross marks the trap. Numbers here follow the Foundations guide, not the Professional one. <a href="#mock">Take the 12-question check</a></p>{"".join(out)}</div></section>"""
@@ -203,7 +227,7 @@ def patterns_section():
             title = pair.partition("\n")[0]
             bad, good, objs = (re.search(rf"^\*\*{f}\.\*\* (.+)$", pair, re.M)[1] for f in ("Anti-pattern", "Best practice", "Objectives"))
             links = ", ".join(f'<a href="#o{n.replace(".", "-")}">{n}</a>' for n in re.findall(r"\d\.\d", objs))
-            pairs.append(f'<div class="pair"><h3>{inline(title)}<small>Objectives {links}</small></h3><p class="bad">{inline(bad)}</p><p class="good">{inline(good)}</p></div>')
+            pairs.append(f'<div class="pair"><h3>{inline(title)}<small>Objectives {links}</small><small>Read: {cited(bad, good)}</small></h3><p class="bad">{inline(bad)}</p><p class="good">{inline(good)}</p></div>')
         out.append(f'<div class="layer"><h2>{name}</h2>{"".join(pairs)}</div>')
     return f"""<section id="patterns"><div class="wrap"><div class="dhead"><h1>Best practices and anti-patterns</h1><p>Eighteen designs you will meet in a review, each with the reason it fails and the design that replaces it.</p></div>
 {figure("arch")}
@@ -301,7 +325,7 @@ def plan_section(domains):
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
 <div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Predict what its recipe prints, then press "Edit and run". Make the "then try" change and run it again.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
-<p>Small numbers link to the source of a fact. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
+<p>Small numbers open the official page behind a fact, and "Go deeper" lists what to read next. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
 <div class="sect" id="coverage"><h2>Is this all you need?</h2><p style="max-width:72ch">For the syllabus, yes. For passing, no site can promise that. Checked against both exam guides on 18 December 2026.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What the guide asks for</th><th>Here</th><th>Where</th></tr></thead><tbody>
 <tr><td>All 39 Professional objectives</td><td>Covered</td><td><a href="#d1">Domains 1 to 7</a></td></tr>

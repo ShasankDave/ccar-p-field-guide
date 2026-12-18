@@ -68,6 +68,8 @@ footer{background:var(--concrete);padding:32px 0;font-size:15px}footer p{max-wid
 .obj h2 span{color:var(--soft);margin-right:.35em;font-variant-numeric:tabular-nums}
 .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;margin-top:20px}
 .asks{color:var(--soft);max-width:66ch}.know{margin-top:16px;padding-left:1.1em;max-width:68ch}.know li+li{margin-top:9px}
+.further{margin-top:24px;border-top:1px solid var(--concrete);padding-top:16px}.further h3{font-size:16px}.further ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}.further li a{font-weight:600;display:inline-block;padding:3px 0}.further li span{display:block;font-size:15px;color:var(--soft)}.further p{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.further ul{grid-template-columns:minmax(0,1fr)}}
 .rule{background:var(--plane);padding:18px 20px}.rule+.rule{margin-top:6px}.rule h3{font-size:16px;margin-bottom:3px}
 sup.c{font-size:12px;line-height:0;margin-left:1px}sup.c a{color:var(--soft);text-decoration:none;padding:0 2px}sup.c a:hover{text-decoration:underline}
 .obj details,.more{margin-top:14px;border:1px solid var(--concrete)}

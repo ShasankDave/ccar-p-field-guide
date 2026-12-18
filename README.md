@@ -56,7 +56,7 @@ Then ask Claude "what should I study next for CCAR-P?" The script also works wit
 
 | To change | Edit | Then run |
 |---|---|---|
-| Notes or questions | `content/d1.md` to `d7.md`, `patterns.md`, `foundations.md` | `python build.py` |
+| Notes or questions | `content/d1.md` to `d7.md`, `patterns.md`, `foundations.md`, `reading.md` | `python build.py` |
 | Mock questions or the 7-day plan | `content/questions.json`, `content/week.json` | `python build.py` |
 | A source | `content/sources.json` | `python build.py` |
 | A recipe | `recipes/` | `python build.py` (it runs them all) |

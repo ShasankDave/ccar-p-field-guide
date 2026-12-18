@@ -128,7 +128,7 @@ function drawResult(focus) {
       const li = el('li', { className: i < q.a.length ? 'yes' : item.pick.includes(i) ? 'no' : '' }, text(q, i));
       if (item.pick.includes(i)) li.append(el('b', {}, ' (your answer)'));
       return li;
-    })), el('p', {}, q.why), el('p', {}, el('a', { href: '#o' + q.o.replace('.', '-') }, 'Open the notes')));
+    })), el('p', {}, q.why), el('p', {}, el('a', { href: '#o' + q.o.replace('.', '-') }, 'Open the notes and further reading')));
     box.append(body); return box;
   }));
   if (focus) $('#mock-score').focus({ preventScroll: true });
