@@ -57,6 +57,9 @@ def inline(text):
     return "".join(out)
 
 
+REPO = "https://github.com/ShasankDave/ccar-p-field-guide"
+
+
 def cite(match):
     key = match[1]
     title = html.escape(SOURCES[key][0])
@@ -388,7 +391,8 @@ def plan_section(domains):
     return f"""<section id="plan" class="on"><div class="wrap"><div class="hero"><div><h1>CCAR-P field guide</h1>
 <p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
 <p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p>
-<p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p></div>
+<p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p>
+<p>Code, recipes and figures: {link("GitHub repository", REPO)}</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
@@ -443,7 +447,7 @@ def build():
 {lab_section(domains)}
 {mock_section(domains)}
 {sources_section()}</main>
-<footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions.</p></div></footer>
+<footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions. {link("View the code on GitHub", REPO)}</p></div></footer>
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>
 <script>
 {(ROOT / "site/app.js").read_text()}</script>
