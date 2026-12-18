@@ -59,6 +59,8 @@ Then ask Claude "what should I study next for CCAR-P?" The script also works wit
 npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p
 ```
 
+Or [download the skill as one file](https://shasankdave.github.io/ccar-p-field-guide/ccar-p.skill) for the Claude app. The site has [a page about it](https://shasankdave.github.io/ccar-p-field-guide/#skills).
+
 It designs, reviews and troubleshoots systems built on Claude, and writes architecture decision records. Try "review this agent design" or "write an ADR for this decision". Two scripts also work on their own:
 
 ```bash

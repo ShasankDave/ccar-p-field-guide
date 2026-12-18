@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
@@ -134,6 +135,13 @@ class Architect(unittest.TestCase):
         for path in (self.skill / "references").glob("*.md"):
             self.assertIn(f"references/{path.name}", text)
             self.assertNotRegex(path.read_text().partition("## Sources")[0], r"\b[Tt]he exam\b|[Tt]he guide", path.name)
+
+    def test_download_matches_the_folder(self):
+        with zipfile.ZipFile(ROOT / "docs/ccar-p.skill") as z:
+            self.assertEqual(z.testzip(), None)
+            self.assertEqual({n: z.read(n) for n in z.namelist()},
+                             {"ccar-p/" + p.relative_to(self.skill).as_posix(): p.read_bytes() for p in self.skill.rglob("*") if p.is_file() and "__pycache__" not in p.parts})
+        self.assertIn('href="#skills"', (ROOT / "docs/index.html").read_text())
 
     def test_adr_from_new_to_checked(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tokenize
+import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import architect  # noqa: E402
@@ -61,6 +62,7 @@ def inline(text):
 
 
 REPO = "https://github.com/ShasankDave/ccar-p-field-guide"
+SITE = "https://shasankdave.github.io/ccar-p-field-guide/"
 
 
 def cite(match):
@@ -317,6 +319,36 @@ def patterns_section():
 {"".join(out)}</div></section>"""
 
 
+def skills_section():
+    tree = f"{REPO}/tree/main/skills/ccar-p"
+    asks = [("Design", "Design a Claude assistant that answers policy questions for 2,000 branch staff.", "The simplest design that meets your constraints, what it costs and which options lost."),
+            ("Review", "Review this agent design before we go live.", "Findings ranked by exposure, each with its smallest fix."),
+            ("Decide", "Should we run this on Bedrock or on the Claude API?", "One choice, why the other lost, and what would change it."),
+            ("Diagnose", "Why did our Claude bill double this month?", "The first broken layer, the evidence and how to confirm the fix."),
+            ("Document", "Write an ADR for this decision.", "A numbered decision record in your project, checked for gaps.")]
+    rows = "".join(f"<tr><td><b>{a}</b></td><td>“{b}”</td><td>{c}</td></tr>" for a, b, c in asks)
+    return f"""<section id="skills"><div class="wrap"><div class="dhead"><h1>Architect skill</h1><p>The <code>ccar-p</code> skill lets Claude work as a solution architect with the knowledge in this guide. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p></div>
+<div class="sect"><h2>Get the skill</h2><div class="split"><div><h3>Claude app</h3><p>Download the file, then upload it where you manage your skills. Your organization may have to allow that.</p><p style="margin-top:14px"><a class="go" href="{SITE}ccar-p.skill" download>Download ccar-p.skill</a></p></div>
+<div><h3>Claude Code and other coding agents</h3><p>Run this in your project folder.</p><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div></div></div>
+<p style="margin-top:18px">Read it first: {link("the skill and its files on GitHub", tree)}.</p></div>
+<div class="sect"><h2>What to ask</h2><div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>For example</th><th>What you get</th></tr></thead><tbody>{rows}</tbody></table></div></div>
+<div class="sect"><h2>How it writes a decision record</h2><ol class="steps"><li>It creates the next numbered file in <code>docs/adr</code>, or in the folder that your project already uses.</li><li>It fills in the constraints of each stakeholder, the rejected options, the evidence and the risks. What it doesn't know stays marked as TODO.</li><li>A script looks for risks without an owner, percentages without a margin and promises such as "it won't hallucinate".</li><li>The record stays "proposed" until you say who accepted it.</li></ol>
+<p>See {link("a finished example", tree.replace("/tree/", "/blob/") + "/references/example-adr.md")}, with an invented company and invented figures.</p></div>
+<div class="sect"><h2>What it won't do</h2><p>It isn't certified, doesn't speak for Anthropic and won't declare a system compliant. It advises, and people decide. Its facts date from December 2026, so it checks prices and features on the official page, or tells you to.</p>
+<p>Studying for the exam? The <a href="#lab">Lab</a> has a second skill, <code>ccar-p-tracker</code>, that quizzes you and keeps your progress.</p></div></div></section>"""
+
+
+def skill_file():
+    """The skill as one file to download. Stored without compression and with a fixed date, so a rebuild gives the same bytes."""
+    folder, out = ROOT / "skills/ccar-p", io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        for path in sorted(p for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
+            info = zipfile.ZipInfo("ccar-p/" + path.relative_to(folder).as_posix(), (2026, 12, 18, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            z.writestr(info, path.read_bytes())
+    return out.getvalue()
+
+
 def lab_section(domains):
     meters = "".join(f'<span>{d["id"][1]}. {SHORT[d["id"]]}, {d["weight"]}%</span><div class="bar" data-meter="{d["id"]}"><i style="width:0"></i></div><span data-pct="{d["id"]}">0%</span>' for d in domains)
     scope = '<option value="all">All domains</option>' + "".join(f'<option value="{d["id"]}">{d["id"][1]}. {SHORT[d["id"]]}</option>' for d in domains)
@@ -335,9 +367,6 @@ python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in do
 python recipes/run_all.py 3          # one domain</pre></div>
 <p>Two recipes (2.3 and 5.2) can also send their request to Claude. Install the <code>anthropic</code> package, set <code>ANTHROPIC_API_KEY</code> and add <code>--live</code>. That uses paid tokens.</p>
 <details class="more"><summary>All recipes</summary><div class="body"><table><thead><tr><th>No.</th><th>File</th><th>What you build</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
-<div class="sect"><h2>Work with the architect</h2><p>The <code>ccar-p</code> skill turns these notes into a working colleague. It designs and reviews systems built on Claude, does the arithmetic, and writes numbered decision records into your project.</p>
-<div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div>
-<p>Then ask Claude "review this agent design" or "write an ADR for this decision". It advises, and people decide.</p></div>
 <div class="sect"><h2>Track it with Claude</h2><p>The <code>ccar-p-tracker</code> skill is in the repository. It picks your next objective, runs the recipe before it marks it done, quizzes you one question at a time and keeps the score in <code>ccar-p-progress.json</code>.</p>
 <div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker</pre></div>
 <p>Then ask Claude "what should I study next for CCAR-P?" Without the skill, the script works alone:</p>
@@ -407,7 +436,8 @@ def plan_section(domains):
 <p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
 <p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p>
 <p>Official exam guides (PDF): {link("Professional, v1.1", SOURCES["guide"][1])} and {link("Foundations, v1.1", SOURCES["found"][1])}</p>
-<p>Code, recipes and figures: {link("GitHub repository", REPO)}</p></div>
+<p>Code, recipes and figures: {link("GitHub repository", REPO)}</p>
+<p>Put it to work: <a href="#skills">the architect skill</a> designs, reviews and writes decision records with Claude.</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
@@ -446,7 +476,7 @@ def build():
 
     nav = (tabs([("plan", "Overview"), ("week", "7-day plan")])
            + f'<div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub">{tabs((k, f"{k[1]}. {SHORT[k]}") for k in WEIGHTS)}</div></div>'
-           + tabs([("foundations", "Foundations"), ("architectures", "Architectures"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
+           + tabs([("foundations", "Foundations"), ("architectures", "Architectures"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("skills", "Skill"), ("sources", "Sources")]))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
@@ -462,6 +492,7 @@ def build():
 {patterns_section()}
 {lab_section(domains)}
 {mock_section(domains)}
+{skills_section()}
 {sources_section()}</main>
 <footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions. {link("View the code on GitHub", REPO)}</p></div></footer>
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>
@@ -482,14 +513,17 @@ def build():
 
 
 if __name__ == "__main__":
-    files = build()
+    files = {name: text.encode() for name, text in build().items()}
+    for name, text in files.items():  # the skill file contains the references, so they are written before it
+        if "--check" not in sys.argv:
+            (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / name).write_bytes(text)
+    files["docs/ccar-p.skill"] = skill_file()
     if "--check" in sys.argv:
-        stale = [n for n, text in files.items() if not (ROOT / n).exists() or (ROOT / n).read_text() != text]
+        stale = [n for n, data in files.items() if not (ROOT / n).exists() or (ROOT / n).read_bytes() != data]
         if stale:
             raise SystemExit(f"out of date, run python build.py: {', '.join(stale)}")
         print("docs/ is up to date")
     else:
-        for name, text in files.items():
-            (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
-            (ROOT / name).write_text(text)
+        (ROOT / "docs/ccar-p.skill").write_bytes(files["docs/ccar-p.skill"])
         print(f"wrote {len(files)} files, index.html is {len(files['docs/index.html']) // 1024} KB")

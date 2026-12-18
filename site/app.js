@@ -52,7 +52,7 @@ document.addEventListener('change', e => {
   const v = of(o); v[s] = e.target.checked; v.updated = today(); save();
 });
 
-/* views: #plan, #week, #mock, #d1 to #d7, #architectures, #patterns, #lab, #sources, and #o3-8 for one objective */
+/* views: #plan, #week, #mock, #d1 to #d7, #architectures, #patterns, #lab, #skills, #sources, and #o3-8 for one objective */
 /* the menu: one button on phones, a Domains list on wider screens */
 const fold = keep => ['#menu', '#domains'].forEach(b => { if (b !== keep) $(b).setAttribute('aria-expanded', 'false'); });
 addEventListener('click', e => {
