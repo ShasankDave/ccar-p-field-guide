@@ -10,7 +10,7 @@ Keep an honest record for one learner across the 39 objectives of the CCAR-P exa
 
 `scripts/tracker.py`, beside this file, owns the record. Run it by its full path with `python3`. Never edit the progress file by hand and never estimate a number yourself.
 
-Progress is in `ccar-p-progress.json` in the current folder if that file exists, and otherwise in `~/.ccar-p/progress.json`. `ccar-p-learn` uses the same file, so both always agree.
+Progress is in `ccar-p-progress.json` in the current folder if that file exists, and otherwise in `~/.ccar-p/progress.json`. `ccar-p-learn` uses the same file, so both always agree. In the Claude app a new chat may start without that file. Then ask for a save code, and give a new one at the end.
 
 ## What to run
 
@@ -26,6 +26,8 @@ Progress is in `ccar-p-progress.json` in the current folder if that file exists,
 | "I can defend 3.8" | `defend 3.8` | Ask why one other option loses first |
 | "I got 4.4 wrong" | `missed 4.4` | It comes back sooner in `next` |
 | "Copy it to the website" | `export` | Paste the line in the Lab page under "Progress from the skill" |
+| "Give me a save code" | `save` | Give the line in a code block, to paste into the next chat in the Claude app |
+| "Here is my save code" | `resume CODE` | It replaces the record here with the one in the code |
 | "Load it from the website" | `import FILE` | Show `status` first and ask, because it replaces the stages |
 
 ## Rules

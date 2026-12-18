@@ -5,6 +5,7 @@ Progress is in ./ccar-p-progress.json if that file exists, and otherwise in ~/.c
 `export` and `import` use the shape of the Lab page on the website, so progress moves both ways.
 """
 import argparse
+import base64
 import datetime
 import json
 import os
@@ -13,6 +14,7 @@ import random
 import re
 import subprocess
 import sys
+import zlib
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 REFERENCE = json.loads((SKILL / "references/objectives.json").read_text(encoding="utf-8"))
@@ -113,6 +115,27 @@ def bank():
     return {q["id"]: q for q in json.loads(find("references/questions.json").read_text(encoding="utf-8"))}
 
 
+def pack(progress):
+    """Everything in one line of text, for a chat that can't keep files."""
+    raw = json.dumps(progress, separators=(",", ":")).encode()
+    return "CCARP1." + base64.urlsafe_b64encode(zlib.compress(raw, 9)).decode().rstrip("=")
+
+
+def unpack(text):
+    found = re.search(r"CCARP1\.([A-Za-z0-9_\-\s]+)", text)
+    if not found:
+        raise ValueError("this is not a save code")
+    body = re.sub(r"\s", "", found[1])
+    try:
+        engine = zlib.decompressobj()
+        raw = engine.decompress(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)), 200_000)
+        if not engine.eof:
+            raise ValueError
+        return clean(json.loads(raw))
+    except (ValueError, zlib.error):
+        raise ValueError("the save code is incomplete or damaged") from None
+
+
 def pool(questions, name):
     """The numbers in one set. `full` is the 60-question mock, `diagnostic` takes two objectives from each domain."""
     if name in ("found", "artifact", "hard"):
@@ -209,6 +232,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="progress by domain")
     sub.add_parser("next", help="the three best objectives to study now")
+    sub.add_parser("save", help="print a save code with all progress, for a chat that can't keep files")
+    sub.add_parser("resume", help="continue from a save code").add_argument("code", help="the code, or - for standard input")
     sub.add_parser("export", help="print progress to paste into the Lab page")
     day = sub.add_parser("day", help="the current day of the seven-day plan, or another one")
     day.add_argument("number", type=int, nargs="?", choices=range(1, 8))
@@ -293,6 +318,15 @@ def main():
         entry(progress, key)["lab"] = True
         save(args.file, progress)
         print(f"\n{key}: recipe run")
+    elif args.command == "save":
+        print(pack(progress))
+    elif args.command == "resume":
+        try:
+            progress = unpack(sys.stdin.read() if args.code == "-" else args.code)
+        except ValueError as error:
+            sys.exit(f"Nothing changed: {error}")
+        save(args.file, progress)
+        print(f"Resumed on day {progress.get('day', 1)} with {len(progress['objectives'])} objectives started and {len(progress.get('answers', {}))} questions answered")
     elif args.command == "exam":
         progress["exam_date"] = args.date.isoformat()
         save(args.file, progress)

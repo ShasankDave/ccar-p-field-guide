@@ -339,8 +339,8 @@ def skills_section():
         return '<ol class="steps">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
     compare = "".join(f'<tr><td><a href="#skill-{n}">{t}</a><br><code>{n}</code></td><td>{when}</td><td>{keeps}</td><td>{where}</td></tr>' for (n, t, _, _), (when, keeps, where) in zip(SKILLS, [
-        ("You want to learn or be quizzed", "Your progress, between sessions", "Claude Code"),
-        ("You want to know or record where you stand", "The same progress file", "Claude Code"),
+        ("You want to learn or be quizzed", "Your progress, between sessions", "Claude Code and the Claude app"),
+        ("You want to know or record where you stand", "The same progress file", "Claude Code and the Claude app"),
         ("You design, review or document a real system", "Decision records in your project", "Claude Code and the Claude app")]))
     learn = asks("What happens", [
         ("Teach me CCAR-P", "It asks for your exam date and offers the 14-question diagnostic, then starts where you are weakest."),
@@ -365,12 +365,14 @@ def skills_section():
 <p>You don't have to name a skill. Claude picks the one that fits what you ask.</p></div>
 <div class="sect"><h2>Install</h2><div class="split"><div><h3>All three, in Claude Code</h3><p>Paste in your terminal, then start Claude Code.</p>{CONNECT}<p>Update later with <code>claude plugin marketplace update ccar-p-field-guide</code>, and then <code>claude plugin update ccar-p@ccar-p-field-guide</code>.</p></div>
 <div><h3>One skill, or another coding agent</h3><p>Replace the last word with the skill that you want.</p><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn</pre></div>
-<h3 style="margin-top:22px">The architect, in the Claude app</h3><p>Download the file, then upload it where you manage your skills. Your organization may have to allow that.</p><p style="margin-top:12px"><a class="go" href="{SITE}ccar-p.skill" download>Download ccar-p.skill</a></p></div></div></div>
+</div></div>
+<h3 style="margin-top:30px">In the Claude app</h3><p>Download a file, then upload it where you manage your skills. Your organization may have to allow that.</p><p class="btns">{"".join(f'<a class="go" href="{SITE}{n}.skill" download>{t}</a>' for n, t, _, _ in SKILLS)}</p>
+<p>The app may start each chat with an empty folder. So the coach gives you a <b>save code</b> at the end of a session. Paste it into your next chat and you continue where you were.</p></div>
 <div class="sect" id="skill-ccar-p-learn"><h2>Study coach</h2><p><code>ccar-p-learn</code> takes you through all 39 objectives. It doesn't read the notes aloud. It makes you choose, predict and defend, because that is what the exam asks.</p>{learn}
 <h3 style="margin-top:26px">How one objective goes</h3>{steps("It explains the idea in plain words, with an example from your own work.", "You say it back. That earns <b>read</b>.", "You predict what the recipe shows, and it runs the recipe. A pass earns <b>lab</b>.", "You answer a question and say why another option loses. That earns <b>defend</b>.")}
 <p><b>Comes with</b> the notes, 39 recipes and 96 practice questions, so you don't need a copy of the repository. {link("See its files", files("ccar-p-learn"))}.</p></div>
 <div class="sect" id="skill-ccar-p-tracker"><h2>Progress tracker</h2><p><code>ccar-p-tracker</code> is the short version: no lessons, only your record. Use it for a quick look or to note what you did elsewhere.</p>{track}
-<p><b>Where the record is.</b> In <code>~/.ccar-p/progress.json</code> on your computer, or in <code>ccar-p-progress.json</code> if your folder has that file. The coach uses the same file. Nothing is sent to this website.</p>
+<p><b>Where the record is.</b> In <code>~/.ccar-p/progress.json</code> on your computer, or in <code>ccar-p-progress.json</code> if your folder has that file. The coach uses the same file. In the Claude app, a save code carries it to your next chat. Nothing is sent to this website.</p>
 <p><b>What the percentage means.</b> How much of the exam's content you have read, run and defended. It doesn't predict your score. {link("See its files", files("ccar-p-tracker"))}.</p></div>
 <div class="sect" id="skill-ccar-p"><h2>Architect</h2><p><code>ccar-p</code> lets Claude work as a solution architect. It finds the constraint that decides, picks the simplest design that meets it and says what that design costs.</p>{work}
 <h3 style="margin-top:26px">How it writes a decision record</h3>{steps("It creates the next numbered file in <code>docs/adr</code>, or in the folder that your project already uses.", "It fills in the constraints of each stakeholder, the rejected options, the evidence and the risks. What it doesn't know stays marked as TODO.", 'A script looks for risks without an owner, percentages without a margin and promises such as "it won\'t hallucinate".', 'The record stays "proposed" until you say who accepted it.')}
@@ -378,12 +380,12 @@ def skills_section():
 <div class="sect"><h2>What they won't do</h2><p>They aren't certified and don't speak for Anthropic. The architect advises and people decide, and it won't declare a system compliant. The coach never presents its questions as real exam items. The facts date from December 2026, so check prices, limits and features on the linked pages.</p></div></div></section>"""
 
 
-def skill_file():
-    """The skill as one file to download. Stored without compression and with a fixed date, so a rebuild gives the same bytes."""
-    folder, out = ROOT / "skills/ccar-p", io.BytesIO()
+def skill_file(name):
+    """A skill as one file to download. Stored without compression and with a fixed date, so a rebuild gives the same bytes."""
+    folder, out = ROOT / "skills" / name, io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
         for path in sorted(p for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
-            info = zipfile.ZipInfo("ccar-p/" + path.relative_to(folder).as_posix(), (2026, 12, 18, 0, 0, 0))
+            info = zipfile.ZipInfo(name + "/" + path.relative_to(folder).as_posix(), (2026, 12, 18, 0, 0, 0))
             info.external_attr = 0o644 << 16
             z.writestr(info, path.read_bytes())
     return out.getvalue()
@@ -479,7 +481,7 @@ def plan_section(domains):
 <div class="sect" id="skill"><h2>Three skills that go with this guide</h2><p style="max-width:72ch">Study with Claude, keep your record and then put the knowledge to work. One install gives you all three.</p>
 <div class="three">{"".join(f'<div><h3>{title}</h3><p><code>{name}</code></p><p>{short}</p><p class="say">{say}</p><p><a href="#skill-{name}">How it works</a></p></div>' for name, title, short, say in SKILLS)}</div>
 <div class="split"><div><h3>Paste in your terminal, then start Claude Code</h3>{CONNECT}</div>
-<div><h3>Claude app</h3><p>The architect also works without Claude Code.</p><p class="btns"><a class="cta" href="{SITE}ccar-p.skill" download>Download the architect</a><a class="cta alt" href="#skills">All details</a></p></div></div></div>
+<div><h3>Or download them for the Claude app</h3><p class="btns">{"".join(f'<a class="cta alt" href="{SITE}{n}.skill" download>{t}</a>' for n, t, _, _ in SKILLS)}</p><p><a href="#skills">How to install and use them</a></p></div></div></div>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
 <div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Look at its recipe picture and say what it proves. Then open the code, press "Edit and run" and make the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
 <p>Small numbers open the official page behind a fact, and "Go deeper" lists what to read next. Explanations, decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
@@ -558,16 +560,18 @@ def build():
 
 if __name__ == "__main__":
     files = {name: text.encode() for name, text in build().items()}
-    for name, text in files.items():  # the skill file contains the references, so they are written before it
+    for name, text in files.items():  # the skill files contain these, so they are written first
         if "--check" not in sys.argv:
             (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
             (ROOT / name).write_bytes(text)
-    files["docs/ccar-p.skill"] = skill_file()
+    packages = {f"docs/{name}.skill": skill_file(name) for name, *_ in SKILLS}
+    files |= packages
     if "--check" in sys.argv:
         stale = [n for n, data in files.items() if not (ROOT / n).exists() or (ROOT / n).read_bytes() != data]
         if stale:
             raise SystemExit(f"out of date, run python build.py: {', '.join(stale)}")
         print("docs/ is up to date")
     else:
-        (ROOT / "docs/ccar-p.skill").write_bytes(files["docs/ccar-p.skill"])
+        for name, data in packages.items():
+            (ROOT / name).write_bytes(data)
         print(f"wrote {len(files)} files, index.html is {len(files['docs/index.html']) // 1024} KB")

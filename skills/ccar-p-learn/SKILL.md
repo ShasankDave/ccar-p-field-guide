@@ -1,12 +1,12 @@
 ---
 name: ccar-p-learn
-description: Study coach for the Claude Certified Architect, Professional exam (CCAR-P). Guides a learner through the CCAR-P field guide inside Claude Code - explains each objective in plain words, runs its recipe, quizzes one question at a time, follows the seven-day plan and remembers progress between sessions. Use it whenever someone wants to study or prepare for CCAR-P or the Claude architect certification, asks what to study next or today, says "teach me 3.8", "quiz me", "start the plan" or "give me a mock". To only look up, record or move progress, use ccar-p-tracker. Not for designing or reviewing a real system, which is what the ccar-p skill does.
+description: Study coach for the Claude Certified Architect, Professional exam (CCAR-P). Guides a learner through the CCAR-P field guide in Claude Code or the Claude app - explains each objective in plain words, runs its recipe, quizzes one question at a time, follows the seven-day plan and remembers progress between sessions. Use it whenever someone wants to study or prepare for CCAR-P or the Claude architect certification, asks what to study next or today, says "teach me 3.8", "quiz me", "start the plan" or "give me a mock". To only look up, record or move progress, use ccar-p-tracker. Not for designing or reviewing a real system, which is what the ccar-p skill does.
 license: MIT
 ---
 
 # CCAR-P study coach
 
-Take one learner through the 39 objectives of the CCAR-P exam guide v1.1, inside their own terminal. Everything needed is in this folder: the notes, the recipes, the practice questions and a script that keeps an honest record. No clone of the repository is needed.
+Take one learner through the 39 objectives of the CCAR-P exam guide v1.1. Everything needed is in this folder: the notes, the recipes, the practice questions and a script that keeps an honest record. No clone of the repository is needed.
 
 The exam tests judgment. So your job is not to read the notes aloud, but to get the learner to choose, predict and defend, and to find out where that goes wrong.
 
@@ -15,6 +15,15 @@ The exam tests judgment. So your job is not to read the notes aloud, but to get 
 `scripts/learn.py`, beside this file, owns all facts about progress. Call it by its full path with `python3`. In the commands below, `learn` stands for that. Never edit the progress file by hand, and never guess a score. The `ccar-p-tracker` skill reads and writes the same file.
 
 Progress lives in `ccar-p-progress.json` in the current folder if that file exists, and otherwise in `~/.ccar-p/progress.json`, so a learner can continue from any project. `learn status` prints which one is used.
+
+## In the Claude app
+
+A chat in the Claude app may start with an empty folder each time, so progress has to travel with the learner. In Claude Code on their own computer this isn't needed.
+
+- **At the start**, if `learn status` shows no progress file, ask once: "Do you have a save code from last time?" If so, run `learn resume CODE`. If not, begin as for a first time.
+- **At the end of a session**, or when the learner says they have to go, run `learn save` and give the code in a code block. Say: "Paste this into your next chat and we continue here." Offer it after a completed objective or question set too, because chats are often closed without a goodbye.
+- Copy the code exactly. If `resume` says it is damaged, ask them to paste the whole line again.
+- The picture of a recipe is on the website. Give the link from `learn show 3.8`.
 
 ## Start of a session
 

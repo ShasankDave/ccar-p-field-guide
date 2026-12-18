@@ -138,10 +138,12 @@ class Architect(unittest.TestCase):
             self.assertNotRegex(path.read_text().partition("## Sources")[0], r"\b[Tt]he exam\b|[Tt]he guide", path.name)
 
     def test_download_matches_the_folder(self):
-        with zipfile.ZipFile(ROOT / "docs/ccar-p.skill") as z:
-            self.assertEqual(z.testzip(), None)
-            self.assertEqual({n: z.read(n) for n in z.namelist()},
-                             {"ccar-p/" + p.relative_to(self.skill).as_posix(): p.read_bytes() for p in self.skill.rglob("*") if p.is_file() and "__pycache__" not in p.parts})
+        for name in ("ccar-p", "ccar-p-learn", "ccar-p-tracker"):
+            skill = ROOT / "skills" / name
+            with zipfile.ZipFile(ROOT / f"docs/{name}.skill") as z:
+                self.assertEqual(z.testzip(), None)
+                self.assertEqual({n: z.read(n) for n in z.namelist()},
+                                 {name + "/" + p.relative_to(skill).as_posix(): p.read_bytes() for p in skill.rglob("*") if p.is_file() and "__pycache__" not in p.parts})
         self.assertIn('href="#skills"', (ROOT / "docs/index.html").read_text())
 
     def test_adr_from_new_to_checked(self):
@@ -215,11 +217,23 @@ class Tracker(unittest.TestCase):
         self.assertIn("2027-01-15", self.run_it("status").stdout)
         self.assertNotIn("exam_date", self.run_it("export").stdout)
 
+    def test_save_code_carries_everything(self):
+        for step in (["read", "2.5"], ["missed", "4.4"], ["day", "2", "--done"], ["exam", "2027-01-15"], ["reply", "1", "C"]):
+            self.assertEqual(self.run_it(*step).returncode, 0, step)
+        before, code = json.loads(self.file.read_text()), self.run_it("save").stdout.strip()
+        self.assertNotIn("\n", code)
+        self.file.unlink()
+        self.assertEqual(self.run_it("resume", "-", text="my code:\n" + code[:40] + "\n" + code[40:]).returncode, 0)
+        self.assertEqual(json.loads(self.file.read_text()), before)
+        for bad in (code[:-8], "CCARP1.abc", "hello"):
+            self.assertNotEqual(self.run_it("resume", bad).returncode, 0, bad)
+        self.assertEqual(json.loads(self.file.read_text()), before)
+
     def test_skill_and_marketplace(self):
         skill = TRACKER.parent.parent
         text = (skill / "SKILL.md").read_text()
         self.assertLessEqual(len(re.search(r"^description: (.+)$", text, re.M)[1]), 1024)
-        commands = {"status", "day", "exam", "ask", "reply", "score", "show", "read", "lab", "question", "answer", "defend", "missed", "next", "export", "import"}
+        commands = {"status", "day", "exam", "ask", "reply", "score", "show", "read", "lab", "question", "answer", "defend", "missed", "next", "export", "import", "save", "resume"}
         self.assertLessEqual(set(re.findall(r"`learn (\w+)", text)), commands)
         self.assertEqual(len(list((skill / "references/notes").glob("*.md"))), 9)
         plugin = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"][0]

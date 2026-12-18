@@ -60,7 +60,7 @@ claude plugin marketplace add ShasankDave/ccar-p-field-guide
 claude plugin install ccar-p@ccar-p-field-guide
 ```
 
-One skill, or another coding agent: `npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn`, with the skill that you want. For the Claude app, [download the architect as one file](https://shasankdave.github.io/ccar-p-field-guide/ccar-p.skill). The site [explains all three](https://shasankdave.github.io/ccar-p-field-guide/#skills).
+One skill, or another coding agent: `npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn`, with the skill that you want. For the Claude app, download the [study coach](https://shasankdave.github.io/ccar-p-field-guide/ccar-p-learn.skill), the [tracker](https://shasankdave.github.io/ccar-p-field-guide/ccar-p-tracker.skill) or the [architect](https://shasankdave.github.io/ccar-p-field-guide/ccar-p.skill) and upload it as a skill. The app may not keep files between chats, so the coach gives you a save code to paste into the next one. The site [explains all three](https://shasankdave.github.io/ccar-p-field-guide/#skills).
 
 The coach and the tracker share one file, `~/.ccar-p/progress.json`. Their scripts and those of the architect also work on their own:
 
