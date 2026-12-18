@@ -9,6 +9,12 @@ method: 200 sessions of 60 turns with 40 planted facts. Token costs are exact ar
 limits: It counts facts that are still present, not whether a model uses them. Long contexts also get harder to use. Your cache prices and summary quality will differ.
 portable: Cache rules differ most. Some providers cache by themselves and some need markers, with different minimum sizes, lifetimes and write prices. "Stable things first" helps on all of them.
 
+### Start with
+- Recent turns kept | 10 | the agent asks for things it was told
+- Cut when history reaches | 20 turns | prompts cost little: later
+- Pinned facts | under 600 tokens | facts outlive the session: use a database
+- Budget for the whole prompt | 50,000 tokens | recall tests pass at a larger size
+
 ### What happens when history grows?
 Choose: Keep it all while it fits and the cache is warm. Then cut in batches, not one turn at a time.
 Switch: Summarize when early turns matter only in outline. Clear old tool results when they can be fetched again. [ctxeng]

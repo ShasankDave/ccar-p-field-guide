@@ -52,5 +52,8 @@
 "attacker":["Two papers on prompt injection", "https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/", "Simon Willison on the Rule of Two and on adaptive attacks against 12 defences."],
 "goalhijack":["Tool misuse and exploitation", "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/", "OWASP. Examples and mitigations."],
 "otelspan":["GenAI agent and framework spans", "https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/", "OpenTelemetry. Shared names for agent traces. Still in development."],
-"elastic":["AI agent observability with OpenTelemetry", "https://www.elastic.co/observability-labs/blog/ai-agent-observability-opentelemetry", "Elastic. A worked trace, with a cheaper model that got slower."]
+"elastic":["AI agent observability with OpenTelemetry", "https://www.elastic.co/observability-labs/blog/ai-agent-observability-opentelemetry", "Elastic. A worked trace, with a cheaper model that got slower."],
+"pclaude":["Claude model catalog", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/models.md", "Anthropic. Prices and limits for each Claude model."],
+"popenai":["OpenAI API pricing overview", "https://aistackguides.com/blog/openai-api-pricing-2026", "Third party, December 2026. Quotes the OpenAI price page."],
+"pgoogle":["Gemini API pricing", "https://ai.google.dev/gemini-api/docs/pricing", "Google. Prices, including the January 2027 change."]
 }

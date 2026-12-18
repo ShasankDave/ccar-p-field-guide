@@ -9,6 +9,12 @@ method: 232 chunks of product documentation and 100 labelled questions from an o
 limits: One small, clean corpus. A neural embedding model or a reranker should do better, and neither could run here. Differences under about 10 points are within the noise of 100 questions.
 portable: The index outlives the model, but embeddings tie you to the model that made them. Store the raw text and chunk IDs, so that you can rebuild.
 
+### Start with
+- Passages sent | 10 | recall under your target: 20
+- Passage size | 300 to 500 tokens, cut at headings | answers span sections: add neighbours
+- Labelled questions | 100, from real users | two designs differ by under 10 points: 400
+- Refuse below | the score where half the matches are wrong | too many refusals on good questions
+
 ### Do you need retrieval at all?
 Choose: Send the whole text when it's small, stable and cached. It's simpler, and nothing can be missed.
 Switch: Retrieve when the corpus is large, changes often or has per-user permissions. Studies find no winner for every case, so test both. [lc]

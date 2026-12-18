@@ -9,6 +9,12 @@ method: 100,000 cases with six steps, 20% of them unusual. A coded step goes rig
 limits: These rates favour simple designs, and the work here is one chain of steps. Several agents do better when the work splits into independent parts, such as broad research, and that isn't tested here.
 portable: The shape of the flow survives a model change. The share of steps that need checking doesn't, so measure the step success rate again for each model.
 
+### Start with
+- Steps before a person takes over | 12 | normal cases come near it
+- Spend limit per task | 10 times the usual cost | good tasks hit it
+- Failed tries of the same step | 2 | retries often work
+- Share of cases for the agent | measure 200 real cases first | over a third: add a branch to the workflow
+
 ### Workflow or agent?
 Choose: A workflow when you can draw the steps. Add a model call inside a step where it helps. [effagents]
 Switch: Use an agent when the number or order of steps depends on what it finds, and mistakes can be caught and undone.

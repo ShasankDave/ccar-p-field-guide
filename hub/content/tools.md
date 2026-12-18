@@ -9,6 +9,12 @@ method: 200,000 payments for each policy. 4% of attempts fail before acting and 
 limits: All rates are assumptions. Replace them with yours in `lab_tools.py`. Tired reviewers catch far less than these do.
 portable: Tool schemas move between providers with small edits. Forced tool choice, parallel calls and strict schemas don't behave the same everywhere, so never rely on them for safety.
 
+### Start with
+- Tools per agent | under 20 | more are needed: group them in Skills
+- Tries per call | 3, with growing random waits | the action has no key: 1
+- Person approves | new payees and the top 20% by amount | approvals are always yes for a month
+- Timeout | the slowest 1% of normal calls | the service changes
+
 ### Which tools does it get?
 Choose: The fewest that cover the job, each with one purpose and a description that says when not to use it. One provider suggests staying under 20 active tools. [together] [toolwrite]
 Switch: Give write tools to a separate agent or step, so that the part that reads untrusted text can't act.

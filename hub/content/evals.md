@@ -9,6 +9,12 @@ method: 4,000 comparisons for each design. The current version passes 85% of cas
 limits: Real cases are lumpier than these. Use your own pass rate and judge accuracy before you settle on a size.
 portable: Keep cases, graders and traces outside any provider's console. Swapping the model should change one line, and the test set should not notice.
 
+### Start with
+- Cases | 200 | you need to see drops under 5 points: 400 or more
+- Trials per case | 3 | answers hardly vary: 1
+- Human labels to check a judge | 100 per criterion | classes are uneven: more of the rare one
+- Live answers graded | 20% | volume is high: less, but at least 20 an hour
+
 ### What grades the answer?
 Choose: Code wherever the answer can be checked: totals, schemas, tool calls, final state. [agentevals]
 Switch: Use a model as judge for tone, completeness or reasoning, after checking it against human labels. Use people for new failure types and for the labels themselves.

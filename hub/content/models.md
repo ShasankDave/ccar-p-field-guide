@@ -9,6 +9,12 @@ method: 200,000 tasks of varying difficulty and three made-up models that cost 1
 limits: The price steps and skill gaps are invented, and they decide the result. If no code can check the answer, the cascade loses most of its edge. Put your own figures in `lab_models.py`.
 portable: This area is the swap layer. Keep prompts, tool schemas and evals per model family, because a prompt tuned for one model is rarely the best for the next.
 
+### Start with
+- First model | the smallest that passes 70% of your cases | over 60% of tasks move up: start one size higher
+- Check before moving up | code, then a model as judge | no code check exists: use one model
+- Backup vendor | tested every quarter | data may not go there: queue instead
+- Swap rehearsal | twice a year | a retirement date is announced
+
 ### How do you pick a model?
 Choose: Run your own cases on three or four candidates. Take the cheapest that clears your bar.
 Switch: Pay for a stronger model when one error costs more than a month of the price difference.

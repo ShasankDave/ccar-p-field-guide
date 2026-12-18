@@ -9,6 +9,12 @@ method: A 7,210-weight network learns handwritten digits, then gets 120 examples
 limits: It shows the shape of the trade-off: learning, forgetting, and the effect of replay. The numbers say nothing about a language model. Run your own before and after.
 portable: This is where you're most tied to a supplier. OpenAI says it's winding down its fine-tuning platform. [oaiopt] Keep the dataset, the recipe and the eval as your assets, and prefer weights that you can take with you.
 
+### Start with
+- Examples | 500 clean ones | the score still climbs when you add more
+- LoRA rank | try 8, 16 and 32 | the largest wins clearly: try full tuning
+- General examples in the mix | half | old skills hold: less
+- Allowed loss on old tasks | 2 points | never, for safety tests
+
 ### Prompt, retrieve or tune?
 Choose: Prompt first, retrieve for facts, tune for behaviour. Retrieval beat tuning for adding new facts in one broad comparison. [inject]
 Switch: Tune for a fixed format or tone, a narrow task at high volume, or to move a large model's skill into a small one.

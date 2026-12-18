@@ -18,7 +18,9 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 
 A second site in `hub/`, for any model: https://shasankdave.github.io/ccar-p-field-guide/hub/
 
-Ten areas: workflow or agent, evals, model choice, context, RAG, tool calls, MCP and Skills, security, production and tuning. Each has four or five decisions, an experiment with a Pareto chart and an example decision record. Unlike the exam notes, it also uses papers, standards and other vendors.
+**The system designer** on the start page: pick one of four systems, switch seven parts of its architecture and see the monthly cost, failures and speed change. A chart shows every possible design (up to 8,640). The model is in `hub/site/engine.js`, with its assumptions at the top, and `tests/engine.test.mjs` checks it.
+
+Ten areas: workflow or agent, evals, model choice, context, RAG, tool calls, MCP and Skills, security, production and tuning. Each has four or five decisions, a runnable blueprint in `hub/blueprints/`, starting values, an experiment with a Pareto chart and an example decision record. Unlike the exam notes, it also uses papers, standards and other vendors.
 
 ```
 python hub/labs/run.py    # run the experiments (pip install numpy scikit-learn)

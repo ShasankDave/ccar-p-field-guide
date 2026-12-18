@@ -55,7 +55,9 @@ def parse(key):
     area["sources"] = re.search(r"^sources: (.+)$", text, re.M)[1].split()
     for b in blocks:
         title, _, body = b.partition("\n")
-        if title == "Practices":
+        if title == "Start with":
+            area["start"] = re.findall(r"^- (.+?) \| (.+?) \| (.+)$", body, re.M)
+        elif title == "Practices":
             area["practices"] = re.findall(r"^- (.+?) \| (.+)$", body, re.M)
         else:
             area["decisions"].append({"title": title, **dict(re.findall(r"^(Choose|Switch|Avoid|Evidence): (.+)$", body, re.M))})
@@ -87,7 +89,7 @@ def explorer(a):
     ms = list(r["metrics"].items())
     sliders = "".join(f'<label class="lim"><span>{html.escape(m[0])}</span><input type="range" min="0" max="100" step="1" value="{0 if m[1] == "high" else 100}" data-m="{k}"><output></output></label>' for k, m in ms)
     chips = "".join(f'<button type="button" aria-pressed="false" data-group="{html.escape(g)}">{html.escape(g)}</button>' for g in dict.fromkeys(o["group"] for o in r["options"]))
-    return f"""<div class="lab" data-lab="{a['id']}"><h2>Explore the trade-off</h2>
+    return f"""<div class="lab" data-lab="{a['id']}"><h2>The experiment behind it</h2>
 <p class="finding">{inline(a['finding'])}</p>
 <div class="pick"><div class="chart"><svg role="group" aria-label="{html.escape(ms[1][1][0])} against {html.escape(ms[0][1][0])}. The same figures are in the table below."></svg></div>
 <div class="side"><h3>Your limits</h3>{sliders}<label class="tick"><input type="checkbox" data-third> Count "{html.escape(ms[2][1][0].split(", ")[0].lower())}" as a third goal</label>
@@ -101,12 +103,66 @@ BREAK_EVEN = """<div class="lab even" id="even"><h2>When does a tuned model pay 
 <div class="fields"><label>Requests a month<input type="number" min="0" id="e-n" value="500000"></label><label>Large model, € per 1,000<input type="number" min="0" step="0.1" id="e-big" value="12"></label><label>Tuned model, € per 1,000<input type="number" min="0" step="0.1" id="e-small" value="2"></label><label>To build it, €<input type="number" min="0" id="e-fix" value="20000"></label><label>Hosting and upkeep, € a month<input type="number" min="0" id="e-run" value="2500"></label></div><p class="verdict" id="e-out" role="status"></p></div>"""
 
 
+BLUEPRINT = {"flow": "Refunds: a workflow with an agent for the odd cases", "evals": "The release gate", "models": "Small first, large when a check fails",
+             "context": "Pinned facts and history cut in batches", "rag": "Search that respects rights and can say no", "tools": "A payment that can't go out twice",
+             "mcp": "Skills that open on request, and only if reviewed", "security": "A reader with no tools, a payer that never reads", "ops": "A canary that switches itself back", "tuning": "The ship-or-stop check for a tuned model"}
+EFFECT = {"flow": "flow", "models": "model", "context": "context", "rag": "retrieval", "tools": "actions", "security": "guard", "ops": "release"}
+
+
+def blueprint(a):
+    code = (HERE / f"blueprints/{a['id']}.py").read_text()
+    shown = code.split("\nassert ")[0]
+    cut = re.search(r"\n\n(?=(?:# |log = |old = |def fake|s = Session|def overlap|class Api|SKILLS\[|suppliers = |routes = |money = ))", shown)
+    shown = shown[:cut.start()] if cut else shown
+    rows = "".join(f"<tr><td>{inline(x)}</td><td>{inline(y)}</td><td>{inline(z)}</td></tr>" for x, y, z in a["start"])
+    effect = f'<h2>What the choice does to a whole system</h2><p class="read">Everything else stays at the cheapest design for that system, with Claude prices. The marked row costs least all-in.</p><div class="effect" data-effect="{EFFECT[a["id"]]}"></div>' if a["id"] in EFFECT else ""
+    return f"""{effect}<div class="blue"><h2>Build it: {BLUEPRINT[a["id"]][0].lower() + BLUEPRINT[a["id"]][1:]}</h2><div class="bp"><div class="codebox"><button type="button" data-code>Copy</button><pre tabindex="0"><code>{html.escape(shown.rstrip(), quote=False)}</code></pre></div>
+<div><h3>Start with these values</h3><div class="scroll"><table class="do start"><thead><tr><th>Setting</th><th>Value</th><th>Change it when</th></tr></thead><tbody>{rows}</tbody></table></div><p class="cap">Our starting points, not standards. The full file has its own tests: <a href="https://github.com/ShasankDave/ccar-p-field-guide/blob/main/hub/blueprints/{a['id']}.py" target="_blank" rel="noopener">{a['id']}.py</a></p></div></div></div>"""
+
+
+def designer():
+    def zone(key, name, options):
+        opts = "".join(f'<option value="{k}">{html.escape(t)}</option>' for k, t in options)
+        return f'<div class="zone z-{key}" data-zone="{key}"><label><span>{name}</span><select>{opts}</select></label><div class="nodes"></div><p class="say"></p><p class="flag"></p></div>'
+    js = (HERE / "site/engine.js").read_text()
+    block = js[js.index("const DECISIONS = {"):js.index("/* recall and tokens")]
+    zones = {k: zone(k, n, re.findall(r"(\w+): '([^']+)'", o)) for k, n, o in re.findall(r"^    (\w+): \{ name: '([^']+)', area: '\w+', options: \{ (.+?) \} \}", block, re.M)}
+    assert len(zones) == 7
+    systems = re.findall(r"^    (\w+): \{ name: '([^']+)', about:", js, re.M)
+    field = lambda key, label, pct="", top="": f'<label>{label}<input type="number" min="0" {top and f"max={top}"} step="any" data-in="{key}"{" data-pct=1" if pct else ""}></label>'
+    axes = lambda sel: "".join(f'<option value="{k}"{" selected" if k == sel else ""}>{t}</option>' for k, t in [("bill", "Model bill"), ("total", "All-in cost"), ("right", "Tasks done right"), ("harm", "Harmful actions"), ("wait", "Seconds per reply")])
+    own = "".join(f'<tr><td>{n}</td>' + "".join(f'<td><input type="number" min="0" step="any" data-own="{t}.{i}" value="{v}" aria-label="{n} model, {w}"></td>' for i, (v, w) in enumerate(zip(vals, ("input", "cached input", "output")))) + "</tr>" for t, n, vals in (("s", "Small", (.1, .01, .5)), ("m", "Medium", (1, .1, 5)), ("l", "Large", (3, .3, 15))))
+    prices = "".join(f"<tr><td>{n}</td>" + "".join(f"<td>{m}: ${i} in, ${c} cached, ${o} out</td>" for m, i, c, o in ms) + "</tr>" for n, ms in (
+        ("Claude", (("Haiku 5.5", "0.10", "0.01", "0.50"), ("Sonnet 5.5", "2", "0.10", "10"), ("Opus 5.5", "4", "0.20", "20"))),
+        ("GPT", (("GPT-6 Luna", "0.10", "0.01", "0.50"), ("GPT-6.1 Terra", "1", "0.05", "5"), ("GPT-6.1 Sol", "2", "0.10", "10"))),
+        ("Gemini", (("3.1 Flash-Lite", "0.25", "0.025", "1.50"), ("3.8 Flash", "1.50", "0.15", "7.50"), ("3.1 Pro", "2", "0.20", "12")))))
+    return f"""<div id="designer"><div class="d-top"><div class="seg" role="group" aria-label="System">{"".join(f'<button type="button" data-sys="{k}" aria-pressed="false">{n}</button>' for k, n in systems)}</div>
+<div class="seg small" role="group" aria-label="Prices">{"".join(f'<button type="button" data-vendor="{k}" aria-pressed="false">{n}</button>' for k, n in (("claude", "Claude"), ("openai", "GPT"), ("google", "Gemini"), ("own", "My prices")))}</div></div>
+<p class="d-about"></p><dl class="d-nums"></dl><p class="d-live" role="status"></p>
+<div class="board"><svg class="wires" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs></svg>
+{zones["release"]}{zones["model"]}<div class="end" data-end="source"><b></b><span></span></div>{zones["guard"]}{zones["flow"]}{zones["actions"]}<div class="end" data-end="system"><b></b><span></span></div>{zones["context"]}{zones["retrieval"]}</div>
+<p class="key"><span class="n code">Code</span> decides by rule. <span class="n ai">Model</span> decides by judgement. <span class="n">Other</span> is data, people or plumbing.</p>
+<p class="btns"><button type="button" class="go" data-do="best">Find the cheapest design</button><button type="button" data-do="adr">Write the decision record</button><button type="button" data-do="link">Copy a link</button><button type="button" data-do="reset">Start again</button><span class="d-none"></span></p>
+<div class="two even2"><div><h2>Where the money goes</h2><ul class="d-costs"></ul></div><div><h2>What to change next</h2><ul class="d-next"></ul></div></div>
+<h2>Every design, at once</h2><p class="read">Each dot is a complete version of the system above, and the red line joins the ones that nothing beats on these two axes. Click a dot and the drawing changes to it.</p>
+<div class="pick"><div class="chart"><div class="axes"><label>Up <select data-axis="y">{axes("right")}</select></label><label>Across <select data-axis="x">{axes("bill")}</select></label></div><div class="cv"><canvas aria-label="All designs. The best ones are listed as buttons after the chart." role="img"></canvas><p class="d-tip" hidden></p></div></div>
+<div class="side"><h3>Your limits</h3><label class="lim2">At least this % done right<input type="number" min="0" max="100" step="any" data-lim="right"></label><label class="lim2">Model bill at most, $ a month<input type="number" min="0" step="any" data-lim="bill" placeholder="No limit"></label><label class="lim2">Harmful actions at most, a month<input type="number" min="0" step="any" data-lim="harm" placeholder="No limit"></label><label class="lim2">Seconds per reply at most<input type="number" min="0" step="any" data-lim="wait" placeholder="No limit"></label><p class="d-count" role="status"></p></div></div>
+<h3 class="along">Along the red line</h3><ul class="d-front"></ul>
+<details><summary>Use your own numbers</summary><div class="fields">{field("volume", "Tasks a month")}{field("turns", "Model calls per task", top="200")}{field("unusual", "Unusual cases, %", 1, "100")}{field("docNeed", "Need a document, %", 1, "100")}{field("acts", "Change something, %", 1, "100")}{field("hostile", "Contain an attack, %", 1, "100")}{field("checkable", "Code can check the result, %", 1, "100")}{field("broad", "Too broad for one agent, %", 1, "100")}{field("fixed", "Instructions and tools, tokens")}{field("tool", "Tool result per call, tokens")}{field("out", "Output per call, tokens")}{field("corpus", "All documents, tokens")}{field("fail", "Cost of a failed task, $")}{field("incident", "Cost of a harmful action, $")}{field("hour", "Reviewer, $ an hour")}{field("skill.s", "Small model right, %", 1, "100")}{field("skill.m", "Medium model right, %", 1, "100")}{field("skill.l", "Large model right, %", 1, "100")}</div>
+<div class="d-own scroll" hidden><h3>Prices per million tokens, $</h3><table><thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody>{own}</tbody></table></div><p class="read">"Model right" is the share of tasks a model gets right when it has everything it needs. Take it from your own evals. It moves the result more than anything else here.</p></details>
+<details><summary>What's measured, what's assumed</summary><div class="read"><p><b>Measured.</b> How often search finds the right passage and how many tokens it sends, on 232 documents and 100 questions. See <a href="#rag">Retrieval</a>.</p><p><b>Exact.</b> Token arithmetic with a warm cache, and list prices read on 18 December 2026. Prices change often, so check them before you budget. GPT prices come from a third-party overview, and Gemini 3.8 Flash uses its price from January 2027.</p>
+<p><b>Assumed.</b> How often each model is right, how often an agent wanders ({inline("6%")}), how often work gets lost between agents (7%), retries that pay twice (3%), wrong calls (2%), how many attacks each guard stops, reading speeds, one bad release a month, and what a failure costs. All systems are made up. The three vendors get the same quality here, so this compares prices and not models.</p></div>
+<div class="scroll"><table class="prices"><thead><tr><th></th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody>{prices}</tbody></table></div><p class="read">Per million tokens. Sources: {link("pclaude")}, {link("popenai")}, {link("pgoogle")}. Long prompts cost more on some of these, and the designer counts that. The full model is in <a href="https://github.com/ShasankDave/ccar-p-field-guide/blob/main/hub/site/engine.js" target="_blank" rel="noopener">engine.js</a>.</p></details></div>"""
+
+
 def section(a, adr):
     ds = "".join(f"""<article class="dec"><h3>{inline(d['title'])}</h3><dl><dt>Choose</dt><dd class="main">{inline(d['Choose'])}</dd><dt>Exceptions</dt><dd>{inline(d['Switch'])}</dd><dt>Avoid</dt><dd>{inline(d['Avoid'])}</dd><dt>Keep as evidence</dt><dd>{inline(d['Evidence'])}</dd></dl></article>""" for d in a["decisions"])
     ps = "".join(f"<tr><td>{inline(x)}</td><td>{inline(y)}</td></tr>" for x, y in a["practices"])
     return f"""<section id="{a['id']}"><div class="wrap"><header><p class="ask">{inline(a['question'])}</p><h1>{a['title']}</h1><p class="stance">{inline(a['stance'])}</p></header>
-{explorer(a)}{BREAK_EVEN if a['id'] == 'tuning' else ''}
+{blueprint(a)}
+{BREAK_EVEN if a['id'] == 'tuning' else ''}
 <h2>Decisions</h2><div class="decs">{ds}</div>
+{explorer(a)}
 <h2>Best practices</h2><table class="do"><thead><tr><th>Do</th><th>Instead of</th></tr></thead><tbody>{ps}</tbody></table>
 <h2>What changes between models</h2><p class="read">{inline(a['portable'])}</p>
 <h2>Example decision record</h2>{sheet(adr)}
@@ -170,15 +226,15 @@ def page():
 <style>
 {(HERE / "site/style.css").read_text()}{(HERE.parent / "shared/search.css").read_text()}</style></head><body>
 <nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Start</span><span>Menu</span></button><div id="links">{nav}</div><button type="button" data-search aria-haspopup="dialog" aria-label="Search, shortcut slash"><span>Search</span></button><a class="exam" href="../index.html">CCAR-P<span> exam guide</span></a></div></nav>
-<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Choose the architecture.<br>Then prove it.</h1><p>Ten areas of an AI system, for any model. Each one has the decisions to make, an experiment that shows the trade-off and a decision record you can copy.</p><button type="button" class="big" data-search aria-haspopup="dialog"><span>Search decisions and records</span></button></div>
-<div class="two"><div><h2>Work in this order</h2><ol class="steps">{steps}</ol></div>
+<main><section id="start" class="on"><div class="wrap"><div class="hero"><h1>Change the architecture.<br>Watch the bill.</h1><p>Pick a system and switch its parts. You see what each choice costs, what still goes wrong and which of thousands of designs would be better.</p></div>
+{designer()}
+<h2 class="learn">Learn each part</h2><button type="button" class="big" data-search aria-haspopup="dialog"><span>Search decisions and records</span></button><div class="two"><div><h2>Work in this order</h2><ol class="steps">{steps}</ol></div>
 <div><h2>Or start from what's wrong</h2><ul class="sym">{sym}</ul></div></div>
-<div class="read"><h2>How to read the charts</h2><p>Each dot is a design. The red line joins the ones that no other design beats on both axes: the Pareto frontier. Anything off the line costs you something for nothing. Where to stand on the line is your decision, and it depends on your limits.</p>
-<p>The figures come from small experiments in the repository, not from a vendor. Some measure real data and some simulate a process. Each chart says which, and what it can't tell you. Use them for the shape of a trade-off, then run the same test on your own system.</p>
+<div class="read"><h2>About the figures</h2><p>Each part below has a small experiment in the repository. Some measure real data and some simulate a process. Each chart says which, and what it can't tell you. Replace them with your own before you spend money on them.</p>
 <p>Part of the <a href="../index.html">CCAR-P field guide</a>, by The Hybrid Layer. The exam notes there use only official Anthropic sources. This hub also draws on other vendors, papers and standards.</p></div></div></section>
 {"".join(section(a, adrs[a["id"]]) for a in areas)}
 <section id="adr"><div class="wrap"><header><h1>Decision records</h1><p class="stance">A record says what you chose, what you turned down and what would change your mind. Write it while the choice is fresh, on one page.</p></header>
-<h2>Write yours</h2><p class="read">Pick a design in any chart and press "Start a decision record". It arrives here with the numbers filled in. The text in square brackets is for you.</p>
+<h2>Write yours</h2><p class="read">Press "Write the decision record" in the system designer, or "Start a decision record" under any experiment. It arrives here with the numbers filled in. The text in square brackets is for you.</p>
 <div class="sheet draft"><label for="draft">Decision record, in Markdown</label><textarea id="draft" spellcheck="true"></textarea><p class="btns"><button type="button" id="copy">Copy</button><button type="button" id="save">Download</button><button type="button" id="fresh">Start again</button><span id="said" role="status"></span></p></div>
 <h2>Ten examples</h2><ul class="log">{log}</ul><p class="read">All ten are for a made-up payment company. The format follows {link("madr")}, with three parts added for regulated work: how we'll check, evidence to keep, and revisit when. More on the idea: {link("fowler")}.</p>
 <h2>What an auditor may ask for</h2><div class="scroll"><table class="do wide"><thead><tr><th>Rule</th><th>What it's about</th><th>What this hub has you keep</th></tr></thead><tbody>
@@ -193,7 +249,10 @@ def page():
 <script type="application/json" id="data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script>
 {(HERE / "site/app.js").read_text()}</script>
-<script>window.SEARCH = {{name:"the hub",other:{{name:"the CCAR-P exam guide",href:"../index.html"}},tries:["idempotency","forgets","canary"],sets:[["Area",".steps li","b"],["Problem",".sym li","span"],["Experiment",".lab","h2"],["Decision",".dec","h3"],["Best practice",".do:not(.wide) tbody tr","td"],["Decision record",".sheet:not(.draft)","header h3"],["Audit rule",".wide tbody tr","td"],["Source","#sources .src li","a"]]}};
+<script>
+{(HERE / "site/engine.js").read_text()}
+{(HERE / "site/designer.js").read_text()}</script>
+<script>window.SEARCH = {{name:"the hub",other:{{name:"the CCAR-P exam guide",href:"../index.html"}},tries:["idempotency","forgets","canary"],sets:[["Area",".steps li","b"],["Problem",".sym li","span"],["Experiment",".lab","h2"],["Blueprint",".blue","h2"],["Decision",".dec","h3"],["Best practice",".do:not(.wide) tbody tr","td"],["Decision record",".sheet:not(.draft)","header h3"],["Audit rule",".wide tbody tr","td"],["Source","#sources .src li","a"]]}};
 {(HERE.parent / "shared/search.js").read_text()}</script></body></html>
 """
 

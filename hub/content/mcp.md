@@ -9,6 +9,12 @@ method: A made-up catalogue of 64 payment tools on 8 servers, and 48 requests in
 limits: For the two progressive options, 100% means that the right tool can be reached. The model still has to open the right one, and that isn't tested here. Real definitions are often longer, so the saving would be larger. A search written by the model, not the user, should also do better.
 portable: MCP and Agent Skills are both open standards, so this layer moves well between models. Check which parts your client supports, because support varies.
 
+### Start with
+- Tools shown at once | up to 20 | more: descriptions first, details on request
+- Skill description | one or two sentences, with when not to use it | it opens for the wrong requests
+- Skill body | under 500 lines | longer: move details to linked files
+- Review | every version, by hash | never skip it
+
 ### MCP server, plain function or Skill?
 Choose: A plain function when one app uses it. An MCP server when several agents or clients share a system. A Skill when the gap is knowing how, not having access. [mcp] [skills]
 Switch: Wrap a function as a server when the second client asks for it.

@@ -9,6 +9,12 @@ method: All 32 combinations of five controls. Each control has an assumed stop r
 limits: The rates are assumptions, and the arithmetic treats controls as independent. Real ones often fail together, so true risk is higher. Use this to compare designs, never as a risk figure in an audit.
 portable: Models differ in how well they resist injected text, and that changes with each version. Controls outside the model don't change when you swap it.
 
+### Start with
+- Abilities per agent | two of: reads strangers' text, sees private data, acts | all three are needed: put a person between
+- Fields passed on | typed and checked by pattern | free text is needed: show it to a person only
+- Hostile test cases | 50 per release, half written against your design | one gets through: stop the release
+- Log retention | as short as your audit duty allows | rules change
+
 ### Where do the controls go?
 Choose: Around the model: permissions, limits and checks in code. Once an agent has read untrusted text, it shouldn't be able to trigger anything harmful. [patterns]
 Switch: Add filters and prompt rules as an extra layer. They're cheap and stop the lazy attacks.

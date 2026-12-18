@@ -152,6 +152,8 @@ $('#save').addEventListener('click', () => { const u = URL.createObjectURL(new B
 $('#fresh').addEventListener('click', () => { if (draft.value === blank || confirm('Clear this record?')) { draft.value = blank; store(blank); } });
 $$('[data-md]').forEach(b => b.addEventListener('click', async () => { const t = b.textContent; b.textContent = await copy(DATA.adrs[b.dataset.md]) ? 'Copied' : 'Copying was blocked'; setTimeout(() => { b.textContent = t; }, 1800); }));
 
+document.addEventListener('click', async e => { const b = e.target.closest('[data-code]'); if (b) { b.textContent = await copy(b.nextElementSibling.textContent) ? 'Copied' : 'Blocked'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); } });
+
 /* break-even */
 function even() {
   const v = k => Math.max(0, +$('#e-' + k).value || 0), save = v('n') / 1000 * (v('big') - v('small')) - v('run'), eur = x => '€' + Math.round(x).toLocaleString('en');

@@ -3,6 +3,8 @@ import importlib.util
 import json
 import pathlib
 import re
+import subprocess
+import sys
 import unittest
 
 HUB = pathlib.Path(__file__).parent.parent / "hub"
@@ -42,6 +44,14 @@ class Hub(unittest.TestCase):
         for r in records.values():
             self.assertNotIn("{{", r["text"])
             self.assertEqual(re.findall(r"^## (.+)$", r["text"], re.M), ["Context", "What matters", "Options", "Decision", "Consequences", "How we'll check", "Evidence to keep", "Revisit when"])
+
+    def test_blueprints_run(self):
+        for key in hub.ORDER:
+            done = subprocess.run([sys.executable, HUB / f"blueprints/{key}.py"], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, key + done.stderr)
+            a = hub.parse(key)
+            self.assertEqual(len(a["start"]), 4, key)
+            self.assertNotIn("assert ", hub.blueprint(a))
 
     def test_both_sites_have_search(self):
         for page in (hub.page(), (HUB.parent / "docs/index.html").read_text()):

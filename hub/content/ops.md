@@ -9,6 +9,12 @@ method: 3,000 bad releases for each plan, at 500 requests an hour with a normal 
 limits: It assumes that grades are right and arrive within the hour. With less traffic you need a larger first step or more time. Hours and shares won't carry over, but the pattern will.
 portable: Trace names are converging on OpenTelemetry, though the AI part is still marked as in development. [otelspan] Record your own version labels as well.
 
+### Start with
+- First step | 10% for 4 hours | fewer than 20 graded answers an hour: larger
+- Roll back when | 2.6 standard errors worse than normal | too many false alarms: 3
+- Rollback time | under 5 minutes, practised | a drill takes longer
+- Keep full traces | all failures and money moves, 5% of the rest | an incident can't be explained
+
 ### What do you record?
 Choose: One trace per task, with every model call, tool call and retrieval, the versions used, tokens, cost and how it ended. [otelspan]
 Switch: Sample normal traffic when volume is high. Keep everything that failed or moved money.
