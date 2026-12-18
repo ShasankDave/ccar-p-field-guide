@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ccar-p-field-guide",
+  "description": "Study for the Claude Certified Architect, Professional exam, and work as a Claude architect",
+  "owner": {
+    "name": "Shasank Dave"
+  },
+  "plugins": [
+    {
+      "name": "ccar-p",
+      "description": "A study coach for CCAR-P that teaches, quizzes and keeps progress, and an architect that designs, reviews and writes decision records",
+      "source": "./",
+      "strict": false,
+      "homepage": "https://shasankdave.github.io/ccar-p-field-guide/",
+      "license": "MIT",
+      "category": "learning",
+      "skills": [
+        "./skills/ccar-p-learn",
+        "./skills/ccar-p"
+      ]
+    }
+  ]
+}

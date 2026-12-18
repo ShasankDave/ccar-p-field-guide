@@ -6,7 +6,7 @@ const STAGES = ['read', 'lab', 'defend'];
 const KEY = 'ccar-p-progress-v1';
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 
-/* progress: the same JSON shape that the ccar-p-tracker skill reads and writes */
+/* progress: the same JSON shape that the ccar-p-learn skill reads and writes */
 let progress = { version: 1, exam: 'CCAR-P', guide: '1.1', objectives: {} };
 const clean = p => {
   const out = { version: 1, exam: 'CCAR-P', guide: '1.1', objectives: {} };

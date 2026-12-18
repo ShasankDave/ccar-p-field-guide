@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
-TRACKER = ROOT / "skills/ccar-p-tracker/scripts/tracker.py"
+TRACKER = ROOT / "skills/ccar-p-learn/scripts/learn.py"
 
 
 class Content(unittest.TestCase):
@@ -180,12 +180,50 @@ class Tracker(unittest.TestCase):
     def test_stages_and_review(self):
         self.assertIn("3.", self.run_it("status").stdout)
         self.run_it("read", "3.8")
-        self.assertEqual(self.run_it("--repo", str(ROOT), "lab", "3.8").returncode, 0)
+        self.assertEqual(self.run_it("lab", "3.8").returncode, 0)
         self.run_it("defend", "3.8")
         self.run_it("missed", "3.8")
         item = json.loads(self.file.read_text())["objectives"]["3.8"]
         self.assertEqual((item["read"], item["lab"], item["defend"], item["missed"]), (True, True, False, 1))
         self.assertTrue(self.run_it("next").stdout.startswith("3.8"))
+
+    def test_every_question_can_be_asked_and_graded(self):
+        bank = json.loads((TRACKER.parent.parent / "references/questions.json").read_text())
+        self.assertEqual(len(bank), len(json.loads((ROOT / "content/questions.json").read_text())))
+        seen = 0
+        for name, size in (("diagnostic", 14), ("found", 12), ("artifact", 10), ("hard", 14)):
+            for _ in range(size):
+                shown = self.run_it("ask", "--set", name).stdout
+                q = bank[int(re.search(r"Question (\d+)", shown)[1]) - 1]
+                self.assertNotIn(q["why"], shown)
+                letters = {text: letter for letter, text in re.findall(r"^  ([A-H])\. (.+)$", shown, re.M)}
+                self.assertEqual(set(letters), {*q["a"], *q["x"]})
+                good = seen % 2 == 0
+                pick = q["a"] if good else q["x"][:len(q["a"])]
+                said = self.run_it("reply", str(q["id"]), ",".join(letters[a] for a in pick)).stdout
+                self.assertTrue(said.startswith("Right." if good else "Not right."), said)
+                seen += 1
+            self.assertIn("Nothing left", self.run_it("ask", "--set", name).stdout)
+            self.assertIn(f"of {size} right, 0 not answered", self.run_it("score", "--set", name).stdout)
+
+    def test_plan_survives_an_import(self):
+        self.run_it("day", "2", "--done")
+        self.run_it("exam", "2027-01-15")
+        self.run_it("import", "-", text='{"exam":"CCAR-P","objectives":{"1.1":{"read":true}}}')
+        self.assertTrue(self.run_it("day").stdout.startswith("Day 3"))
+        self.assertIn("2027-01-15", self.run_it("status").stdout)
+        self.assertNotIn("exam_date", self.run_it("export").stdout)
+
+    def test_skill_and_marketplace(self):
+        skill = TRACKER.parent.parent
+        text = (skill / "SKILL.md").read_text()
+        self.assertLessEqual(len(re.search(r"^description: (.+)$", text, re.M)[1]), 1024)
+        commands = {"status", "day", "exam", "ask", "reply", "score", "show", "read", "lab", "question", "answer", "defend", "missed", "next", "export", "import"}
+        self.assertLessEqual(set(re.findall(r"`learn (\w+)", text)), commands)
+        self.assertEqual(len(list((skill / "references/notes").glob("*.md"))), 9)
+        plugin = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"][0]
+        for path in plugin["skills"]:
+            self.assertTrue((ROOT / path / "SKILL.md").exists(), path)
 
     def test_bad_input_changes_nothing(self):
         self.run_it("read", "1.1")

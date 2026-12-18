@@ -45,13 +45,18 @@ Recipes 2.3 and 5.2 can also send their request to Claude: `pip install anthropi
 
 Fork the repository, open **Settings, Pages**, choose **Deploy from a branch**, then `main` and `/docs`.
 
-## Add the tracker skill
+## Learn inside Claude Code
+
+Paste these two lines in your terminal:
 
 ```bash
-npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker
+claude plugin marketplace add ShasankDave/ccar-p-field-guide
+claude plugin install ccar-p@ccar-p-field-guide
 ```
 
-Then ask Claude "what should I study next for CCAR-P?" The script also works without the skill: `python skills/ccar-p-tracker/scripts/tracker.py next`.
+Then start Claude Code and say "teach me CCAR-P", "quiz me on domain 3" or "what should I study today?" The study coach explains each objective, runs its recipe, asks one question at a time and keeps your progress in `~/.ccar-p/progress.json`. The notes, recipes and questions come with it. The plugin also contains the architect skill below.
+
+For another coding agent: `npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn`. This skill replaces `ccar-p-tracker` and reads the same progress file.
 
 ## Add the architect skill
 
@@ -92,4 +97,4 @@ Only Anthropic and Model Context Protocol material, listed in `content/sources.j
 
 ## Credits
 
-The figures follow the `blueprint-figure`, `motion-figure` and `isometric-explainer` skills, and the tracker adapts `claude-certification`, all from [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) (MIT). See `NOTICE.md`.
+The figures follow the `blueprint-figure`, `motion-figure` and `isometric-explainer` skills, and the study coach adapts `claude-certification`, all from [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) (MIT). See `NOTICE.md`.

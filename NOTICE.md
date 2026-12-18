@@ -2,7 +2,7 @@
 
 This repository includes or adapts work under the MIT License:
 
-- `figures/src/kit.mjs`, `figures/machine/` and the teaching loop in `skills/ccar-p-tracker/SKILL.md` are adapted from AI Engineering from Scratch, https://github.com/rohitg00/ai-engineering-from-scratch
+- `figures/src/kit.mjs`, `figures/machine/` and the teaching loop in `skills/ccar-p-learn/SKILL.md` are adapted from AI Engineering from Scratch, https://github.com/rohitg00/ai-engineering-from-scratch
 - `figures/kit/` comes from the same repository's `isometric-explainer` skill and carries its own notice in `figures/kit/LICENSE`.
 
 Claude and Claude Certified Architect are names of Anthropic. They are used here only to say what the guide is about.

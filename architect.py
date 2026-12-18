@@ -47,3 +47,28 @@ def references(domains, shapes, paths, patterns, sources):
     body = re.sub(r"\n{3,}", "\n\n", re.sub(r"\*\*Objectives\.\*\* .*\n?", "", "## " + "\n## ".join(layers))).strip()
     out["antipatterns"] = finish("Anti-patterns to look for in a review", "Compare the design with each pair. Report only those that apply, with the consequence for this system.", body, sources)
     return {f"skills/ccar-p/references/{name}.md": text for name, text in out.items()}
+
+
+def lesson_file(title, body, reading, sources):
+    """Notes for the study skill: the same text as the website, with addresses in place of numbers."""
+    keys = list(dict.fromkeys(k for k in re.findall(r"\[([a-z]+)\]", body) if k in sources))
+    listed = "\n".join(f"- [{k}] {sources[k][0]}: {sources[k][1]}" for k in keys)
+    return f"# {title}\n\n{body.strip()}\n\n## Sources\n\nMarks such as [{keys[0]}] point to these pages. Explanations, decision rules and examples are original study material.\n\n{listed}\n"
+
+
+def lessons(domains, shapes, paths, foundations, reading, sources):
+    def more(key):
+        return "**Go deeper.**\n" + "\n".join(f"- {t}: {u}" + (f". {why}" if why else "") for t, u, why in reading[key])
+
+    out = {}
+    for d in domains:
+        parts = []
+        for o in d["objectives"]:
+            facts = "\n".join("- " + k for k in o["know"])
+            parts.append(f"## {o['id']} {o['title']}\n\n**In plain words.** {o['idea']}\n\n**For example.** {o['example']}\n\n**What the exam asks.** {o['asks']}\n\n**Facts to know.**\n{facts}\n\n"
+                         f"**How to decide.** {o['decide']}\n\n**Best practice.** {o['do']}\n\n**Anti-pattern.** {o['avoid']}\n\n**Recipe.** `{o['file']}`. {o['recipe_text']}\n\n{more(o['id'])}")
+        out[d["id"]] = lesson_file(f"Domain {d['id'][1]}: {d['title']} ({d['weight']}%)", "\n\n".join(parts), reading, sources)
+    out["architectures"] = lesson_file("Agent architectures", "\n\n".join(shape(a, paths) + "\n\n" + more("shape-" + a["id"]) for a in shapes), reading, sources)
+    body = foundations.split("\n", 1)
+    out["foundations"] = lesson_file(body[0].lstrip("# "), body[1], reading, sources)
+    return {f"skills/ccar-p-learn/references/notes/{name}.md": text for name, text in out.items()}

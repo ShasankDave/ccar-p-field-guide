@@ -62,6 +62,8 @@ def inline(text):
 
 
 REPO = "https://github.com/ShasankDave/ccar-p-field-guide"
+CONNECT = """<div class="code"><button type="button" data-copy>Copy</button><pre>claude plugin marketplace add ShasankDave/ccar-p-field-guide
+claude plugin install ccar-p@ccar-p-field-guide</pre></div>"""
 SITE = "https://shasankdave.github.io/ccar-p-field-guide/"
 
 
@@ -335,7 +337,7 @@ def skills_section():
 <div class="sect"><h2>How it writes a decision record</h2><ol class="steps"><li>It creates the next numbered file in <code>docs/adr</code>, or in the folder that your project already uses.</li><li>It fills in the constraints of each stakeholder, the rejected options, the evidence and the risks. What it doesn't know stays marked as TODO.</li><li>A script looks for risks without an owner, percentages without a margin and promises such as "it won't hallucinate".</li><li>The record stays "proposed" until you say who accepted it.</li></ol>
 <p>See {link("a finished example", tree.replace("/tree/", "/blob/") + "/references/example-adr.md")}, with an invented company and invented figures.</p></div>
 <div class="sect"><h2>What it won't do</h2><p>It isn't certified, doesn't speak for Anthropic and won't declare a system compliant. It advises, and people decide. Its facts date from December 2026, so it checks prices and features on the official page, or tells you to.</p>
-<p>Studying for the exam? The <a href="#lab">Lab</a> has a second skill, <code>ccar-p-tracker</code>, that quizzes you and keeps your progress.</p></div></div></section>"""
+<p>Studying for the exam? The <a href="#lab">Lab</a> has a second skill, <code>ccar-p-learn</code>, that teaches, quizzes you and keeps your progress.</p></div></div></section>"""
 
 
 def skill_file():
@@ -354,7 +356,7 @@ def lab_section(domains):
     scope = '<option value="all">All domains</option>' + "".join(f'<option value="{d["id"]}">{d["id"][1]}. {SHORT[d["id"]]}</option>' for d in domains)
     rows = "".join(f'<tr><td><a href="#o{o["id"].replace(".", "-")}">{o["id"]}</a></td><td><code>{o["file"]}</code></td><td>{inline(o["recipe_text"].partition(" Then try:")[0])}</td></tr>'
                    for d in domains for o in d["objectives"])
-    return f"""<section id="lab"><div class="wrap"><div class="dhead"><h1>Lab</h1><p>Run the recipes, test yourself and keep score. The tracker skill does the same from your terminal.</p></div>
+    return f"""<section id="lab"><div class="wrap"><div class="dhead"><h1>Lab</h1><p>Run the recipes, test yourself and keep score. The study coach does the same inside Claude Code.</p></div>
 <div class="sect"><h2>Your progress</h2><p id="overall"></p><div class="meter">{meters}</div><h3>Do next</h3><ol class="steps" id="next"></ol></div>
 <div class="sect"><h2>Drill</h2><div class="drill"><div class="btns"><label>Draw from <select id="scope" style="min-height:44px;padding:0 10px;background:var(--bg);border:1px solid var(--ink);font-size:16px">{scope}</select></label></div>
 <p class="q" id="q"></p><div class="btns"><button type="button" id="show">Show the answer</button></div>
@@ -367,14 +369,11 @@ python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in do
 python recipes/run_all.py 3          # one domain</pre></div>
 <p>Two recipes (2.3 and 5.2) can also send their request to Claude. Install the <code>anthropic</code> package, set <code>ANTHROPIC_API_KEY</code> and add <code>--live</code>. That uses paid tokens.</p>
 <details class="more"><summary>All recipes</summary><div class="body"><table><thead><tr><th>No.</th><th>File</th><th>What you build</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
-<div class="sect"><h2>Track it with Claude</h2><p>The <code>ccar-p-tracker</code> skill is in the repository. It picks your next objective, runs the recipe before it marks it done, quizzes you one question at a time and keeps the score in <code>ccar-p-progress.json</code>.</p>
-<div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker</pre></div>
-<p>Then ask Claude "what should I study next for CCAR-P?" Without the skill, the script works alone:</p>
-<div class="code"><button type="button" data-copy>Copy</button><pre>python skills/ccar-p-tracker/scripts/tracker.py status
-python skills/ccar-p-tracker/scripts/tracker.py next
-python skills/ccar-p-tracker/scripts/tracker.py lab 3.8
-python skills/ccar-p-tracker/scripts/tracker.py missed 4.4</pre></div></div>
-<div class="sect"><h2>Move your progress</h2><p>This page keeps progress in this browser only. Copy it into <code>ccar-p-progress.json</code> for the skill, or paste the skill's file here.</p>
+<div class="sect"><h2>Learn inside Claude Code</h2><p>The <code>ccar-p-learn</code> skill is a study coach. It explains an objective, lets you predict and run its recipe, asks one question at a time and remembers where you were. Paste these in your terminal:</p>
+{CONNECT}
+<p>Then start Claude Code and say "teach me CCAR-P", "quiz me on domain 3" or "what should I study today?" The notes, recipes and questions come with it, so you don't need a copy of the repository.</p>
+<p>Using another coding agent? Run <code>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-learn</code>. It replaces the older <code>ccar-p-tracker</code> and reads the same progress file.</p></div>
+<div class="sect"><h2>Move your progress</h2><p>This page keeps progress in this browser only. Save it as a file and ask the study coach to import it, or paste the coach's export here.</p>
 <div class="split" style="margin-top:14px"><div><label for="export">Progress from this page</label><textarea id="export" readonly></textarea><div class="btns"><button type="button" data-copy="#export">Copy progress</button><button type="button" id="reset">Clear progress</button></div></div>
 <div><label for="import">Progress from the skill</label><textarea id="import" placeholder='{{"version":1,"exam":"CCAR-P", …'></textarea><div class="btns"><button type="button" id="load">Load progress</button></div><p id="said" role="status"></p></div></div></div></div></section>"""
 
@@ -439,6 +438,9 @@ def plan_section(domains):
 <p>Code, recipes and figures: {link("GitHub repository", REPO)}</p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
+<div class="sect" id="learn"><div class="split"><div><h2>Follow this guide inside Claude Code</h2><p>Connect the study coach once. It teaches one objective at a time, runs the recipes, quizzes you and remembers your progress between sessions.</p></div>
+<div><h3>Paste in your terminal</h3>{CONNECT}
+<p>Then start Claude Code and say: "Teach me CCAR-P", or "What should I study today?"</p></div></div></div>
 <div class="sect" id="skill"><div class="split"><div><h2>Put it to work: the architect skill</h2><p>Let Claude work as a solution architect with the knowledge in this guide. It designs and reviews systems, finds out why they fail or cost too much, and writes decision records (ADRs) into your project.</p>
 <p class="btns"><a class="cta" href="{SITE}ccar-p.skill" download>Download the skill</a><a class="cta alt" href="#skills">What it does</a></p></div>
 <div><h3>Claude Code and other coding agents</h3><div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p</pre></div>
@@ -512,7 +514,10 @@ def build():
                                  "question": plain(o["q"]), "answer": plain(o["a"])} for d in domains for o in d["objectives"]]}
     return {"docs/index.html": page, "docs/.nojekyll": "", "recipes/README.md": gallery(domains),
             **architect.references(domains, architectures()[1], PATHS, (ROOT / "content/patterns.md").read_text(), SOURCES),
-            "skills/ccar-p-tracker/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
+            **architect.lessons(domains, architectures()[1], PATHS, (ROOT / "content/foundations.md").read_text(), READING, SOURCES),
+            **{f"skills/ccar-p-learn/recipes/{p.name}": p.read_text() for p in sorted((ROOT / "recipes").glob("*.py")) if p.name != "run_all.py"},
+            "skills/ccar-p-learn/references/questions.json": "[\n" + ",\n".join(json.dumps({"id": n, **q}, ensure_ascii=False) for n, q in enumerate(data["questions"], 1)) + "\n]\n",
+            "skills/ccar-p-learn/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
 
 
 if __name__ == "__main__":
