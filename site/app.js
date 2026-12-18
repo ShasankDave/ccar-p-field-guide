@@ -18,7 +18,7 @@ const clean = p => {
   return out;
 };
 try { progress = clean(JSON.parse(localStorage.getItem(KEY))); } catch { /* no storage here: progress lasts until reload */ }
-const of = id => progress.objectives[id] ||= { read: false, lab: false, defend: false, missed: 0, updated: today() };
+const of = (id, peek) => peek ? progress.objectives[id] : progress.objectives[id] ||= { read: false, lab: false, defend: false, missed: 0, updated: today() };
 const share = list => list.reduce((n, o) => n + STAGES.filter(s => progress.objectives[o.id]?.[s]).length, 0) / (list.length * 3);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* as above */ } paint(); };
 
@@ -52,7 +52,7 @@ document.addEventListener('change', e => {
   const v = of(o); v[s] = e.target.checked; v.updated = today(); save();
 });
 
-/* views: #plan, #d1 to #d7, #patterns, #lab, #sources, and #o3-8 for one objective */
+/* views: #plan, #week, #mock, #d1 to #d7, #patterns, #lab, #sources, and #o3-8 for one objective */
 function route() {
   const id = location.hash.slice(1) || 'plan';
   const target = document.getElementById(id);
@@ -75,7 +75,7 @@ const copy = async (button, text) => {
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-copy]');
-  if (b) copy(b, b.dataset.copy ? $(b.dataset.copy).value : b.parentElement.querySelector('pre').textContent);
+  if (b) copy(b, b.dataset.copy ? $(b.dataset.copy).value : (b.closest('.code').querySelector('pre, textarea')).textContent);
 });
 $('#load').addEventListener('click', () => {
   try {
@@ -168,5 +168,7 @@ const tellTheme = () => {
 $('#machine').addEventListener('load', tellTheme);
 new MutationObserver(tellTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-paint(); deal(); route();
+paint(); deal();
+window.lab = { DATA, of, save, today };
+addEventListener('DOMContentLoaded', route);
 }

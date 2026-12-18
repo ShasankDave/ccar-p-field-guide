@@ -84,6 +84,8 @@ def colour(source):
     """Highlight Python with the tokenizer that ships with Python."""
     out, (row, col), lines = [], (1, 0), source.splitlines(keepends=True)
     for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        if tok.type in (tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER):
+            continue  # no text of their own, and handling them would print the indent twice
         (r, c), (er, ec) = tok.start, tok.end
         while row < r:
             if row <= len(lines):
@@ -96,7 +98,7 @@ def colour(source):
             kind = "k"
         if getattr(tokenize, "FSTRING_START", -1) <= tok.type <= getattr(tokenize, "FSTRING_END", -2):
             kind = "s"
-        text = "" if tok.type in (tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER) else html.escape(source_slice(lines, tok.start, tok.end), quote=False)
+        text = html.escape(source_slice(lines, tok.start, tok.end), quote=False)
         if text:
             out.append(f'<span class="{kind}">{text}</span>' if kind else text)
             row, col = er, ec
@@ -154,13 +156,16 @@ def ticks(o):
 
 def objective(o):
     code = (ROOT / "recipes" / o["file"]).read_text()
+    runs = "subprocess" not in code  # the browser has no processes to start
+    play = f'<button type="button" data-run="{o["id"]}" data-file="{o["file"]}">Edit and run</button>' if runs else ""
+    note = "" if runs else "<p>This one starts real processes, so it runs on your computer only.</p>"
     know = "".join(f"<li>{inline(k)}</li>" for k in o["know"])
     return f"""<article class="obj" id="o{o['id'].replace('.', '-')}"><header><h2><span>{o['id']}</span>{inline(o['title'])}</h2>{ticks(o)}</header>
 <div class="cols"><div><p class="asks">{inline(o['asks'])}</p><ul class="know">{know}</ul></div>
 <div><div class="rule"><h3>How to decide</h3><p>{inline(o['decide'])}</p></div><div class="rule"><h3>Best practice</h3><p>{inline(o['do'])}</p></div><div class="rule"><h3>Anti-pattern</h3><p>{inline(o['avoid'])}</p></div></div></div>
 <details><summary>Check yourself</summary><div class="body"><p>{inline(o['q'])}</p><details><summary>Show the answer</summary><div class="body"><p>{inline(o['a'])}</p></div></details></div></details>
-<details><summary>Recipe: {o['file']}</summary><div class="body"><p>{inline(o['recipe_text'])}</p><p><code>python recipes/{o['file']}</code></p>
-<div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details></article>"""
+<details><summary>Recipe: {o['file']}</summary><div class="body"><p>{inline(o['recipe_text'])}</p><p><code>python recipes/{o['file']}</code></p>{note}
+<div class="code tall"><div class="btns">{play}<button type="button" data-copy>Copy</button></div><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre class="printed" tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details></article>"""
 
 
 def domain_section(d):
@@ -205,7 +210,7 @@ def lab_section(domains):
 <p class="q" id="q"></p><div class="btns"><button type="button" id="show">Show the answer</button></div>
 <div id="back" hidden><p id="a"></p><p style="margin:14px 0">From <a id="about" href="#lab"></a></p><div class="btns"><button type="button" id="knew">I had it</button><button type="button" id="missed">I missed it</button></div></div></div>
 <p>These are original practice questions, not exam items. A missed question comes up more often and clears "Can defend it".</p></div>
-<div class="sect"><h2>Run the recipes</h2><p>You need Python 3.9 or later and nothing else. Every recipe runs offline, checks its own result and exits with an error if a check fails.</p>
+<div class="sect"><h2>Run the recipes</h2><p>In the notes, open any recipe and press "Edit and run" to change and run it in this page. On your computer you need Python 3.9 or later and nothing else. Every recipe runs offline, checks its own result and exits with an error if a check fails.</p>
 <div class="code"><button type="button" data-copy>Copy</button><pre>cd ccar-p-field-guide
 python recipes/r3_8_reliability.py   # one recipe
 python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in domains)}
@@ -224,6 +229,43 @@ python skills/ccar-p-tracker/scripts/tracker.py missed 4.4</pre></div></div>
 <div><label for="import">Progress from the skill</label><textarea id="import" placeholder='{{"version":1,"exam":"CCAR-P", …'></textarea><div class="btns"><button type="button" id="load">Load progress</button></div><p id="said" role="status"></p></div></div></div></div></section>"""
 
 
+def week_section(domains):
+    days = json.loads((ROOT / "content/week.json").read_text())
+    links = {"mock": "Mock exam", "lab": "Lab", "patterns": "Patterns", "sources": "Sources", "week": "Exam day"}
+    out = []
+    for n, day in enumerate(days):
+        steps = "".join(
+            f'<li><label class="tick"><input type="checkbox" data-w="{n}-{i}" aria-label="Done: {html.escape(text)}"></label><span class="min">{minutes} min</span><span>{inline(text)} <a href="#{"exam-day" if to == "week" else to}">{links.get(to) or ("Domain " + to[1] if len(to) == 2 else to[1:].replace("-", "."))}</a></span></li>'
+            for i, (minutes, text, to) in enumerate(day["blocks"]))
+        total = sum(b[0] for b in day["blocks"])
+        out.append(f'<details class="day"{" open" if n == 0 else ""}><summary><span class="n">Day {n + 1}</span><span><b>{inline(day["title"])}</b><small class="date"></small></span><span class="hrs">{total // 60} h {total % 60:02d} min<small class="left"></small></span></summary><div class="body"><ol class="todo">{steps}</ol><p class="gate"><b>Before you move on.</b> {inline(day["gate"])}</p></div></details>')
+    hours = round(sum(b[0] for d in days for b in d["blocks"]) / 60)
+    return f"""<section id="week"><div class="wrap"><div class="dhead"><h1>Seven days to exam-ready</h1><p>About {hours} hours in total, with the two heaviest domains first. It ends with a full mock and an honest go or no-go.</p></div>
+<div class="rule" style="margin-top:28px"><h3>Is a week enough for you?</h3><p>{inline("This is a review sprint for people who already build with Claude. The guide recommends three or more years in architecture or platform work and at least six months with Claude in production, and it treats the Foundations scope as known. Foundations itself is recommended, not required. If that isn't you yet, take two days for each day here. No plan can promise a pass. [guide]")}</p></div>
+<div class="btns" style="margin:28px 0 10px;align-items:center"><label for="week-start">Start on</label><input type="date" id="week-start" class="field"><button type="button" id="week-today">Start today</button></div><p id="week-line" role="status"></p>
+<div class="days">{"".join(out)}</div>
+<div class="sect" id="exam-day"><h2>Exam day</h2><ul class="know"><li>{inline("Bring a valid, unexpired photo ID from your government. The name must match your registration exactly. [guide]")}</li><li>{inline("Online, clear the desk: no notes, phone, watch, headphones or second screen, and stay in view of the camera. [guide]")}</li><li>{inline("You have 120 minutes for 70 questions, about 1 minute 40 each. Flag the hard ones and come back. [guide]")}</li><li>{inline("Each question says how many answers to select. Count them before you move on. [guide]")}</li><li>{inline("The guide doesn't say whether blanks are penalized. Read the instructions on screen, and leave none unless they tell you to. [guide]")}</li><li>{inline("If you fail, you wait 14 days before a second try and pay again. That is why day 6 has a no-go. [guide]")}</li></ul></div></div></section>"""
+
+
+def mock_section(domains):
+    count = len(json.loads((ROOT / "content/questions.json").read_text()))
+    quizzes = "".join(f'<button type="button" data-mock="{d["id"]}">{d["id"][1]}. {SHORT[d["id"]]}</button>' for d in domains)
+    return f"""<section id="mock"><div class="wrap">
+<div id="mock-start"><div class="dhead"><h1>Mock exam</h1><p>{count} original scenario questions, split across domains by exam weight and timed at the real exam's pace.</p></div>
+<div class="choose"><div><h2>Diagnostic</h2><p>14 questions, 24 minutes. Two from each domain, to show where to start.</p><button type="button" class="go" data-mock="diagnostic">Start the diagnostic</button></div>
+<div><h2>Full mock</h2><p>All {count} questions, {round(count * 120 / 70)} minutes. Save it for day 6. If you skip the quizzes below until then, only the 14 diagnostic questions repeat.</p><button type="button" class="go" data-mock="full">Start the full mock</button></div>
+<div><h2>Missed questions</h2><p>Everything from objectives you have marked missed. A right answer clears one miss.</p><button type="button" class="go" data-mock="missed">Review missed questions</button></div></div>
+<div class="sect"><h2>One domain</h2><div class="btns">{quizzes}</div><p>For after the full mock. These come from the same questions, so taking them first would inflate your mock score.</p><p id="mock-note" role="status"></p></div>
+<div class="sect" id="mock-past-box" hidden><h2>Your results</h2><ul class="know" id="mock-past"></ul></div>
+<p class="cap">Written for this guide from the official sources. They are not exam questions. Scores are plain percentages, and the real exam uses a scaled score.</p></div>
+<div id="mock-run" hidden><div class="runbar"><h1 id="mock-title" tabindex="-1"></h1><span id="mock-time"></span></div>
+<p class="q" id="mock-q"></p><fieldset><legend id="mock-pick"></legend><div id="mock-options"></div></fieldset>
+<div class="btns"><button type="button" id="mock-prev">Previous</button><button type="button" id="mock-next">Next</button><button type="button" id="mock-flag" aria-pressed="false">Flag</button><button type="button" class="go" id="mock-finish">Finish</button></div>
+<div id="mock-strip" aria-label="Questions"></div><p id="mock-open" class="cap"></p></div>
+<div id="mock-end" hidden><h1 id="mock-score" tabindex="-1"></h1><p id="mock-advice" style="margin:14px 0 28px"></p><div class="meter" id="mock-by"></div><div class="sect"><h2>Review</h2><div id="mock-review"></div><button type="button" class="go" id="mock-again">Back to all sets</button></div></div>
+</div></section>"""
+
+
 def plan_section(domains):
     by = {d["id"]: d for d in domains}
 
@@ -239,11 +281,11 @@ def plan_section(domains):
                     else f'<span>{SHORT[k]}</span><div style="position:relative;width:{OLD[k] / 21 * 100:.1f}%;border-right:2px solid var(--ink);padding-block:3px;margin-block:-3px"><div class="bar" style="width:{WEIGHTS[k] / OLD[k] * 100:.1f}%;--o:-9999px;overflow:hidden"></div></div><span>{OLD[k]}% to {WEIGHTS[k]}%</span>' for k in WEIGHTS)
     return f"""<section id="plan" class="on"><div class="wrap"><div class="hero"><div><h1>CCAR-P field guide</h1>
 <p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
-<p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p></div>
+<p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p><p class="btns"><a class="cta" href="#week">Start the 7-day plan</a><a class="cta alt" href="#mock">Take the diagnostic</a></p></div>
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
-<div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Run its recipe. Predict the output first, then do the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed.</li></ol>
+<div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Predict what its recipe prints, then press "Edit and run". Make the "then try" change and run it again.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
 <p>Small numbers link to the source of a fact. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div></div></section>"""
 
 
@@ -257,28 +299,34 @@ def build():
     for d in domains:
         for o in d["objectives"]:
             o["output"] = run_recipe(o["file"])
-    data = {"domains": [{"id": d["id"], "weight": d["weight"]} for d in domains],
+    data = {"kit": (ROOT / "recipes/_kit.py").read_text(), "questions": json.loads((ROOT / "content/questions.json").read_text()),
+            "domains": [{"id": d["id"], "name": SHORT[d["id"]], "weight": d["weight"]} for d in domains],
             "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "q": plain(o["q"]), "a": plain(o["a"]),
                             "share": round(d["weight"] / len(d["objectives"]), 2)} for d in domains for o in d["objectives"]]}
-    nav = [("plan", "Plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("patterns", "Patterns"), ("lab", "Lab"), ("sources", "Sources")]
+    nav = [("plan", "Overview"), ("week", "7-day plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
-<meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, architecture best practices and anti-patterns, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
+<meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
 {(ROOT / "site/style.css").read_text()}</style></head><body>
 <nav class="top" aria-label="Sections"><div class="wrap">{"".join(f'<a href="#{k}">{t}</a>' for k, t in nav)}</div></nav>
 <main>{plan_section(domains)}
+{week_section(domains)}
 {chr(10).join(domain_section(d) for d in domains)}
 {patterns_section()}
 {lab_section(domains)}
+{mock_section(domains)}
 {sources_section()}</main>
 <footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions. Figures use the blueprint, motion and isometric skills from AI Engineering from Scratch (MIT).</p></div></footer>
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>
 <script>
-{(ROOT / "site/app.js").read_text()}</script></body></html>
+{(ROOT / "site/app.js").read_text()}</script>
+<script>
+{(ROOT / "site/practice.js").read_text()}</script></body></html>
 """
     reference = {"exam": "CCAR-P", "guide": "1.1", "domains": [{"id": d["id"], "title": plain(d["title"]), "weight": d["weight"]} for d in domains],
+                 "week": json.loads((ROOT / "content/week.json").read_text()),
                  "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "asks": plain(o["asks"]), "recipe": f"recipes/{o['file']}",
                                  "question": plain(o["q"]), "answer": plain(o["a"])} for d in domains for o in d["objectives"]]}
     return {"docs/index.html": page, "docs/.nojekyll": "",

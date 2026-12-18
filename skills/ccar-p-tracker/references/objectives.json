@@ -38,6 +38,260 @@
    "weight": 8
   }
  ],
+ "week": [
+  {
+   "title": "Find your gaps, then learn design",
+   "domains": [
+    "d1"
+   ],
+   "blocks": [
+    [
+     25,
+     "Take the diagnostic. Don't study first.",
+     "mock"
+    ],
+    [
+     20,
+     "Read why each wrong answer was wrong.",
+     "mock"
+    ],
+    [
+     50,
+     "Read the six objectives in Domain 1. Say each decision rule aloud.",
+     "d1"
+    ],
+    [
+     45,
+     "Run the six recipes. Predict the result before you press Run.",
+     "d1"
+    ],
+    [
+     20,
+     "Read the patterns, and run the machine without its controls.",
+     "patterns"
+    ],
+    [
+     20,
+     "In the Lab drill, pick Domain 1. Answer aloud before you show each answer.",
+     "lab"
+    ]
+   ],
+   "gate": "You can choose between a workflow, an agent and a Skill, and name who approves each irreversible step."
+  },
+  {
+   "title": "Integration, the largest domain",
+   "domains": [
+    "d3"
+   ],
+   "blocks": [
+    [
+     65,
+     "Read the eight objectives in Domain 3.",
+     "d3"
+    ],
+    [
+     60,
+     "Run the eight recipes.",
+     "d3"
+    ],
+    [
+     20,
+     "Break recipe 3.8: use a new key for each try, and count the charges.",
+     "o3-8"
+    ],
+    [
+     20,
+     "In the Lab drill, pick Domain 3. Answer aloud before you show each answer.",
+     "lab"
+    ],
+    [
+     15,
+     "Drill again from all domains. Missed questions come up more often.",
+     "lab"
+    ]
+   ],
+   "gate": "You can read an error log and say which failures to retry, and follow a token from issuer to audience."
+  },
+  {
+   "title": "Models, prompts and context",
+   "domains": [
+    "d2"
+   ],
+   "blocks": [
+    [
+     50,
+     "Read the six objectives in Domain 2.",
+     "d2"
+    ],
+    [
+     45,
+     "Run the six recipes.",
+     "d2"
+    ],
+    [
+     10,
+     "Move the cache breakpoint. Predict the cost before each click.",
+     "d2"
+    ],
+    [
+     30,
+     "Open the model catalog and the caching page from Sources.",
+     "sources"
+    ],
+    [
+     15,
+     "In the Lab drill, pick Domain 2. Answer aloud before you show each answer.",
+     "lab"
+    ],
+    [
+     15,
+     "Drill again from all domains. Missed questions come up more often.",
+     "lab"
+    ]
+   ],
+   "gate": "You can place breakpoints in any prompt and give the reason against each rejected model tier."
+  },
+  {
+   "title": "Evaluation and optimization",
+   "domains": [
+    "d4"
+   ],
+   "blocks": [
+    [
+     55,
+     "Read the seven objectives in Domain 4.",
+     "d4"
+    ],
+    [
+     50,
+     "Run the seven recipes.",
+     "d4"
+    ],
+    [
+     10,
+     "Find the smallest number of trials that makes a 4-point win believable.",
+     "d4"
+    ],
+    [
+     20,
+     "Design one comparison for your own work: cases, trials and noise floor.",
+     "o4-4"
+    ],
+    [
+     20,
+     "In the Lab drill, pick Domain 4. Answer aloud before you show each answer.",
+     "lab"
+    ],
+    [
+     15,
+     "Drill again from all domains. Missed questions come up more often.",
+     "lab"
+    ]
+   ],
+   "gate": "You can compute a noise floor in your head and name the test for each kind of judge bias."
+  },
+  {
+   "title": "Governance, safety and risk",
+   "domains": [
+    "d5"
+   ],
+   "blocks": [
+    [
+     50,
+     "Read the six objectives in Domain 5.",
+     "d5"
+    ],
+    [
+     45,
+     "Run the six recipes.",
+     "d5"
+    ],
+    [
+     30,
+     "Read the official retention table. Compare the ZDR and HIPAA columns.",
+     "sources"
+    ],
+    [
+     25,
+     "List every input to one of your systems and who can write to it.",
+     "o5-2"
+    ],
+    [
+     20,
+     "In the Lab drill, pick Domain 5. Answer aloud before you show each answer.",
+     "lab"
+    ],
+    [
+     10,
+     "Drill again from all domains. Missed questions come up more often.",
+     "lab"
+    ]
+   ],
+   "gate": "You can place a control at the one point every misuse must pass, and name the evidence it leaves."
+  },
+  {
+   "title": "Handoff, enablement and a full mock",
+   "domains": [
+    "d6",
+    "d7"
+   ],
+   "blocks": [
+    [
+     45,
+     "Read the six objectives in Domains 6 and 7.",
+     "d6"
+    ],
+    [
+     40,
+     "Run the six recipes.",
+     "d7"
+    ],
+    [
+     103,
+     "Take the full mock in one sitting, with no notes.",
+     "mock"
+    ],
+    [
+     45,
+     "Review every wrong or flagged question.",
+     "mock"
+    ]
+   ],
+   "gate": "Go or no-go: at least 80% on the full mock and no domain under 65%. If you miss that, move the exam."
+  },
+  {
+   "title": "Repair, then rest",
+   "domains": [],
+   "blocks": [
+    [
+     60,
+     "Reread your two weakest domains, then take their quizzes.",
+     "mock"
+    ],
+    [
+     30,
+     "Answer your missed questions again.",
+     "mock"
+    ],
+    [
+     20,
+     "Do the sample questions in the official exam guide.",
+     "sources"
+    ],
+    [
+     25,
+     "Answer the ten review questions aloud for one of your own systems.",
+     "patterns"
+    ],
+    [
+     15,
+     "Check your ID, your booking and the exam rules. Then stop.",
+     "week"
+    ]
+   ],
+   "gate": "Nothing is marked missed, and you have slept. Sit the exam tomorrow."
+  }
+ ],
  "objectives": [
   {
    "id": "1.1",

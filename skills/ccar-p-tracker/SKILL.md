@@ -1,6 +1,6 @@
 ---
 name: ccar-p-tracker
-description: Track and coach study for the Claude Certified Architect, Professional exam (CCAR-P). Use when someone wants to see their CCAR-P progress, pick what to study next, run a lab recipe, be quizzed on an objective, or move progress to or from the field guide's Lab page.
+description: Track and coach study for the Claude Certified Architect, Professional exam (CCAR-P). Use when someone wants to see their CCAR-P progress, pick what to study next, follow the seven-day plan, run a lab recipe, be quizzed on an objective, or move progress to or from the field guide's Lab page.
 license: MIT
 ---
 
@@ -35,6 +35,12 @@ An objective has three stages. Mark each only on evidence:
 
 Ask five questions, one at a time. Draw from missed objectives first, then from `next`. Give no hints before the reply. Record every result, and finish with `status`.
 
+## Seven-day plan
+
+`day 3` prints one day: its steps, the check before moving on and the objectives still open. Ask which day the learner is on. Work through the steps in order, and don't start the next day until they pass the "Before you move on" check. Mock exams are on the website. Ask for the score by domain, then run `missed` for each objective they got wrong.
+
+On day 6, apply the rule as written: under 80% on the full mock, or any domain under 65%, means advising them to move the exam.
+
 ## Move progress
 
 - To the Lab page: run `export` and give the learner the line to paste under "Progress from the skill".
@@ -53,6 +59,7 @@ Ask five questions, one at a time. Draw from missed objectives first, then from 
 ```bash
 python3 scripts/tracker.py status
 python3 scripts/tracker.py next
+python3 scripts/tracker.py day 1
 python3 scripts/tracker.py show 3.8
 python3 scripts/tracker.py read 3.8
 python3 scripts/tracker.py lab 3.8

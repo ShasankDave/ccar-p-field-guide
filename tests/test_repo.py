@@ -1,4 +1,5 @@
 """python -m unittest discover tests"""
+import html
 import json
 import pathlib
 import re
@@ -31,10 +32,38 @@ class Content(unittest.TestCase):
             for line in re.findall(r"^- .+$", text, re.M):
                 self.assertRegex(line, r"\[[a-z]+\]$", f"{path.name}: {line[:60]}")
 
+    def test_code_on_the_page_is_the_real_code(self):
+        page = (ROOT / "docs/index.html").read_text()
+        for path in (ROOT / "recipes").glob("r[0-9]_*.py"):
+            shown = build.colour(path.read_text())
+            self.assertIn(shown, page, path.name)
+            self.assertEqual(html.unescape(re.sub(r"</?span[^>]*>", "", shown)), path.read_text().rstrip(), path.name)
+
     def test_links_inside_the_page(self):
         page = (ROOT / "docs/index.html").read_text()
         ids = set(re.findall(r'\bid="([^"]+)"', page))
         self.assertEqual({h for h in re.findall(r'href="#([^"]+)"', page)} - ids, set())
+
+
+class Questions(unittest.TestCase):
+    bank = json.loads((ROOT / "content/questions.json").read_text())
+
+    def test_bank_follows_the_blueprint(self):
+        ids = {o["id"] for k in build.WEIGHTS for o in build.parse_domain(k)["objectives"]}
+        self.assertEqual({q["o"] for q in self.bank}, ids)
+        for key, weight in build.WEIGHTS.items():
+            share = 100 * sum(q["o"][0] == key[1] for q in self.bank) / len(self.bank)
+            self.assertLess(abs(share - weight), 1.5, key)
+
+    def test_options_are_fair(self):
+        longest = 0
+        for q in self.bank:
+            options = q["a"] + q["x"]
+            self.assertEqual(len(set(options)), len(options), q["q"])
+            self.assertEqual(len(q["a"]), q.get("n", 1), q["q"])
+            self.assertTrue(q["why"])
+            longest += len(q["a"][0]) == max(map(len, options))
+        self.assertLess(longest / len(self.bank), 0.35, "the right answer is too often the longest")
 
 
 class Tracker(unittest.TestCase):

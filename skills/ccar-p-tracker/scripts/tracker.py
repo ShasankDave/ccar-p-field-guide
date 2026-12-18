@@ -98,6 +98,7 @@ def main():
     sub.add_parser("status", help="progress by domain")
     sub.add_parser("next", help="the three best objectives to study now")
     sub.add_parser("export", help="print progress to paste into the Lab page")
+    sub.add_parser("day", help="one day of the seven-day plan").add_argument("number", type=int, choices=range(1, 8))
     for name, text in (("show", "what the objective asks"), ("question", "its practice question"), ("answer", "the answer"),
                        ("read", "mark the notes as read"), ("lab", "run the recipe, and mark it only if it passes"),
                        ("defend", "mark as defended"), ("missed", "record a missed question")):
@@ -123,6 +124,15 @@ def main():
             print("Everything is read, run and defended. Take the official sample questions next.")
     elif args.command == "export":
         print(json.dumps(progress, separators=(",", ":")))
+    elif args.command == "day":
+        day = REFERENCE["week"][args.number - 1]
+        print(f"Day {args.number}: {day['title']} ({sum(b[0] for b in day['blocks'])} minutes)")
+        for minutes, step, _ in day["blocks"]:
+            print(f"  {minutes:>3} min  {step}")
+        print(f"Before you move on: {day['gate']}")
+        waiting = [f"{k} ({step})" for _, k, step in ranked(progress) if OBJECTIVES[k]["domain"] in day["domains"]]
+        if waiting:
+            print("Open objectives: " + ", ".join(waiting))
     elif args.command == "show":
         o = OBJECTIVES[key]
         print(f"{key} {o['title']}\n{o['asks']}\nNotes: content/{o['domain']}.md\nRecipe: {o['recipe']}")
