@@ -90,6 +90,10 @@ pre .s{color:var(--m-green-ink)}pre .k{color:var(--m-violet-ink)}pre .r{color:va
 @media(max-width:900px){.dhead,.cols{grid-template-columns:minmax(0,1fr)}.toc{columns:1}}
 @media(max-width:600px){.fig .in{padding:8px}.fig svg{min-width:540px}.obj details .body{padding:12px}}
 
+/* the recipe: one picture, with its code folded below */
+.recipe{margin-top:32px}.recipe>p{max-width:72ch;margin-top:4px;color:var(--soft)}.recipe .fig{margin:16px 0 0}.recipe figcaption{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.recipe figcaption>div{flex:1 1 24em;max-width:80ch}
+@media(max-width:600px){.recipe .in::before{content:"Swipe sideways to see the whole picture";position:sticky;left:0;display:block;width:max-content;padding:2px 6px 8px;font-size:14px;color:var(--soft)}}
+
 /* motion figures */
 .mech{padding:18px}.mech .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.mech .row>span{color:var(--soft);width:7em}
 .tape{display:grid;gap:5px}.tape div{display:grid;grid-template-columns:2.2em 60px minmax(0,6fr) minmax(0,1.6fr);gap:3px;align-items:center;font-size:13px}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" data-seconds="4.6" aria-labelledby="recipe-2-4-title recipe-2-4-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-2-4-title">Twenty turns, each one re-sending the ones before</title>
+  <desc id="recipe-2-4-desc">Two charts of tokens sent in each of 20 turns. On the left, tool results grow every turn and total 475,000 tokens, with 360,000 for 60 tool schemas. On the right, keeping the last 3 results cuts them to 135,000 and loading 8 schemas cuts those to 48,000. The manual, text and system prompt do not change.</desc>
+  <defs><marker id="recipe-2-4-head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-teal-ink, #18696a)"/></marker><marker id="recipe-2-4-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="350" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">EVERYTHING, EVERY TURN</text>
+  <text x="350" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">AFTER TWO CUTS</text>
+  <clipPath id="recipe-2-4-clip-1"><rect x="20" y="20" width="264" height="186"><animate attributeName="width" values="0;0;264" keyTimes="0;0.182;1" dur="2.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-2-4-clip-1)">
+  <path d="M20 204v-21.8h11v21.8zM33.2 204v-21.8h11v21.8zM46.4 204v-21.8h11v21.8zM59.599999999999994 204v-21.8h11v21.8zM72.8 204v-21.8h11v21.8zM86 204v-21.8h11v21.8zM99.19999999999999 204v-21.8h11v21.8zM112.39999999999999 204v-21.8h11v21.8zM125.6 204v-21.8h11v21.8zM138.8 204v-21.8h11v21.8zM152 204v-21.8h11v21.8zM165.2 204v-21.8h11v21.8zM178.39999999999998 204v-21.8h11v21.8zM191.6 204v-21.8h11v21.8zM204.79999999999998 204v-21.8h11v21.8zM218 204v-21.8h11v21.8zM231.2 204v-21.8h11v21.8zM244.39999999999998 204v-21.8h11v21.8zM257.6 204v-21.8h11v21.8zM270.79999999999995 204v-21.8h11v21.8z" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)" stroke-width="0.8"/>
+  <path d="M20 182.2v-37.3h11v37.3zM33.2 182.2v-37.3h11v37.3zM46.4 182.2v-37.3h11v37.3zM59.599999999999994 182.2v-37.3h11v37.3zM72.8 182.2v-37.3h11v37.3zM86 182.2v-37.3h11v37.3zM99.19999999999999 182.2v-37.3h11v37.3zM112.39999999999999 182.2v-37.3h11v37.3zM125.6 182.2v-37.3h11v37.3zM138.8 182.2v-37.3h11v37.3zM152 182.2v-37.3h11v37.3zM165.2 182.2v-37.3h11v37.3zM178.39999999999998 182.2v-37.3h11v37.3zM191.6 182.2v-37.3h11v37.3zM204.79999999999998 182.2v-37.3h11v37.3zM218 182.2v-37.3h11v37.3zM231.2 182.2v-37.3h11v37.3zM244.39999999999998 182.2v-37.3h11v37.3zM257.6 182.2v-37.3h11v37.3zM270.79999999999995 182.2v-37.3h11v37.3z" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="0.8"/>
+  <path d="M33.2 144.9v-0.6h11v0.6zM46.4 144.9v-1.2h11v1.2zM59.599999999999994 144.9v-1.9h11v1.9zM72.8 144.9v-2.5h11v2.5zM86 144.9v-3.1h11v3.1zM99.19999999999999 144.9v-3.7h11v3.7zM112.39999999999999 144.9v-4.4h11v4.4zM125.6 144.9v-5h11v5.0zM138.8 144.9v-5.6h11v5.6zM152 144.9v-6.2h11v6.2zM165.2 144.9v-6.8h11v6.8zM178.39999999999998 144.9v-7.5h11v7.5zM191.6 144.9v-8.1h11v8.1zM204.79999999999998 144.9v-8.7h11v8.7zM218 144.9v-9.3h11v9.3zM231.2 144.9v-10h11v10.0zM244.39999999999998 144.9v-10.6h11v10.6zM257.6 144.9v-11.2h11v11.2zM270.79999999999995 144.9v-11.8h11v11.8z" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="0.8"/>
+  <path d="M33.2 144.3v-5.2h11v5.2zM46.4 143.7v-10.4h11v10.4zM59.599999999999994 143v-15.5h11v15.5zM72.8 142.4v-20.7h11v20.7zM86 141.8v-25.9h11v25.9zM99.19999999999999 141.2v-31.1h11v31.1zM112.39999999999999 140.6v-36.3h11v36.3zM125.6 139.9v-41.5h11v41.5zM138.8 139.3v-46.6h11v46.6zM152 138.7v-51.8h11v51.8zM165.2 138.1v-57h11v57.0zM178.39999999999998 137.5v-62.2h11v62.2zM191.6 136.8v-67.4h11v67.4zM204.79999999999998 136.2v-72.6h11v72.6zM218 135.6v-77.7h11v77.7zM231.2 135v-82.9h11v82.9zM244.39999999999998 134.3v-88.1h11v88.1zM257.6 133.7v-93.3h11v93.3zM270.79999999999995 133.1v-98.5h11v98.5z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="0.8"/>
+  </g>
+  <line x1="20" y1="204" x2="282" y2="204" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <clipPath id="recipe-2-4-clip-2"><rect x="350" y="20" width="264" height="186"><animate attributeName="width" values="0;0;264" keyTimes="0;0.571;1" dur="4.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-2-4-clip-2)">
+  <path d="M350 204v-21.8h11v21.8zM363.2 204v-21.8h11v21.8zM376.4 204v-21.8h11v21.8zM389.6 204v-21.8h11v21.8zM402.8 204v-21.8h11v21.8zM416 204v-21.8h11v21.8zM429.2 204v-21.8h11v21.8zM442.4 204v-21.8h11v21.8zM455.6 204v-21.8h11v21.8zM468.8 204v-21.8h11v21.8zM482 204v-21.8h11v21.8zM495.2 204v-21.8h11v21.8zM508.4 204v-21.8h11v21.8zM521.6 204v-21.8h11v21.8zM534.8 204v-21.8h11v21.8zM548 204v-21.8h11v21.8zM561.2 204v-21.8h11v21.8zM574.4 204v-21.8h11v21.8zM587.6 204v-21.8h11v21.8zM600.8 204v-21.8h11v21.8z" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)" stroke-width="0.8"/>
+  <path d="M350 182.2v-5h11v5.0zM363.2 182.2v-5h11v5.0zM376.4 182.2v-5h11v5.0zM389.6 182.2v-5h11v5.0zM402.8 182.2v-5h11v5.0zM416 182.2v-5h11v5.0zM429.2 182.2v-5h11v5.0zM442.4 182.2v-5h11v5.0zM455.6 182.2v-5h11v5.0zM468.8 182.2v-5h11v5.0zM482 182.2v-5h11v5.0zM495.2 182.2v-5h11v5.0zM508.4 182.2v-5h11v5.0zM521.6 182.2v-5h11v5.0zM534.8 182.2v-5h11v5.0zM548 182.2v-5h11v5.0zM561.2 182.2v-5h11v5.0zM574.4 182.2v-5h11v5.0zM587.6 182.2v-5h11v5.0zM600.8 182.2v-5h11v5.0z" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="0.8"/>
+  <path d="M363.2 177.3v-0.6h11v0.6zM376.4 177.3v-1.2h11v1.2zM389.6 177.3v-1.9h11v1.9zM402.8 177.3v-2.5h11v2.5zM416 177.3v-3.1h11v3.1zM429.2 177.3v-3.7h11v3.7zM442.4 177.3v-4.4h11v4.4zM455.6 177.3v-5h11v5.0zM468.8 177.3v-5.6h11v5.6zM482 177.3v-6.2h11v6.2zM495.2 177.3v-6.8h11v6.8zM508.4 177.3v-7.5h11v7.5zM521.6 177.3v-8.1h11v8.1zM534.8 177.3v-8.7h11v8.7zM548 177.3v-9.3h11v9.3zM561.2 177.3v-10h11v10.0zM574.4 177.3v-10.6h11v10.6zM587.6 177.3v-11.2h11v11.2zM600.8 177.3v-11.8h11v11.8z" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="0.8"/>
+  <path d="M363.2 176.6v-5.2h11v5.2zM376.4 176v-10.4h11v10.4zM389.6 175.4v-15.5h11v15.5zM402.8 174.8v-15.5h11v15.5zM416 174.1v-15.5h11v15.5zM429.2 173.5v-15.5h11v15.5zM442.4 172.9v-15.5h11v15.5zM455.6 172.3v-15.5h11v15.5zM468.8 171.7v-15.5h11v15.5zM482 171v-15.5h11v15.5zM495.2 170.4v-15.5h11v15.5zM508.4 169.8v-15.5h11v15.5zM521.6 169.2v-15.5h11v15.5zM534.8 168.5v-15.5h11v15.5zM548 167.9v-15.5h11v15.5zM561.2 167.3v-15.5h11v15.5zM574.4 166.7v-15.5h11v15.5zM587.6 166.1v-15.5h11v15.5zM600.8 165.4v-15.5h11v15.5z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="0.8"/>
+  </g>
+  <line x1="350" y1="204" x2="612" y2="204" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <text x="20" y="220" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 1</text>
+  <text x="282" y="220" font-size="11" text-anchor="end" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 20</text>
+  <text x="350" y="220" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 1</text>
+  <text x="612" y="220" font-size="11" text-anchor="end" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 20</text>
+  <rect x="20" y="239" width="14" height="14" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="44" y="250" font-size="11.5">tool results</text>
+  <text x="282" y="250" font-size="12" text-anchor="end" font-weight="700">475,000</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="292" y1="246" x2="349" y2="246" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.2" marker-end="url(#recipe-2-4-head-teal)"/>
+  <text x="420" y="250" font-size="12" text-anchor="end" font-weight="700" fill="var(--m-teal-ink, #18696a)">135,000</text>
+  </g>
+  <rect x="20" y="264" width="14" height="14" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="44" y="275" font-size="11.5">tool schemas</text>
+  <text x="282" y="275" font-size="12" text-anchor="end" font-weight="700">360,000</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="292" y1="271" x2="349" y2="271" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.2" marker-end="url(#recipe-2-4-head-teal)"/>
+  <text x="420" y="275" font-size="12" text-anchor="end" font-weight="700" fill="var(--m-teal-ink, #18696a)">48,000</text>
+  </g>
+  <rect x="20" y="289" width="14" height="14" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="44" y="300" font-size="11.5">policy manual, system</text>
+  <text x="282" y="300" font-size="12" text-anchor="end" font-weight="700">210,000</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="292" y1="296" x2="349" y2="296" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-2-4-head-ink)"/>
+  <text x="420" y="300" font-size="12" text-anchor="end" font-weight="700">210,000</text>
+  </g>
+  <rect x="20" y="314" width="14" height="14" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="44" y="325" font-size="11.5">assistant text</text>
+  <text x="282" y="325" font-size="12" text-anchor="end" font-weight="700">57,000</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="292" y1="321" x2="349" y2="321" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-2-4-head-ink)"/>
+  <text x="420" y="325" font-size="12" text-anchor="end" font-weight="700">57,000</text>
+  </g>
+</svg>

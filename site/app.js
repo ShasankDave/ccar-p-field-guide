@@ -174,6 +174,16 @@ document.addEventListener('click', e => {
   if (b.dataset.g in tapeState) { tapeState[b.dataset.g] = b.dataset.v; tape(); } else { noiseState[b.dataset.g] = b.dataset.v; noise(); }
 });
 
+/* recipe figures that move: play once when a third is visible, again on request */
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const play = svg => { svg.setCurrentTime(0); svg.unpauseAnimations(); };
+const finish = svg => { svg.pauseAnimations(); svg.setCurrentTime(+svg.dataset.seconds + .1); };
+const moving = $$('.moves svg');
+const seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => { if (isIntersecting) { seen.unobserve(target); play(target); } }), { threshold: .35 });
+moving.forEach(svg => { if (still.matches) finish(svg); else { svg.pauseAnimations(); svg.setCurrentTime(0); seen.observe(svg); } });
+addEventListener('beforeprint', () => moving.forEach(svg => { seen.unobserve(svg); finish(svg); }));
+document.addEventListener('click', e => { const b = e.target.closest('[data-replay]'); if (b) play($('svg', b.closest('figure'))); });
+
 /* the machine page follows this page's theme */
 const tellTheme = () => {
   const t = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');

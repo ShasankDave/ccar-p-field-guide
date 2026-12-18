@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" role="img" aria-labelledby="recipe-3-6-title recipe-3-6-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-3-6-title">Three questions pick how to connect</title>
+  <desc id="recipe-3-6-desc">Three questions in order. If the other side needs its own judgment, use agent-to-agent, as for a legal review of a contract. If there is one client or under 100 milliseconds to spare, use a direct API or CLI, as in checkout. If it is on a private network, use a custom tool run by your app. Otherwise use an MCP server.</desc>
+  <defs><marker id="recipe-3-6-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="272" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="20" y="16" width="206" height="42" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="123" y="41.5" font-size="12.5" text-anchor="middle" font-weight="700">own judgment?</text>
+  <line x1="226" y1="37" x2="293" y2="37" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <rect class="m-knock" x="246.15" y="20.03" width="26.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="259.5" y="31" font-size="11.5" text-anchor="middle">yes</text>
+  <rect x="294" y="16" width="142" height="42" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="365" y="41.5" font-size="12.5" text-anchor="middle" font-weight="700">agent-to-agent</text>
+  <text x="450" y="41" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Legal review of a contract</text>
+  <line x1="123" y1="58" x2="123" y2="83" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <text x="132" y="75" font-size="11.5">no</text>
+  <rect x="20" y="84" width="206" height="42" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="123" y="109.5" font-size="12.5" text-anchor="middle" font-weight="700">1 client, or &lt; 100 ms?</text>
+  <line x1="226" y1="105" x2="293" y2="105" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <rect class="m-knock" x="246.15" y="88.03" width="26.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="259.5" y="99" font-size="11.5" text-anchor="middle">yes</text>
+  <rect x="294" y="84" width="142" height="42" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="365" y="103" font-size="12.5" text-anchor="middle" font-weight="700">direct API</text>
+  <text x="365" y="117" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">or CLI</text>
+  <text x="450" y="109" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Checkout, or a nightly script</text>
+  <line x1="123" y1="126" x2="123" y2="151" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <text x="132" y="143" font-size="11.5">no</text>
+  <rect x="20" y="152" width="206" height="42" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="123" y="177.5" font-size="12.5" text-anchor="middle" font-weight="700">private network?</text>
+  <line x1="226" y1="173" x2="293" y2="173" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <rect class="m-knock" x="246.15" y="156.03" width="26.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="259.5" y="167" font-size="11.5" text-anchor="middle">yes</text>
+  <rect x="294" y="152" width="142" height="42" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="365" y="171" font-size="12.5" text-anchor="middle" font-weight="700">custom tool</text>
+  <text x="365" y="185" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">run by your app</text>
+  <text x="450" y="177" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Mainframe behind a firewall</text>
+  <line x1="123" y1="194" x2="123" y2="219" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-6-head-ink)"/>
+  <text x="132" y="211" font-size="11.5">no</text>
+  <rect x="20" y="220" width="206" height="42" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="123" y="239" font-size="12.5" text-anchor="middle" font-weight="700">MCP server</text>
+  <text x="123" y="253" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">shared by 5 agents</text>
+  <text x="240" y="245" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Customer lookup for 5 agents</text>
+</svg>

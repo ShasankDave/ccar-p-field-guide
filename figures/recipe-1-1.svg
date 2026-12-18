@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" role="img" aria-labelledby="recipe-1-1-title recipe-1-1-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-1-1-title">Who owns each step of a refund</title>
+  <desc id="recipe-1-1-desc">Six steps of a refund process against four kinds of ownership. Reading and classifying the ticket belong to Claude. A refund up to the limit is Claude inside a hard limit. Drafting the reply is shared. A refund above the limit and closing the account are committed by a person. Each box names who is accountable.</desc>
+  <rect width="640" height="326" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="176" y="8" width="108" height="40" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="230" y="26" font-size="12.5" text-anchor="middle" font-weight="700">Claude</text>
+  <text x="230" y="40" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">acts</text>
+  <line x1="230" y1="48" x2="230" y2="316" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <rect x="288" y="8" width="108" height="40" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="342" y="26" font-size="12.5" text-anchor="middle" font-weight="700">Claude</text>
+  <text x="342" y="40" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">acts in a limit</text>
+  <line x1="342" y1="48" x2="342" y2="316" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <rect x="400" y="8" width="108" height="40" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="454" y="26" font-size="12.5" text-anchor="middle" font-weight="700">shared</text>
+  <text x="454" y="40" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">draft, sample</text>
+  <line x1="454" y1="48" x2="454" y2="316" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <rect x="512" y="8" width="108" height="40" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="566" y="26" font-size="12.5" text-anchor="middle" font-weight="700">person</text>
+  <text x="566" y="40" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">commits</text>
+  <line x1="566" y1="48" x2="566" y2="316" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="20" y="76" font-size="11" font-weight="700">Read the ticket</text>
+  <text x="20" y="90" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">reversible</text>
+  <rect x="176" y="62" width="108" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="230" y="82" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Support lead</text>
+  <text x="20" y="119" font-size="11" font-weight="700">Classify the reason</text>
+  <text x="20" y="133" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">reversible</text>
+  <rect x="176" y="105" width="108" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="230" y="125" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Support lead</text>
+  <text x="20" y="162" font-size="11" font-weight="700">Draft the reply</text>
+  <text x="20" y="176" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">reversible, needs judgment</text>
+  <rect x="400" y="148" width="108" height="32" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="454" y="168" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Support agent</text>
+  <text x="20" y="205" font-size="11" font-weight="700">Refund up to the limit</text>
+  <text x="20" y="219" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">final, 40 at risk</text>
+  <rect x="288" y="191" width="108" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="342" y="211" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Support lead</text>
+  <text x="20" y="248" font-size="11" font-weight="700">Refund above the limit</text>
+  <text x="20" y="262" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">final, 900 at risk</text>
+  <rect x="512" y="234" width="108" height="32" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="566" y="254" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Finance manager</text>
+  <text x="20" y="291" font-size="11" font-weight="700">Close the account</text>
+  <text x="20" y="305" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">final, needs judgment</text>
+  <rect x="512" y="277" width="108" height="32" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="566" y="297" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Account manager</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" role="img" aria-labelledby="recipe-4-7-title recipe-4-7-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-4-7-title">An old request, ready for Opus 5.5</title>
+  <desc id="recipe-4-7-desc">An old request and its replacement. temperature 0.2 returns 400 and is deleted. budget_tokens 4000 returns 400 and thinking is omitted. tool_choice any returns 400 and becomes auto. An effort that is not set changes silently to medium, so it is set to high. The model moves from claude-opus-4-5 to claude-opus-5-5.</desc>
+  <defs><marker id="recipe-4-7-head-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-amber-ink, #85590c)"/></marker><marker id="recipe-4-7-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <rect width="640" height="296" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">OLD REQUEST</text>
+  <text x="234" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RESULT</text>
+  <text x="420" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">NEW REQUEST</text>
+  <rect x="20" y="34" width="200" height="36" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="120" y="56.5" font-size="12.5" text-anchor="middle" font-weight="700">claude-opus-4-5</text>
+  <line x1="220" y1="52" x2="419" y2="52" stroke="var(--m-amber-ink, #85590c)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-7-head-amber)"/>
+  <rect class="m-knock" x="285.45" y="35.03" width="68.1" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="319.5" y="46" font-size="11.5" text-anchor="middle" fill="var(--m-amber-ink, #85590c)">new model</text>
+  <rect x="420" y="34" width="200" height="36" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="520" y="56.5" font-size="12.5" text-anchor="middle" font-weight="700">claude-opus-5-5</text>
+  <rect x="20" y="82" width="200" height="36" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="120" y="104.5" font-size="12.5" text-anchor="middle" font-weight="700">temperature: 0.2</text>
+  <line x1="220" y1="100" x2="419" y2="100" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-7-head-rose)"/>
+  <rect class="m-knock" x="278.55" y="83.03" width="81.89999999999999" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="319.5" y="94" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">returns 400</text>
+  <rect x="420" y="82" width="200" height="36" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="520" y="104.5" font-size="12.5" text-anchor="middle" font-weight="700">delete it</text>
+  <rect x="20" y="130" width="200" height="36" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="120" y="152.5" font-size="12.5" text-anchor="middle" font-weight="700">budget_tokens: 4000</text>
+  <line x1="220" y1="148" x2="419" y2="148" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-7-head-rose)"/>
+  <rect class="m-knock" x="278.55" y="131.03" width="81.89999999999999" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="319.5" y="142" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">returns 400</text>
+  <rect x="420" y="130" width="200" height="36" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="520" y="152.5" font-size="12.5" text-anchor="middle" font-weight="700">omit thinking</text>
+  <rect x="20" y="178" width="200" height="36" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="120" y="200.5" font-size="12.5" text-anchor="middle" font-weight="700">tool_choice: any</text>
+  <line x1="220" y1="196" x2="419" y2="196" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-7-head-rose)"/>
+  <rect class="m-knock" x="278.55" y="179.03" width="81.89999999999999" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="319.5" y="190" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">returns 400</text>
+  <rect x="420" y="178" width="200" height="36" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="520" y="200.5" font-size="12.5" text-anchor="middle" font-weight="700">tool_choice: auto</text>
+  <rect x="20" y="226" width="200" height="36" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="120" y="248.5" font-size="12.5" text-anchor="middle" font-weight="700">effort: not set</text>
+  <line x1="220" y1="244" x2="419" y2="244" stroke="var(--m-amber-ink, #85590c)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-7-head-amber)"/>
+  <rect class="m-knock" x="271.65" y="227.03" width="95.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="319.5" y="238" font-size="11.5" text-anchor="middle" fill="var(--m-amber-ink, #85590c)">silent change</text>
+  <rect x="420" y="226" width="200" height="36" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="520" y="248.5" font-size="12.5" text-anchor="middle" font-weight="700">effort: high</text>
+  <text x="20" y="286" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Run the same eval set on both before you move traffic.</text>
+</svg>

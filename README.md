@@ -3,7 +3,7 @@
 Study notes and hands-on recipes for **Claude Certified Architect, Professional**, built on exam guide v1.1 (7 December 2026).
 
 - **39 objectives** in seven domains. Each has cited facts, a decision rule, a best practice, an anti-pattern and a practice question.
-- **39 recipes.** Plain Python files that run offline, print a result and check it.
+- **39 recipes, each one a picture.** 15 move and 24 are blueprints. Behind each is a plain Python file that runs offline and checks its own result. [See them all](recipes/README.md).
 - **Architecture patterns.** Eighteen anti-patterns with their replacements, and an interactive machine.
 - **A Foundations primer.** All 30 Foundations task statements, which the Professional exam assumes.
 - **A 7-day plan.** Timed steps for each day, with a go or no-go before the exam.
@@ -61,6 +61,7 @@ Then ask Claude "what should I study next for CCAR-P?" The script also works wit
 | A source | `content/sources.json` | `python build.py` |
 | A recipe | `recipes/` | `python build.py` (it runs them all) |
 | A figure | `figures/src/build.mjs` | `node figures/src/build.mjs && python build.py` |
+| A recipe's picture | `figures/src/recipes.mjs` | `node figures/src/recipes.mjs && python build.py` |
 | The machine | `figures/machine/` | `node figures/machine/build.mjs` |
 | Look or behavior | `site/` | `python build.py` |
 

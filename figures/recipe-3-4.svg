@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 282" role="img" data-seconds="4.6" aria-labelledby="recipe-3-4-title recipe-3-4-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-3-4-title">Four monitors watch the same silent failure</title>
+  <desc id="recipe-3-4-desc">Thirteen days and four monitors. From day 4 the CRM rejects address updates while the tool returns ordinary text. HTTP errors, average latency and tool errors never alert. The monitor for claimed but not in CRM fires on day 4.</desc>
+  <rect width="640" height="282" fill="var(--m-panel, #f3f1e8)"/>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.778;1" dur="1.8s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <path d="M306 34H622V226H306z" fill="var(--m-rose-fill, #f7e4e7)"/>
+  </g>
+  <text x="224" y="22" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">day 1</text>
+  <text x="320" y="22" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">day 4</text>
+  <text x="608" y="22" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">day 13</text>
+  <text x="20" y="60" font-size="12" font-weight="700">HTTP errors &gt; 1%</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="75" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">never alerts</text>
+  </g>
+  <clipPath id="recipe-3-4-clip-1"><rect x="210" y="48" width="414" height="20"><animate attributeName="width" values="0;0;414" keyTimes="0;0.095;1" dur="4.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-3-4-clip-1)">
+  <path d="M219 53h10v10h-10zM251 53h10v10h-10zM283 53h10v10h-10zM315 53h10v10h-10zM347 53h10v10h-10zM379 53h10v10h-10zM411 53h10v10h-10zM443 53h10v10h-10zM475 53h10v10h-10zM507 53h10v10h-10zM539 53h10v10h-10zM571 53h10v10h-10zM603 53h10v10h-10z" fill="none" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  </g>
+  <text x="20" y="106" font-size="12" font-weight="700">latency &gt; 4s</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="121" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">never alerts</text>
+  </g>
+  <clipPath id="recipe-3-4-clip-2"><rect x="210" y="94" width="414" height="20"><animate attributeName="width" values="0;0;414" keyTimes="0;0.095;1" dur="4.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-3-4-clip-2)">
+  <path d="M219 99h10v10h-10zM251 99h10v10h-10zM283 99h10v10h-10zM315 99h10v10h-10zM347 99h10v10h-10zM379 99h10v10h-10zM411 99h10v10h-10zM443 99h10v10h-10zM475 99h10v10h-10zM507 99h10v10h-10zM539 99h10v10h-10zM571 99h10v10h-10zM603 99h10v10h-10z" fill="none" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  </g>
+  <text x="20" y="152" font-size="12" font-weight="700">tool errors &gt; 2%</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.913;1" dur="4.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="167" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">never alerts</text>
+  </g>
+  <clipPath id="recipe-3-4-clip-3"><rect x="210" y="140" width="414" height="20"><animate attributeName="width" values="0;0;414" keyTimes="0;0.095;1" dur="4.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-3-4-clip-3)">
+  <path d="M219 145h10v10h-10zM251 145h10v10h-10zM283 145h10v10h-10zM315 145h10v10h-10zM347 145h10v10h-10zM379 145h10v10h-10zM411 145h10v10h-10zM443 145h10v10h-10zM475 145h10v10h-10zM507 145h10v10h-10zM539 145h10v10h-10zM571 145h10v10h-10zM603 145h10v10h-10z" fill="none" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  </g>
+  <text x="20" y="198" font-size="12" font-weight="700">claimed, not in CRM</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.81;1" dur="2.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="213" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-green-ink, #336b40)">alerts on day 4</text>
+  </g>
+  <clipPath id="recipe-3-4-clip-4"><rect x="210" y="186" width="414" height="20"><animate attributeName="width" values="0;0;414" keyTimes="0;0.095;1" dur="4.2s" begin="0s" fill="freeze"/></rect></clipPath>
+  <g clip-path="url(#recipe-3-4-clip-4)">
+  <path d="M219 191h10v10h-10zM251 191h10v10h-10zM283 191h10v10h-10z" fill="none" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <path d="M313 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M345 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M377 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M409 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M441 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M473 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M505 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M537 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M569 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  <path d="M601 189h14v14h-14z" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)" stroke-width="2"/>
+  </g>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.092;0.11;0.966;1" dur="4.35s" begin="0s" fill="freeze"/><animateMotion path="M212 234 L620 234" begin="0.4s" dur="3.8s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="210" y1="234" x2="624" y2="234" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="20" y="266" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">If the tool returned is_error, the cheap tool-error monitor would catch it on day 4 too.</text>
+</svg>

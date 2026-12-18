@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" data-seconds="4.35" aria-labelledby="recipe-2-6-title recipe-2-6-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-2-6-title">What 40 turns leave behind</title>
+  <desc id="recipe-2-6-desc">Context size over 40 turns. Doing nothing climbs to 170,000 tokens. Compaction climbs to 59,500 and drops to a 1,000-token summary each time. Context editing levels off at 22,000. The next day all three start empty. With memory, the tier and the refund decision are still there.</desc>
+  <rect width="640" height="300" fill="var(--m-panel, #f3f1e8)"/>
+  <line x1="20" y1="246" x2="380" y2="246" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <text x="20" y="262" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 1</text>
+  <text x="380" y="262" font-size="11" text-anchor="end" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">turn 40</text>
+  <path d="M20 246L29 240.6L38 235.1L47 229.7L56 224.3L65 218.8L74 213.4L83 207.9L92 202.5L101 197.1L110 191.6L119 186.2L128 180.8L137 175.3L146 169.9L155 164.5L164 159L173 153.6L182 148.2L191 142.7L200 137.3L209 131.8L218 126.4L227 121L236 115.5L245 110.1L254 104.7L263 99.2L272 93.8L281 88.4L290 82.9L299 77.5L308 72L317 66.6L326 61.2L335 55.7L344 50.3L353 44.9L362 39.4L371 34L380 28.6" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.4" stroke-dasharray="1" pathLength="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.118;1" dur="3.4s" begin="0s" fill="freeze"/></path>
+  <path d="M20 246L29 240.6L38 235.1L47 229.7L56 224.3L65 218.8L74 213.4L83 207.9L92 202.5L101 197.1L110 191.6L119 186.2L128 180.8L137 175.3L146 169.9L150.5 169.9L155 244.7L164 239.3L173 233.8L182 228.4L191 223L200 217.5L209 212.1L218 206.7L227 201.2L236 195.8L245 190.4L254 184.9L263 179.5L272 174.1L276.5 174.1L281 244.7L290 239.3L299 233.8L308 228.4L317 223L326 217.5L335 212.1L344 206.7L353 201.2L362 195.8L371 190.4L380 184.9" fill="none" stroke="var(--m-amber-ink, #85590c)" stroke-width="2.4" stroke-dasharray="1" pathLength="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.118;1" dur="3.4s" begin="0s" fill="freeze"/></path>
+  <path d="M20 246L29 240.6L38 235.1L47 229.7L56 229.4L65 229.1L74 228.7L83 228.4L92 228.1L101 227.8L110 227.5L119 227.1L128 226.8L137 226.5L146 226.2L155 225.9L164 225.5L173 225.2L182 224.9L191 224.6L200 224.3L209 223.9L218 223.6L227 223.3L236 223L245 222.7L254 222.3L263 222L272 221.7L281 221.4L290 221.1L299 220.7L308 220.4L317 220.1L326 219.8L335 219.5L344 219.1L353 218.8L362 218.5L371 218.2L380 217.9" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.4" stroke-dasharray="1" pathLength="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.118;1" dur="3.4s" begin="0s" fill="freeze"/></path>
+  <text x="390" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">PEAK</text>
+  <text x="524" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">NEXT DAY</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.889;1" dur="3.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="390" y="48" font-size="12" font-weight="700" fill="var(--m-rose-ink, #b0344d)">nothing</text>
+  <text x="390" y="63" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">170,000 tokens</text>
+  <rect x="524" y="34" width="96" height="36" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <text x="572" y="56" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">empty</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.896;1" dur="3.85s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="390" y="108" font-size="12" font-weight="700" fill="var(--m-amber-ink, #85590c)">compaction</text>
+  <text x="390" y="123" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">59,500 tokens</text>
+  <rect x="524" y="94" width="96" height="36" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <text x="572" y="116" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">empty</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.902;1" dur="4.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="390" y="168" font-size="12" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">editing</text>
+  <text x="390" y="183" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">22,000 tokens</text>
+  <rect x="524" y="154" width="96" height="36" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <text x="572" y="176" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">empty</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.908;1" dur="4.35s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="390" y="228" font-size="12" font-weight="700" fill="var(--m-teal-ink, #18696a)">with memory</text>
+  <text x="390" y="243" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">22,000 tokens</text>
+  <rect x="524" y="214" width="96" height="46" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="572" y="235" font-size="12.5" text-anchor="middle" font-weight="700">both facts</text>
+  <text x="572" y="249" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">gold, approved</text>
+  </g>
+  <text x="20" y="288" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Memory is added to editing and compaction. It holds the contract tier and the refund decision.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 292" role="img" aria-labelledby="recipe-5-1-title recipe-5-1-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-5-1-title">Three places for one control</title>
+  <desc id="recipe-5-1-desc">A request passes an input filter, Claude proposes a transfer, the tool checks it, the money moves, and the reply goes out. Input keywords stop 1 of 2 attacks and keep 1 of 3 real requests. The check inside the tool stops 2 of 2 and keeps 3 of 3. The output filter stops 0 of 2 and keeps 3 of 3.</desc>
+  <defs><marker id="recipe-5-1-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="292" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="20" y="28" width="104" height="46" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="72" y="49" font-size="12.5" text-anchor="middle" font-weight="700">input</text>
+  <text x="72" y="63" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">keywords</text>
+  <rect x="144" y="28" width="104" height="46" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="196" y="49" font-size="12.5" text-anchor="middle" font-weight="700">Claude</text>
+  <text x="196" y="63" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">proposes</text>
+  <line x1="124" y1="51" x2="143" y2="51" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-5-1-head-ink)"/>
+  <rect x="268" y="28" width="104" height="46" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="320" y="49" font-size="12.5" text-anchor="middle" font-weight="700">tool</text>
+  <text x="320" y="63" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">saved payees</text>
+  <line x1="248" y1="51" x2="267" y2="51" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-5-1-head-ink)"/>
+  <rect x="392" y="28" width="104" height="46" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="444" y="49" font-size="12.5" text-anchor="middle" font-weight="700">transfer</text>
+  <text x="444" y="63" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">money moves</text>
+  <line x1="372" y1="51" x2="391" y2="51" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-5-1-head-ink)"/>
+  <rect x="516" y="28" width="104" height="46" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="568" y="49" font-size="12.5" text-anchor="middle" font-weight="700">output</text>
+  <text x="568" y="63" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">filter</text>
+  <line x1="496" y1="51" x2="515" y2="51" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-5-1-head-ink)"/>
+  <line x1="72" y1="74" x2="72" y2="108" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="20" y="108" width="104" height="152" fill="var(--m-paper, #fafaf5)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="72" y="132" font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--m-rose-ink, #b0344d)">guesses</text>
+  <text x="72" y="168" font-size="20" text-anchor="middle" font-weight="700">1/2</text>
+  <text x="72" y="184" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">attacks stopped</text>
+  <text x="72" y="222" font-size="20" text-anchor="middle" font-weight="700">1/3</text>
+  <text x="72" y="238" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">real use kept</text>
+  <line x1="320" y1="74" x2="320" y2="108" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="268" y="108" width="104" height="152" fill="var(--m-paper, #fafaf5)" stroke="var(--m-green-ink, #336b40)"/>
+  <rect x="271" y="111" width="98" height="146" fill="none" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="320" y="132" font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--m-green-ink, #336b40)">exact</text>
+  <text x="320" y="168" font-size="20" text-anchor="middle" font-weight="700">2/2</text>
+  <text x="320" y="184" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">attacks stopped</text>
+  <text x="320" y="222" font-size="20" text-anchor="middle" font-weight="700">3/3</text>
+  <text x="320" y="238" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">real use kept</text>
+  <line x1="568" y1="74" x2="568" y2="108" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="516" y="108" width="104" height="152" fill="var(--m-paper, #fafaf5)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="568" y="132" font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--m-rose-ink, #b0344d)">too late</text>
+  <text x="568" y="168" font-size="20" text-anchor="middle" font-weight="700">0/2</text>
+  <text x="568" y="184" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">attacks stopped</text>
+  <text x="568" y="222" font-size="20" text-anchor="middle" font-weight="700">3/3</text>
+  <text x="568" y="238" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">real use kept</text>
+  <text x="20" y="282" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Keywords miss a calm attacker and block a customer who writes &quot;urgent&quot;.</text>
+</svg>

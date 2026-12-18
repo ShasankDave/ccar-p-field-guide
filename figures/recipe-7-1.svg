@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="recipe-7-1-title recipe-7-1-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-7-1-title">What the organization, the platform team and each team decide</title>
+  <desc id="recipe-7-1-desc">A tree of files. The organization owns managed-settings.json, which allows one marketplace. The platform team owns marketplace.json and the release plugin, with plugin.json, a SKILL.md and the notes-writer agent. Each team owns its own CLAUDE.md.</desc>
+  <defs><marker id="recipe-7-1-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="330" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">ORGANIZATION</text>
+  <text x="20" y="106" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">PLATFORM TEAM</text>
+  <text x="20" y="296" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">EACH TEAM</text>
+  <rect x="279" y="8" width="220" height="44" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="389" y="28" font-size="12.5" text-anchor="middle" font-weight="700">managed-settings.json</text>
+  <text x="389" y="42" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">strictKnownMarketplaces</text>
+  <line x1="389" y1="52" x2="389" y2="81" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-1-head-ink)"/>
+  <text x="401" y="70" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">allows only this one</text>
+  <rect x="299" y="82" width="180" height="44" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="389" y="102" font-size="12.5" text-anchor="middle" font-weight="700">marketplace.json</text>
+  <text x="389" y="116" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">example-org</text>
+  <line x1="389" y1="126" x2="389" y2="151" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-1-head-ink)"/>
+  <rect x="299" y="152" width="180" height="38" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="389" y="175.5" font-size="12.5" text-anchor="middle" font-weight="700">plugins/release</text>
+  <line x1="389" y1="190" x2="389" y2="204" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="230" y1="204" x2="548" y2="204" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="230" y1="204" x2="230" y2="219" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-1-head-ink)"/>
+  <rect x="158" y="220" width="144" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="230" y="240" font-size="12.5" text-anchor="middle" font-weight="700">plugin.json</text>
+  <text x="230" y="254" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">name, version 1.0.0</text>
+  <line x1="389" y1="204" x2="389" y2="219" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-1-head-ink)"/>
+  <rect x="317" y="220" width="144" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="389" y="240" font-size="12.5" text-anchor="middle" font-weight="700">SKILL.md</text>
+  <text x="389" y="254" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">steps for a release</text>
+  <line x1="548" y1="204" x2="548" y2="219" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-1-head-ink)"/>
+  <rect x="476" y="220" width="144" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="548" y="240" font-size="12.5" text-anchor="middle" font-weight="700">notes-writer.md</text>
+  <text x="548" y="254" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Read, Grep, Glob</text>
+  <line x1="20" y1="274" x2="620" y2="274" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <rect x="317" y="282" width="144" height="38" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="389" y="305.5" font-size="12.5" text-anchor="middle" font-weight="700">CLAUDE.md</text>
+  <text x="475" y="305" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">project conventions</text>
+</svg>

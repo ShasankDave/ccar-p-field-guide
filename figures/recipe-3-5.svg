@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" role="img" aria-labelledby="recipe-3-5-title recipe-3-5-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-3-5-title">One context line makes a chunk findable</title>
+  <desc id="recipe-3-5-desc">The query F10 E47 runs on two indexes. In the plain index both E47 chunks look alike and the result is not found. In the contextual index each chunk starts with its manual name, so the query finds fan-1. The query refund policy scores low on both sides and triggers the fallback instead of a guess.</desc>
+  <defs><marker id="recipe-3-5-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="recipe-3-5-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <rect width="640" height="296" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="220" y="8" width="200" height="34" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="320" y="29.5" font-size="12.5" text-anchor="middle" font-weight="700">query: F10 E47</text>
+  <line x1="250" y1="42" x2="165" y2="69" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-5-head-ink)"/>
+  <line x1="390" y1="42" x2="475" y2="69" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-5-head-ink)"/>
+  <text x="20" y="84" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">PLAIN CHUNKS</text>
+  <rect x="20" y="94" width="290" height="50" fill="var(--m-paper, #fafaf5)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="165" y="123" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">E47 means the inlet is blocked.</text>
+  <rect x="20" y="154" width="290" height="50" fill="var(--m-paper, #fafaf5)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="165" y="183" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">E47 means the motor is too hot.</text>
+  <line x1="165" y1="204" x2="165" y2="223" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-3-5-head-rose)"/>
+  <rect x="65" y="224" width="200" height="34" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="165" y="245.5" font-size="12.5" text-anchor="middle" font-weight="700">not found</text>
+  <text x="330" y="84" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">CONTEXTUAL CHUNKS</text>
+  <rect x="330" y="94" width="290" height="50" fill="var(--m-paper, #fafaf5)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <rect x="336" y="99" width="278" height="19" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="475" y="112.5" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">X200 pump manual, fault codes.</text>
+  <text x="475" y="134" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">E47 means the inlet is blocked.</text>
+  <rect x="330" y="154" width="290" height="50" fill="var(--m-paper, #fafaf5)" stroke="var(--m-green-ink, #336b40)"/>
+  <rect x="336" y="159" width="278" height="19" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="475" y="172.5" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">F10 fan manual, fault codes.</text>
+  <text x="475" y="194" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">E47 means the motor is too hot.</text>
+  <line x1="475" y1="204" x2="475" y2="223" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-3-5-head-ink)"/>
+  <rect x="375" y="224" width="200" height="34" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="475" y="245.5" font-size="12.5" text-anchor="middle" font-weight="700">fan-1</text>
+  <text x="320" y="284" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">The query &quot;refund policy&quot; is not found on either side, so the system asks instead of guessing.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" role="img" data-seconds="3.4" aria-labelledby="recipe-1-2-title recipe-1-2-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-1-2-title">Which component fails first at 400 requests a minute</title>
+  <desc id="recipe-1-2-desc">Five components as bars against a line at 100 percent. Without caching, input tokens reach 240 percent of the limit and fail first. With the prefix cached they fall to 60 percent. Requests stay at 10, output tokens at 60, vector store queries at 13 and ticket system writes at 27 percent.</desc>
+  <rect width="640" height="262" fill="var(--m-panel, #f3f1e8)"/>
+  <g opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.906;1" dur="2.65s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="22" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">NO CACHE</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.867;1" dur="3s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="22" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">CACHED PREFIX</text>
+  </g>
+  <text x="20" y="61" font-size="11">requests/min</text>
+  <rect x="196" y="44" width="17" height="26" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"><animate attributeName="width" values="0;0;17" keyTimes="0;0.4;1" dur="1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.714;1" dur="1.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="221" y="61" font-size="12" font-weight="700">10%</text>
+  </g>
+  <text x="20" y="101" font-size="11">input tokens/min</text>
+  <rect x="196" y="84" width="408" height="26" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <g opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.906;1" dur="2.65s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <rect x="196" y="84" width="408" height="26" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"><animate attributeName="width" values="0;0;408" keyTimes="0;0.308;1" dur="1.3s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.765;1" dur="1.7s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="598" y="101" font-size="12" text-anchor="end" font-weight="700" fill="var(--m-rose-ink, #b0344d)">240%</text>
+  </g>
+  <rect x="196" y="84" width="102" height="26" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"><animate attributeName="width" values="0;0;102" keyTimes="0;0.813;1" dur="3.2s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.882;1" dur="3.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="306" y="101" font-size="12" font-weight="700">60%</text>
+  </g>
+  <text x="20" y="141" font-size="11">output tokens/min</text>
+  <rect x="196" y="124" width="102" height="26" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"><animate attributeName="width" values="0;0;102" keyTimes="0;0.483;1" dur="1.16s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.714;1" dur="1.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="306" y="141" font-size="12" font-weight="700">60%</text>
+  </g>
+  <text x="20" y="181" font-size="11">vector store queries/min</text>
+  <rect x="196" y="164" width="22.099999999999998" height="26" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"><animate attributeName="width" values="0;0;22.099999999999998" keyTimes="0;0.516;1" dur="1.24s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.714;1" dur="1.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="226.1" y="181" font-size="12" font-weight="700">13%</text>
+  </g>
+  <text x="20" y="221" font-size="11">ticket system writes/min</text>
+  <rect x="196" y="204" width="45.9" height="26" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"><animate attributeName="width" values="0;0;45.9" keyTimes="0;0.545;1" dur="1.32s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/></rect>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.714;1" dur="1.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="249.9" y="221" font-size="12" font-weight="700">27%</text>
+  </g>
+  <line x1="366" y1="32" x2="366" y2="244" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <text x="372" y="250" font-size="11">limit, 100%</text>
+</svg>

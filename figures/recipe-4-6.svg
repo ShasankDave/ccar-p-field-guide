@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" role="img" aria-labelledby="recipe-4-6-title recipe-4-6-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-4-6-title">Two routes, two levers that keep and one that fails</title>
+  <desc id="recipe-4-6-desc">Two routes with cost per day. Chat falls from 1,342 to 306 dollars after fixing the cache prefix. Nightly summaries fall from 346 to 173 with batching. A smaller model would drop quality to 91 and 90 percent, below the floor of 92, so it is rejected. The total goes from 1,688 to 479 dollars a day.</desc>
+  <defs><marker id="recipe-4-6-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="recipe-4-6-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker><marker id="recipe-4-6-head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-teal-ink, #18696a)"/></marker></defs>
+  <rect width="640" height="230" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="20" y="22" width="104" height="46" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="72" y="43" font-size="12.5" text-anchor="middle" font-weight="700">chat</text>
+  <text x="72" y="57" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">someone waits</text>
+  <line x1="124" y1="45" x2="136" y2="45" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <rect x="136" y="22" width="76" height="46" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="174" y="49.5" font-size="12.5" text-anchor="middle" font-weight="700">$1,342</text>
+  <line x1="212" y1="45" x2="349" y2="45" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-4-6-head-ink)"/>
+  <rect class="m-knock" x="222.3" y="28.03" width="116.39999999999999" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="280.5" y="39" font-size="11.5" text-anchor="middle">fix cache prefix</text>
+  <rect x="350" y="22" width="70" height="46" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="385" y="49.5" font-size="12.5" text-anchor="middle" font-weight="700">$306</text>
+  <line x1="420" y1="45" x2="527" y2="45" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-6-head-rose)"/>
+  <rect class="m-knock" x="425.65" y="28.03" width="95.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="473.5" y="39" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">smaller model</text>
+  <rect x="528" y="22" width="92" height="46" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <text x="574" y="43" font-size="12.5" text-anchor="middle" font-weight="700">91%</text>
+  <text x="574" y="57" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">floor is 92%</text>
+  <rect x="20" y="104" width="104" height="46" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="72" y="125" font-size="12.5" text-anchor="middle" font-weight="700">nightly</text>
+  <text x="72" y="139" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">nobody waits</text>
+  <line x1="124" y1="127" x2="136" y2="127" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <rect x="136" y="104" width="76" height="46" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="174" y="131.5" font-size="12.5" text-anchor="middle" font-weight="700">$346</text>
+  <line x1="212" y1="127" x2="349" y2="127" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-4-6-head-ink)"/>
+  <rect class="m-knock" x="260.25" y="110.03" width="40.5" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="280.5" y="121" font-size="11.5" text-anchor="middle">batch</text>
+  <rect x="350" y="104" width="70" height="46" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="385" y="131.5" font-size="12.5" text-anchor="middle" font-weight="700">$173</text>
+  <line x1="420" y1="127" x2="527" y2="127" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-4-6-head-rose)"/>
+  <rect class="m-knock" x="425.65" y="110.03" width="95.7" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="473.5" y="121" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">smaller model</text>
+  <rect x="528" y="104" width="92" height="46" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <text x="574" y="125" font-size="12.5" text-anchor="middle" font-weight="700">90%</text>
+  <text x="574" y="139" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">floor is 92%</text>
+  <line x1="20" y1="180" x2="620" y2="180" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="20" y="208" font-size="16" font-weight="700">$1,688</text>
+  <line x1="92" y1="203" x2="141" y2="203" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.2" marker-end="url(#recipe-4-6-head-teal)"/>
+  <text x="152" y="208" font-size="16" font-weight="700" fill="var(--m-green-ink, #336b40)">$479 a day</text>
+  <text x="280" y="207" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">with the same model on both routes</text>
+</svg>

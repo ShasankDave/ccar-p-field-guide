@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 298" role="img" data-seconds="4.888" aria-labelledby="recipe-7-3-title recipe-7-3-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-7-3-title">Five pull requests at the merge gate</title>
+  <desc id="recipe-7-3-desc">Five pull requests pass four rules: a human approval, an approver who owns the code, at most 400 lines, and a test that failed before the fix. The one written and approved by AI has no human approval. The second was approved by another team. The third has 2,300 lines. The fourth has no proof. The last is AI-assisted, owned and proven, and can merge.</desc>
+  <rect width="640" height="298" fill="var(--m-panel, #f3f1e8)"/>
+  <line x1="220" y1="46" x2="220" y2="280" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+  <rect x="179" y="8" width="82" height="38" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="220" y="25" font-size="12.5" text-anchor="middle" font-weight="700">human</text>
+  <text x="220" y="39" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">approval</text>
+  <line x1="308" y1="46" x2="308" y2="280" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+  <rect x="267" y="8" width="82" height="38" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="308" y="25" font-size="12.5" text-anchor="middle" font-weight="700">owner</text>
+  <text x="308" y="39" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">of the code</text>
+  <line x1="396" y1="46" x2="396" y2="280" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+  <rect x="355" y="8" width="82" height="38" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="396" y="25" font-size="12.5" text-anchor="middle" font-weight="700">size</text>
+  <text x="396" y="39" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">400 lines</text>
+  <line x1="484" y1="46" x2="484" y2="280" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+  <rect x="443" y="8" width="82" height="38" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="484" y="25" font-size="12.5" text-anchor="middle" font-weight="700">test</text>
+  <text x="484" y="39" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">fails first</text>
+  <text x="20" y="74" font-size="12" font-weight="700">AI wrote it</text>
+  <text x="20" y="89" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">and AI approved it</text>
+  <line x1="164" y1="77" x2="528" y2="77" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.442;0.531;0.834;1" dur="0.905s" begin="0s" fill="freeze"/><animateMotion path="M164 77 L220 77" begin="0.4s" dur="0.355s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.654;1" dur="1.155s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="164" y1="77" x2="209" y2="77" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <path d="M215 72 l10 10 m0 -10 l-10 10" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.2"/>
+  <text x="536" y="75" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">no human</text>
+  <text x="536" y="89" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">approval</text>
+  </g>
+  <text x="20" y="120" font-size="12" font-weight="700">approved</text>
+  <text x="20" y="135" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">by another team</text>
+  <line x1="164" y1="123" x2="528" y2="123" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.617;0.66;0.92;1" dur="1.864s" begin="0s" fill="freeze"/><animateMotion path="M164 123 L308 123" begin="1.15s" dur="0.564s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.811;1" dur="2.114s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="164" y1="123" x2="297" y2="123" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <path d="M303 118 l10 10 m0 -10 l-10 10" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.2"/>
+  <text x="536" y="121" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">not the</text>
+  <text x="536" y="135" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">code owner</text>
+  </g>
+  <text x="20" y="166" font-size="12" font-weight="700">2,300 lines</text>
+  <text x="20" y="181" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">all generated</text>
+  <line x1="164" y1="169" x2="528" y2="169" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.673;0.701;0.947;1" dur="2.824s" begin="0s" fill="freeze"/><animateMotion path="M164 169 L396 169" begin="1.9s" dur="0.774s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.87;1" dur="3.074s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="164" y1="169" x2="385" y2="169" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <path d="M391 164 l10 10 m0 -10 l-10 10" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.2"/>
+  <text x="536" y="167" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">too much</text>
+  <text x="536" y="181" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">to review</text>
+  </g>
+  <text x="20" y="212" font-size="12" font-weight="700">bug fix</text>
+  <text x="20" y="227" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">without proof</text>
+  <line x1="164" y1="215" x2="528" y2="215" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.7;0.722;0.96;1" dur="3.783s" begin="0s" fill="freeze"/><animateMotion path="M164 215 L484 215" begin="2.65s" dur="0.983s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.901;1" dur="4.033s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="164" y1="215" x2="473" y2="215" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <path d="M479 210 l10 10 m0 -10 l-10 10" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.2"/>
+  <text x="536" y="213" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">no failing</text>
+  <text x="536" y="227" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-rose-ink, #b0344d)">test first</text>
+  </g>
+  <text x="20" y="258" font-size="12" font-weight="700">AI-assisted</text>
+  <text x="20" y="273" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">owned and proven</text>
+  <line x1="164" y1="261" x2="528" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <circle r="5.5" fill="var(--m-green-ink, #336b40)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.733;0.75;0.968;1" dur="4.638s" begin="0s" fill="freeze"/><animateMotion path="M164 261 L528 261" begin="3.4s" dur="1.088s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.918;1" dur="4.888s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="164" y1="261" x2="528" y2="261" stroke="var(--m-green-ink, #336b40)" stroke-width="1.2"/>
+  <path d="M532 261 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <text x="552" y="265" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-green-ink, #336b40)">can merge</text>
+  </g>
+</svg>

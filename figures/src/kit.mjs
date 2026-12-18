@@ -1,4 +1,6 @@
-// Figure kit from the blueprint-figure skill (MIT, Rohit Ghumare), with `rect`, `line` and `note` added.
+// Figure kit from the blueprint-figure skill (MIT, Rohit Ghumare), with `rect`, `line`, `note`,
+// `chip`, `mark` and `path` added, and a timeline that follows the motion-figure skill.
+// A motion figure plays once. Without animation it shows its last frame, which is the whole picture.
 const WIDTH = 640;
 const MAX_HEIGHT = 760;
 const MIN_FONT = 11;
@@ -52,12 +54,22 @@ const measure = (text, size, serif, spacing = 0) => {
   return n * size * (serif ? SERIF : MONO) + Math.max(0, n - 1) * spacing;
 };
 
-export function figure(id, { height, title, desc }, draw) {
+const num = v => +v.toFixed(3);
+const EASE = '0.23 1 0.32 1';
+
+export function figure(id, { height, title, desc, ground }, draw) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error(`bad id ${id}`);
   if (height > MAX_HEIGHT) throw new Error(`${id}: height ${height} is above ${MAX_HEIGHT}`);
   if (!title || !desc || desc.length < 40) throw new Error(`${id}: a title and a desc of at least 40 characters are required`);
   const out = [];
   const heads = new Set();
+  let end = 0, clips = 0;
+  /* `values` are reached at `times`, in seconds from the start of the figure */
+  const track = (name, values, times, { type, ease = true } = {}) => {
+    const dur = times.at(-1); end = Math.max(end, dur);
+    return `<animate${type ? 'Transform' : ''}${attrs({ attributeName: name, type, values: values.join(';'), keyTimes: times.map(t => num(t / dur)).join(';'), dur: `${num(dur)}s`, begin: '0s', fill: 'freeze', calcMode: ease ? 'spline' : undefined, keySplines: ease ? values.slice(1).map((v, i) => v === values[i] ? '0 0 1 1' : EASE).join(';') : undefined })}/>`;
+  };
+  const group = (anim, fn, base = {}) => { const i = out.length; fn(); const inner = out.splice(i); out.push(`<g${attrs(base)}>${anim}`, ...inner, '</g>'); };
 
   const f = {
     text(x, y, content, o = {}) {
@@ -105,6 +117,36 @@ export function figure(id, { height, title, desc }, draw) {
     note(x, y, content, o = {}) {
       f.text(x, y, content, { size: 11, serif: true, hue: 'ink-soft', ...o });
     },
+    /* a small box with one line of text in the text face */
+    chip(x, y, w, h, hue, content, o = {}) {
+      out.push(`<rect${attrs({ x, y, width: w, height: h, fill: o.bare ? color('panel') : fill(hue), stroke: ink(hue), 'stroke-dasharray': o.dash ? DASH[o.dash] : undefined })}/>`);
+      if (content) f.text(x + w / 2, y + h / 2 + 4, content, { size: 11.5, serif: true, anchor: 'middle', max: w - 6, hue: o.ink });
+    },
+    /* a drawn tick or cross */
+    mark(x, y, good, hue = good ? 'green' : 'rose') {
+      f.path(good ? `M${x - 6} ${y} l4 5 l8 -10` : `M${x - 5} ${y - 5} l10 10 m0 -10 l-10 10`, { stroke: hue, width: 2.2 });
+    },
+    path(d, { stroke, fill: area, width = 1.6, dash, draw } = {}) {
+      const line = attrs({ d, fill: area ? fill(area) : 'none', stroke: stroke ? ink(stroke) : undefined, 'stroke-width': stroke ? width : undefined, 'stroke-dasharray': draw ? 1 : dash ? DASH[dash] : undefined, pathLength: draw ? 1 : undefined });
+      out.push(draw ? `<path${line}>${track('stroke-dashoffset', [1, 1, 0], [0, draw[0], draw[0] + draw[1]], { ease: false })}</path>` : `<path${line}/>`);
+    },
+
+    /* the timeline: all times are seconds from the start */
+    at(t, fn) { group(track('opacity', [0, 0, 1], [0, t, t + .4]), fn); },
+    until(t, fn, from = 0) { group(from ? track('opacity', [0, 0, 1, 1, 0], [0, from, from + .4, t, t + .25]) : track('opacity', [1, 1, 0], [0, t, t + .25]), fn, { opacity: 0 }); },
+    slide(t, dx, dy, fn, d = .7) { group(track('transform', [`${dx} ${dy}`, `${dx} ${dy}`, '0 0'], [0, t, t + d], { type: 'translate' }), fn); },
+    dot(t, d, points, hue = 'blue') {
+      end = Math.max(end, t + d + .2);
+      out.push(`<circle${attrs({ r: 5.5, fill: ink(hue), opacity: 0 })}>${track('opacity', [0, 0, 1, 1, 0], [0, t, t + .08, t + d, t + d + .15], { ease: false })}<animateMotion${attrs({ path: points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '), begin: `${num(t)}s`, dur: `${num(d)}s`, fill: 'freeze', calcMode: 'linear' })}/></circle>`);
+    },
+    bar(x, y, w, h, hue, t, d = .6) {
+      out.push(`<rect${attrs({ x, y, width: w, height: h, fill: fill(hue), stroke: ink(hue) })}>${track('width', [0, 0, w], [0, t, t + d])}</rect>`);
+    },
+    /* uncover from left to right */
+    wipe(t, d, x, y, w, h, fn) {
+      const name = `${id}-clip-${++clips}`, i = out.length; fn(); const inner = out.splice(i);
+      out.push(`<clipPath id="${name}"><rect${attrs({ x, y, width: w, height: h })}>${track('width', [0, 0, w], [0, t, t + d], { ease: false })}</rect></clipPath>`, `<g clip-path="url(#${name})">`, ...inner, '</g>');
+    },
     lifeline(x, y1, y2) {
       out.push(`<line${attrs({ x1: x, y1, x2: x, y2, stroke: color('ink-mute'), 'stroke-width': 1, 'stroke-dasharray': '2 3' })}/>`);
     },
@@ -131,10 +173,11 @@ export function figure(id, { height, title, desc }, draw) {
   draw(f);
   const defs = [...heads].map(hue => `<marker id="${id}-head-${hue}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${ink(hue)}"/></marker>`);
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="${id}-title ${id}-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="${color('ink')}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" role="img"${end ? ` data-seconds="${num(end)}"` : ''} aria-labelledby="${id}-title ${id}-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="${color('ink')}">`,
     `  <title id="${id}-title">${esc(title)}</title>`,
     `  <desc id="${id}-desc">${esc(desc)}</desc>`,
     defs.length ? `  <defs>${defs.join('')}</defs>` : null,
+    ground ? `  <rect width="${WIDTH}" height="${height}" fill="${color('panel')}"/>` : null,
     ...out.map(line => `  ${line}`),
     '</svg>',
     '',

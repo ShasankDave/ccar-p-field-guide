@@ -39,6 +39,22 @@ class Content(unittest.TestCase):
             self.assertIn(shown, page, path.name)
             self.assertEqual(html.unescape(re.sub(r"</?span[^>]*>", "", shown)), path.read_text().rstrip(), path.name)
 
+    def test_every_recipe_is_a_figure_with_its_own_numbers(self):
+        """Each number drawn in a figure must come from the recipe's code or output."""
+        # the same value in another form (0.98 as 98%), a scale mark, a count or a sum
+        derived = {"1.2": {"100"}, "1.4": {"3"}, "2.1": {"98"}, "2.4": {"1", "210,000"}, "3.4": {"13"}, "3.7": {"100"}, "4.3": {"2"}, "4.6": {"92"}}
+        bare = lambda n: n.replace(",", "").replace("_", "").rstrip(".").removesuffix(".0")
+        for k in build.WEIGHTS:
+            for o in build.parse_domain(k)["objectives"]:
+                f = build.FIGURES[o["id"]]
+                svg = (ROOT / "figures" / f["file"]).read_text()
+                self.assertEqual(f["kind"] == "motion", "data-seconds" in svg)
+                drawn = set(re.findall(r"\d[\d,]*(?:\.\d+)?", " ".join(html.unescape(t) for t in re.findall(r"<text[^>]*>([^<]*)</text>", svg))))
+                known = (ROOT / "recipes" / o["file"]).read_text() + build.run_recipe(o["file"])
+                known = {bare(n) for n in re.findall(r"\d[\d,_]*(?:\.\d+)?", known)}
+                with self.subTest(o["id"]):
+                    self.assertEqual({n for n in drawn - derived.get(o["id"], set()) if bare(n) not in known}, set())
+
     def test_page_has_search(self):
         page = (ROOT / "docs/index.html").read_text()
         self.assertIn("data-search", page)

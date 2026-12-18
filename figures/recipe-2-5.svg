@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="recipe-2-5-title recipe-2-5-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-2-5-title">Where the cache marker sits decides the bill</title>
+  <desc id="recipe-2-5-desc">Four placements for 50 requests with a 20,000-token manual. No cache costs 2.020 dollars. A marker at the end costs 2.525 and reads nothing. A timestamp first costs 2.521 and reads nothing. A marker after the manual costs 0.168 and reads 980,000 tokens.</desc>
+  <rect width="640" height="320" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="22" font-size="12" font-weight="700">no cache</text>
+  <rect x="20" y="30" width="290" height="34" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="165" y="51.5" font-size="12.5" text-anchor="middle" font-weight="700">manual</text>
+  <rect x="310" y="30" width="84" height="34" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="352" y="51.5" font-size="12.5" text-anchor="middle" font-weight="700">question</text>
+  <text x="420" y="44" font-size="16" font-weight="700">$2.020</text>
+  <text x="420" y="60" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">50 requests</text>
+  <text x="520" y="44" font-size="13" font-weight="700">0</text>
+  <text x="520" y="60" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">tokens read</text>
+  <text x="20" y="98" font-size="12" font-weight="700">marker at the end</text>
+  <rect x="20" y="106" width="290" height="34" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="165" y="127.5" font-size="12.5" text-anchor="middle" font-weight="700">manual</text>
+  <rect x="310" y="106" width="84" height="34" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="352" y="127.5" font-size="12.5" text-anchor="middle" font-weight="700">question</text>
+  <line x1="394" y1="100" x2="394" y2="146" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <path d="M389 96h10l-5 7z" fill="var(--m-ink, #1a1a1a)" stroke="var(--m-ink, #1a1a1a)" stroke-width="1"/>
+  <text x="420" y="120" font-size="16" font-weight="700">$2.525</text>
+  <text x="420" y="136" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">50 requests</text>
+  <text x="520" y="120" font-size="13" font-weight="700">0</text>
+  <text x="520" y="136" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">tokens read</text>
+  <text x="20" y="174" font-size="12" font-weight="700">timestamp first</text>
+  <rect x="20" y="182" width="48" height="34" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="44" y="203.5" font-size="12.5" text-anchor="middle" font-weight="700">time</text>
+  <rect x="68" y="182" width="242" height="34" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="189" y="203.5" font-size="12.5" text-anchor="middle" font-weight="700">manual</text>
+  <rect x="310" y="182" width="84" height="34" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="352" y="203.5" font-size="12.5" text-anchor="middle" font-weight="700">question</text>
+  <line x1="310" y1="176" x2="310" y2="222" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <path d="M305 172h10l-5 7z" fill="var(--m-ink, #1a1a1a)" stroke="var(--m-ink, #1a1a1a)" stroke-width="1"/>
+  <text x="420" y="196" font-size="16" font-weight="700">$2.521</text>
+  <text x="420" y="212" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">50 requests</text>
+  <text x="520" y="196" font-size="13" font-weight="700">0</text>
+  <text x="520" y="212" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">tokens read</text>
+  <text x="20" y="250" font-size="12" font-weight="700">marker after manual</text>
+  <rect x="20" y="258" width="290" height="34" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="165" y="279.5" font-size="12.5" text-anchor="middle" font-weight="700">manual</text>
+  <rect x="310" y="258" width="84" height="34" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="352" y="279.5" font-size="12.5" text-anchor="middle" font-weight="700">question</text>
+  <line x1="310" y1="252" x2="310" y2="298" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <path d="M305 248h10l-5 7z" fill="var(--m-ink, #1a1a1a)" stroke="var(--m-ink, #1a1a1a)" stroke-width="1"/>
+  <text x="420" y="272" font-size="16" font-weight="700" fill="var(--m-green-ink, #336b40)">$0.168</text>
+  <text x="420" y="288" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">50 requests</text>
+  <text x="520" y="272" font-size="13" font-weight="700" fill="var(--m-teal-ink, #18696a)">980,000</text>
+  <text x="520" y="288" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">tokens read</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" data-seconds="3.7" aria-labelledby="recipe-5-3-title recipe-5-3-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-5-3-title">One control changes the order of every risk</title>
+  <desc id="recipe-5-3-desc">Five risks ranked by exposure. Before: unpinned MCP server 3.50, no spend cap 3.00, injection through inbound email 1.44, unsupported claim 1.00, awkward tone 0.60. After pinning the server and removing credentials, it falls to 0.35 and moves to last place, and the missing spend cap is first.</desc>
+  <rect width="640" height="290" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">EXPOSURE</text>
+  <text x="108" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RISK</text>
+  <text x="500" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">OWNER</text>
+  <g><animateTransform attributeName="transform" type="translate" values="0 46;0 46;0 0" keyTimes="0;0.774;1" dur="3.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="56" font-size="15" font-weight="700">3.00</text>
+  <rect x="108" y="32" width="376" height="38" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="296" y="55" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">No spend cap on a public loop</text>
+  <text x="500" y="55" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Service owner</text>
+  </g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 46;0 46;0 0" keyTimes="0;0.774;1" dur="3.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="102" font-size="15" font-weight="700">1.44</text>
+  <rect x="108" y="78" width="376" height="38" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="296" y="101" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Injection through inbound email</text>
+  <text x="500" y="101" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Security</text>
+  </g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 46;0 46;0 0" keyTimes="0;0.774;1" dur="3.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="148" font-size="15" font-weight="700">1.00</text>
+  <rect x="108" y="124" width="376" height="38" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="296" y="147" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Unsupported claim in a summary</text>
+  <text x="500" y="147" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Product</text>
+  </g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 46;0 46;0 0" keyTimes="0;0.774;1" dur="3.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="194" font-size="15" font-weight="700">0.60</text>
+  <rect x="108" y="170" width="376" height="38" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="296" y="193" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Awkward tone</text>
+  <text x="500" y="193" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Product</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.898;1" dur="2.45s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="56" font-size="15" font-weight="700" fill="var(--m-rose-ink, #b0344d)">3.50</text>
+  <rect x="108" y="32" width="376" height="38" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="296" y="55" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Unpinned MCP server beside prod credentials</text>
+  <text x="500" y="55" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Platform</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.882;1" dur="3.4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="240" font-size="15" font-weight="700" fill="var(--m-green-ink, #336b40)">0.35</text>
+  <rect x="108" y="216" width="376" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="296" y="239" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">MCP server pinned, prod credentials removed</text>
+  <text x="500" y="239" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Platform</text>
+  </g>
+  <circle r="5.5" fill="var(--m-green-ink, #336b40)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.689;0.715;0.951;1" dur="3.05s" begin="0s" fill="freeze"/><animateMotion path="M296 51 L296 235" begin="2.1s" dur="0.8s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.892;1" dur="3.7s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="20" y="282" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">It was first with 3.50. Awkward tone is as likely as injection, but little follows from it.</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 306" role="img" aria-labelledby="recipe-7-2-title recipe-7-2-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-7-2-title">What the exit code of a hook really does</title>
+  <desc id="recipe-7-2-desc">Five inputs to a PreToolUse hook called guard.py. npm test and git push origin main exit 0 and follow the normal permission flow. git push force and terraform destroy exit 2 and are blocked. Bad input crashes the hook with exit 1, so the command proceeds unless onFailure is set to block.</desc>
+  <defs><marker id="recipe-7-2-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="recipe-7-2-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <rect width="640" height="306" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">COMMAND</text>
+  <text x="272" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">GUARD.PY</text>
+  <text x="430" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">EFFECT</text>
+  <rect x="20" y="28" width="190" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="115" y="47.5" font-size="12.5" text-anchor="middle" font-weight="700">npm test</text>
+  <line x1="210" y1="43" x2="271" y2="54" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="20" y="66" width="190" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="115" y="85.5" font-size="12.5" text-anchor="middle" font-weight="700">git push origin main</text>
+  <line x1="210" y1="81" x2="271" y2="70" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="272" y="40" width="88" height="44" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="316" y="66.5" font-size="12.5" text-anchor="middle" font-weight="700">exit 0</text>
+  <line x1="360" y1="62" x2="429" y2="62" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="430" y="40" width="190" height="44" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="525" y="60" font-size="12.5" text-anchor="middle" font-weight="700">continues</text>
+  <text x="525" y="74" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">normal permission flow</text>
+  <rect x="20" y="112" width="190" height="30" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="115" y="131.5" font-size="12.5" text-anchor="middle" font-weight="700">git push --force</text>
+  <line x1="210" y1="127" x2="271" y2="138" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="20" y="150" width="190" height="30" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="115" y="169.5" font-size="12.5" text-anchor="middle" font-weight="700">terraform destroy</text>
+  <line x1="210" y1="165" x2="271" y2="154" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="272" y="124" width="88" height="44" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="316" y="150.5" font-size="12.5" text-anchor="middle" font-weight="700">exit 2</text>
+  <line x1="360" y1="146" x2="429" y2="146" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="430" y="124" width="190" height="44" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="525" y="144" font-size="12.5" text-anchor="middle" font-weight="700">blocked</text>
+  <text x="525" y="158" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">told to open a pull request</text>
+  <rect x="20" y="215" width="190" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="115" y="234.5" font-size="12.5" text-anchor="middle" font-weight="700">(hook crashes)</text>
+  <line x1="210" y1="230" x2="271" y2="230" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#recipe-7-2-head-ink)"/>
+  <rect x="272" y="208" width="88" height="44" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="316" y="234.5" font-size="12.5" text-anchor="middle" font-weight="700">exit 1</text>
+  <line x1="360" y1="230" x2="429" y2="230" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#recipe-7-2-head-rose)"/>
+  <rect x="430" y="208" width="190" height="44" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="525" y="228" font-size="12.5" text-anchor="middle" font-weight="700">NOT blocked</text>
+  <text x="525" y="242" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">command proceeds</text>
+  <rect x="272" y="266" width="348" height="30" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="446" y="285" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">Fix: &quot;onFailure&quot;: &quot;block&quot;, plus a deny rule</text>
+</svg>

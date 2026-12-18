@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" aria-labelledby="recipe-4-4-title recipe-4-4-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-4-4-title">How wide the noise is for four test designs</title>
+  <desc id="recipe-4-4-desc">Four eval designs. 50 cases with 1 trial and 25 cases with 2 trials have a noise floor of 14 points, and identical configs show a 4-point win in 40 and 38 percent of comparisons. 100 by 2 has 7 points and 18 percent. 50 by 10 has 4 points and 5 percent.</desc>
+  <rect width="640" height="290" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">CASES X TRIALS</text>
+  <text x="506" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">FALSE WINS</text>
+  <text x="20" y="61" font-size="13" font-weight="700">50 x 1</text>
+  <path d="M134.45999999999998 40H445.54V72H134.45999999999998z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="1"/>
+  <text x="282" y="61" font-size="12" text-anchor="end">±14%</text>
+  <text x="506" y="62" font-size="18" font-weight="700" fill="var(--m-rose-ink, #b0344d)">40%</text>
+  <text x="20" y="111" font-size="13" font-weight="700">25 x 2</text>
+  <path d="M134.45999999999998 90H445.54V122H134.45999999999998z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="1"/>
+  <text x="282" y="111" font-size="12" text-anchor="end">±14%</text>
+  <text x="506" y="112" font-size="18" font-weight="700" fill="var(--m-rose-ink, #b0344d)">38%</text>
+  <text x="20" y="161" font-size="13" font-weight="700">100 x 2</text>
+  <path d="M212.23 140H367.77V172H212.23z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="1"/>
+  <text x="282" y="161" font-size="12" text-anchor="end">±7%</text>
+  <text x="506" y="162" font-size="18" font-weight="700" fill="var(--m-rose-ink, #b0344d)">18%</text>
+  <text x="20" y="211" font-size="13" font-weight="700">50 x 10</text>
+  <path d="M240.83 190H339.17V222H240.83z" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)" stroke-width="1"/>
+  <text x="282" y="211" font-size="12" text-anchor="end">±4%</text>
+  <text x="506" y="212" font-size="18" font-weight="700" fill="var(--m-green-ink, #336b40)">5%</text>
+  <line x1="290" y1="30" x2="290" y2="244" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="334" y1="30" x2="334" y2="244" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2"/>
+  <text x="290" y="260" font-size="11" text-anchor="end" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">no gain</text>
+  <text x="334" y="260" font-size="11" fill="var(--m-rose-ink, #b0344d)">a 4-point gain</text>
+  <text x="20" y="282" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">50 cases need about 13 trials each to see a real gain of 4 points.</text>
+</svg>

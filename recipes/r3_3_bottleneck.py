@@ -11,7 +11,7 @@ LEVERS = {
     "cache the prompt": dict(ttft=0.4),
     "halve the output": dict(output=750),
     "faster retrieval": dict(outside=0.4),
-    "two calls into one": dict(calls=1),
+    "merge calls into one": dict(calls=1),
 }
 
 
@@ -27,4 +27,4 @@ def report(name, base):
 part, lever = report("long answers", {})
 check((part, lever) == ("output", "halve the output"), "output dominates, so caching barely helps here")
 part, lever = report("tool loop", dict(calls=12, ttft=0.8, output=900))
-check(part == "first token" and lever == "two calls into one", "in a 12-call loop, calls dominate and merging them wins")
+check(part == "first token" and lever == "merge calls into one", "in a 12-call loop, calls dominate and merging them wins")

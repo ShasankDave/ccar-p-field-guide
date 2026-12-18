@@ -152,6 +152,29 @@ def figure(name):
     return f'<figure class="fig"><div class="in">{svg(name)}</div><figcaption><b>{claim}</b> {how}</figcaption></figure>'
 
 
+FIGURES = json.loads((ROOT / "figures/recipes.json").read_text())
+
+
+def recipe_figure(o):
+    f = FIGURES[o["id"]]
+    moves = f["kind"] == "motion"
+    replay = '<button type="button" data-replay>Play again</button>' if moves else ""
+    drawing = (ROOT / "figures" / f["file"]).read_text()
+    return f'''<div class="recipe"><h3>Recipe: {html.escape(f["title"], quote=False)}</h3><p>{inline(o["recipe_text"])}</p>
+<figure class="fig{" moves" if moves else ""}"><div class="in">{drawing}</div><figcaption><div><b>{html.escape(f["claim"], quote=False)}</b> {html.escape(f["how"], quote=False)}</div>{replay}</figcaption></figure></div>'''
+
+
+def gallery(domains):
+    """recipes/README.md: every recipe as a picture, for reading on GitHub."""
+    out = ["# The 39 recipes", "", "Each picture shows what its recipe proves. Moving ones play once. The code is behind the file name.", ""]
+    for d in domains:
+        out += [f"## Domain {d['id'][1]}: {plain(d['title'])}", ""]
+        for o in d["objectives"]:
+            f = FIGURES[o["id"]]
+            out += [f"### {o['id']} {f['title']}", "", f"![{f['title']}](../figures/{f['file']})", "", f"**{f['claim']}** {f['how']}", "", f"Code: [`{o['file']}`]({o['file']})", ""]
+    return "\n".join(out)
+
+
 def buttons(group, options):
     return "".join(f'<button type="button" data-g="{group}" data-v="{v}" aria-pressed="false">{t}</button>' for v, t in options)
 
@@ -185,10 +208,11 @@ def objective(o):
     return f"""<article class="obj" id="o{o['id'].replace('.', '-')}"><header><h2><span>{o['id']}</span>{inline(o['title'])}</h2>{ticks(o)}</header>
 <div class="cols"><div><p class="asks">{inline(o['asks'])}</p><ul class="know">{know}</ul></div>
 <div><div class="rule"><h3>How to decide</h3><p>{inline(o['decide'])}</p></div><div class="rule"><h3>Best practice</h3><p>{inline(o['do'])}</p></div><div class="rule"><h3>Anti-pattern</h3><p>{inline(o['avoid'])}</p></div></div></div>
-{further(o)}
+{recipe_figure(o)}
+<details><summary>Code: {o['file']}</summary><div class="body"><p><code>python recipes/{o['file']}</code></p>{note}
+<div class="code tall"><div class="btns">{play}<button type="button" data-copy>Copy</button></div><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre class="printed" tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details>
 <details><summary>Check yourself</summary><div class="body"><p>{inline(o['q'])}</p><details><summary>Show the answer</summary><div class="body"><p>{inline(o['a'])}</p></div></details></div></details>
-<details><summary>Recipe: {o['file']}</summary><div class="body"><p>{inline(o['recipe_text'])}</p><p><code>python recipes/{o['file']}</code></p>{note}
-<div class="code tall"><div class="btns">{play}<button type="button" data-copy>Copy</button></div><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre class="printed" tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details></article>"""
+{further(o)}</article>"""
 
 
 def domain_section(d):
@@ -325,7 +349,7 @@ def plan_section(domains):
 <div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
 <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
 <div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
-<div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Predict what its recipe prints, then press "Edit and run". Make the "then try" change and run it again.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
+<div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Look at its recipe picture and say what it proves. Then open the code, press "Edit and run" and make the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed, then take the <a href="#mock">full mock</a>.</li></ol>
 <p>Small numbers open the official page behind a fact, and "Go deeper" lists what to read next. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div>
 <div class="sect" id="coverage"><h2>Is this all you need?</h2><p style="max-width:72ch">For the syllabus, yes. For passing, no site can promise that. Checked against both exam guides on 18 December 2026.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What the guide asks for</th><th>Here</th><th>Where</th></tr></thead><tbody>
@@ -387,7 +411,7 @@ def build():
                  "week": json.loads((ROOT / "content/week.json").read_text()),
                  "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "asks": plain(o["asks"]), "recipe": f"recipes/{o['file']}",
                                  "question": plain(o["q"]), "answer": plain(o["a"])} for d in domains for o in d["objectives"]]}
-    return {"docs/index.html": page, "docs/.nojekyll": "",
+    return {"docs/index.html": page, "docs/.nojekyll": "", "recipes/README.md": gallery(domains),
             "skills/ccar-p-tracker/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
 
 

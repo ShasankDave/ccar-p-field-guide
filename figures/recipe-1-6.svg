@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-labelledby="recipe-1-6-title recipe-1-6-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="recipe-1-6-title">Hard constraints leave few places to run</title>
+  <desc id="recipe-1-6-desc">Four workloads against four surfaces and three runtimes. A bank that needs AWS as processor keeps only Amazon Bedrock. Adding Batches leaves no surface. A hospital without stored sessions loses Managed Agents. A startup that wants a hosted loop keeps the Claude API with Managed Agents.</desc>
+  <rect width="640" height="270" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="152" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">SURFACE</text>
+  <text x="426" y="18" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RUNTIME</text>
+  <text x="181" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Claude</text>
+  <text x="181" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">API</text>
+  <text x="247" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Amazon</text>
+  <text x="247" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Bedrock</text>
+  <text x="313" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Google</text>
+  <text x="313" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Vertex AI</text>
+  <text x="379" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Microsoft</text>
+  <text x="379" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Foundry</text>
+  <text x="455" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Messages</text>
+  <text x="455" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">API loop</text>
+  <text x="521" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Agent</text>
+  <text x="521" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">SDK</text>
+  <text x="587" y="38" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Managed</text>
+  <text x="587" y="52" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Agents</text>
+  <text x="20" y="82" font-size="12" font-weight="700">Bank</text>
+  <text x="20" y="97" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">AWS as processor</text>
+  <rect x="152" y="66" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="218" y="66" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M241 85 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="284" y="66" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="350" y="66" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="426" y="66" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M449 85 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="492" y="66" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M515 85 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="558" y="66" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M581 85 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <text x="20" y="132" font-size="12" font-weight="700">Same bank</text>
+  <text x="20" y="147" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">also needs Batches</text>
+  <rect x="152" y="116" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <rect x="218" y="116" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <rect x="284" y="116" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <rect x="350" y="116" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <rect x="426" y="116" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M449 135 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="492" y="116" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M515 135 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="558" y="116" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M581 135 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <text x="20" y="182" font-size="12" font-weight="700">Hospital</text>
+  <text x="20" y="197" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">no stored sessions</text>
+  <rect x="152" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M175 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="218" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M241 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="284" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M307 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="350" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M373 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="426" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M449 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="492" y="166" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M515 185 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="558" y="166" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <text x="20" y="232" font-size="12" font-weight="700">Startup</text>
+  <text x="20" y="247" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">wants the loop hosted</text>
+  <rect x="152" y="216" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M175 235 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+  <rect x="218" y="216" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="284" y="216" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="350" y="216" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="426" y="216" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="492" y="216" width="58" height="38" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-grey-ink, #5e5e59)" stroke-dasharray="5 4"/>
+  <rect x="558" y="216" width="58" height="38" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <path d="M581 235 l4 5 l8 -10" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2"/>
+</svg>
