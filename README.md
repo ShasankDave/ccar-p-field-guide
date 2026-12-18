@@ -4,7 +4,7 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 
 - **39 objectives** in seven domains. Each has cited facts, a decision rule, a best practice, an anti-pattern and a practice question.
 - **39 recipes, each one a picture.** 15 move and 24 are blueprints. Behind each is a plain Python file that runs offline and checks its own result. [See them all](recipes/README.md).
-- **Agent architectures.** Seven shapes in motion, from one model call to a team of agents, with when to use each, how it breaks and what it costs.
+- **Agent architectures.** Seven shapes in motion, from one model call to a team of agents, with how each works, when to use it, how it breaks and what it costs.
 - **Architecture patterns.** Eighteen anti-patterns with their replacements, and an interactive machine.
 - **A Foundations primer.** All 30 Foundations task statements, which the Professional exam assumes.
 - **A 7-day plan.** Timed steps for each day, with a go or no-go before the exam.

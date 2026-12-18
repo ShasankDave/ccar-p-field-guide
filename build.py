@@ -245,39 +245,45 @@ def foundations_section():
 
 def architectures():
     head, *blocks = re.split(r"^## ", (ROOT / "content/architectures.md").read_text(), flags=re.M)
-    shapes, quiz = [], []
+    shapes, quiz, terms = [], [], []
     for block in blocks:
         top, *lines = block.strip().split("\n")
         if top == "quiz":
             quiz = [tuple(p.strip() for p in line.split(" | ")) for line in lines]
+            continue
+        if top == "terms":
+            terms = [line.split(" | ") for line in lines]
             continue
         a = dict(zip(("id", "name"), top.split(" | ")), what=lines[0])
         for line in lines[1:]:
             label, text = re.match(r"\*\*(.+?)\.\*\* (.+)", line).groups()
             a[label] = text
         shapes.append(a)
-    return head.strip().split("\n\n")[1], shapes, quiz
+    return head.strip().split("\n\n")[1], shapes, quiz, terms
 
 
 PATHS = {"code": "Your code", "lead": "The lead model, within your structure", "model": "The model"}
 
 
 def architectures_section():
-    intro, shapes, quiz = architectures()
+    intro, shapes, quiz, terms = architectures()
     names = {a["id"]: a["name"] for a in shapes}
     out = []
     for a in shapes:
         drawing = (ROOT / f"figures/shape-{a['id']}.svg").read_text()
         points = "".join(f"<div><h3>{t}</h3><p>{inline(a[t])}</p></div>" for t in ("Use it when", "Choose another when", "How it breaks"))
-        out.append(f'''<article class="shape recipe" id="shape-{a["id"]}-notes"><h2>{a["name"]}</h2><p>{inline(a["what"])}</p>
-<figure class="fig moves"><div class="in">{drawing}</div><figcaption><div><b>Example.</b> {inline(a["Example"])}</div><button type="button" data-replay>Play again</button></figcaption></figure>
+        out.append(f'''<article class="shape recipe" id="shape-{a["id"]}-notes"><h2>{a["name"]}</h2><p class="lede">{inline(a["what"])}</p>
+<div class="explain"><div><h3>How it works</h3><p>{inline(a["How it works"])}</p></div><div><h3>Why it helps</h3><p>{inline(a["Why it helps"])}</p></div></div>
+<figure class="fig moves"><div class="in">{drawing}</div><figcaption><div><b>Example.</b> {inline(a["Example"])} {inline(a["In the picture"])}</div><button type="button" data-replay>Play again</button></figcaption></figure>
 <div class="trio">{points}</div>
-{further({"id": "shape-" + a["id"], "know": [a[t] for t in ("what", "Example", "Use it when", "Choose another when", "How it breaks")]})}</article>''')
+{further({"id": "shape-" + a["id"], "know": [a[t] for t in ("what", "How it works", "Why it helps", "Example", "Use it when", "Choose another when", "How it breaks")]})}</article>''')
     rows = "".join(f'<tr><td><a href="#shape-{a["id"]}-notes">{a["name"]}</a></td><td>{PATHS[a["Path"]]}</td><td>{a["Cost"]}</td></tr>' for a in shapes)
     cases = "".join(f'<details class="more"><summary>{html.escape(q, quote=False)}</summary><div class="body"><p><b><a href="#shape-{key}-notes">{names[key]}.</a></b> {html.escape(why, quote=False)}</p></div></details>' for q, key, why in quiz)
     toc = "".join(f'<li><a href="#shape-{k}-notes">{n}</a></li>' for k, n in names.items())
     return f"""<section id="architectures"><div class="wrap"><div class="dhead"><h1>Agent architectures</h1><p>{inline(intro)}</p></div>
-<ol class="toc">{toc}<li><a href="#shape-compare">Side by side</a></li></ol>{"".join(out)}
+<ol class="toc">{toc}<li><a href="#shape-compare">Side by side</a></li></ol>
+<div class="sect" id="shape-terms"><h2>Five words you need first</h2><dl class="terms">{"".join(f"<div><dt>{t}</dt><dd>{inline(d)}</dd></div>" for t, d in terms)}</dl></div>
+<div class="shapes">{"".join(out)}</div>
 <div class="sect" id="shape-compare"><h2>Side by side</h2><div class="scroll"><table class="stack"><thead><tr><th>Architecture</th><th>Who decides the path</th><th>What you pay</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="cap">{inline("The token multiples are Anthropic's own measurements from 2025. [multi] The shapes also combine: a router can send one kind of request to a chain and another to an agent. [agents]")}</p></div>
 <div class="sect"><h2>Which one is it?</h2><p>Name the architecture before you open the answer. Original practice, not exam questions.</p>{cases}

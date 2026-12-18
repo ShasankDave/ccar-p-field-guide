@@ -56,10 +56,13 @@ class Content(unittest.TestCase):
                     self.assertEqual({n for n in drawn - derived.get(o["id"], set()) if bare(n) not in known}, set())
 
     def test_architectures_are_complete(self):
-        _, shapes, quiz = build.architectures()
+        _, shapes, quiz, terms = build.architectures()
+        self.assertEqual(len(terms), 5)
         self.assertEqual(len(shapes), 7)
         for a in shapes:
-            self.assertEqual(set(a), {"id", "name", "what", "Example", "Use it when", "Choose another when", "How it breaks", "Cost", "Path"}, a["id"])
+            self.assertEqual(set(a), {"id", "name", "what", "How it works", "Why it helps", "In the picture", "Example", "Use it when", "Choose another when", "How it breaks", "Cost", "Path"}, a["id"])
+            self.assertGreater(len(a["How it works"].split()), 40, a["id"])
+            self.assertRegex(a["How it works"], r"\[[a-z]+\]", a["id"])
             for field in ("what", "Example", "Use it when"):
                 if (a["id"], field) != ("augmented", "Example"):
                     self.assertRegex(a[field], r"\[[a-z]+\]$", f"{a['id']}: {field} needs a source")
