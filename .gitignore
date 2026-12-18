@@ -1,0 +1,4 @@
+__pycache__/
+*.tmp
+ccar-p-progress.json
+.DS_Store

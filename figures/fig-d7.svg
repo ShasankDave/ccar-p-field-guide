@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="fig-d7-title fig-d7-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-d7-title">How Claude Code settles one tool call</title>
+  <desc id="fig-d7-desc">A Bash call meets four checks. A PreToolUse hook that exits 2 blocks it, while any other error code lets it proceed. A deny rule blocks it in every mode. An allow rule lets it run. Otherwise the permission mode decides: default asks, dontAsk denies, auto sends it to a classifier, bypassPermissions runs it.</desc>
+  <defs><marker id="fig-d7-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="fig-d7-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <rect x="20" y="34" width="110" height="48" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="75" y="56" font-size="12.5" text-anchor="middle" font-weight="700">tool call</text>
+  <text x="75" y="70" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Bash(npm test)</text>
+  <rect x="164" y="34" width="110" height="48" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="219" y="56" font-size="12.5" text-anchor="middle" font-weight="700">hook</text>
+  <text x="219" y="70" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">PreToolUse</text>
+  <rect x="308" y="34" width="110" height="48" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="363" y="56" font-size="12.5" text-anchor="middle" font-weight="700">deny rule</text>
+  <text x="363" y="70" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">any mode</text>
+  <rect x="452" y="34" width="110" height="48" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="507" y="56" font-size="12.5" text-anchor="middle" font-weight="700">allow rule</text>
+  <text x="507" y="70" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">exact or prefix</text>
+  <line x1="130" y1="58" x2="163" y2="58" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d7-head-ink)"/>
+  <line x1="274" y1="58" x2="307" y2="58" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d7-head-ink)"/>
+  <line x1="418" y1="58" x2="451" y2="58" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d7-head-ink)"/>
+  <rect x="164" y="126" width="254" height="36" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="291" y="148.5" font-size="12.5" text-anchor="middle" font-weight="700">blocked, with a reason</text>
+  <line x1="219" y1="82" x2="219" y2="125" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fig-d7-head-rose)"/>
+  <rect class="m-knock" x="195.3" y="86.53" width="47.4" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="219" y="97.5" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">exit 2</text>
+  <line x1="363" y1="82" x2="363" y2="125" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fig-d7-head-rose)"/>
+  <rect class="m-knock" x="342.75" y="86.53" width="40.5" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="363" y="97.5" font-size="11.5" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">match</text>
+  <line x1="562" y1="58" x2="600" y2="58" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fig-d7-head-ink)"/>
+  <text x="590" y="48" font-size="11.5" text-anchor="middle" fill="var(--m-green-ink, #336b40)">runs</text>
+  <rect x="12" y="200" width="616" height="64" fill="none" stroke="var(--m-amber-ink, #85590c)"/>
+  <line x1="507" y1="82" x2="507" y2="199" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d7-head-ink)"/>
+  <rect class="m-knock" x="476.4" y="123.53" width="61.199999999999996" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="507" y="134.5" font-size="11.5" text-anchor="middle">no match</text>
+  <text x="20" y="190" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">THEN THE PERMISSION MODE DECIDES</text>
+  <rect x="20" y="208" width="144" height="48" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="92" y="230" font-size="12.5" text-anchor="middle" font-weight="700">default</text>
+  <text x="92" y="244" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">asks</text>
+  <rect x="172" y="208" width="144" height="48" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="244" y="230" font-size="12.5" text-anchor="middle" font-weight="700">dontAsk</text>
+  <text x="244" y="244" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">denies</text>
+  <rect x="324" y="208" width="144" height="48" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="396" y="230" font-size="12.5" text-anchor="middle" font-weight="700">auto</text>
+  <text x="396" y="244" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">classifier</text>
+  <rect x="476" y="208" width="144" height="48" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="548" y="230" font-size="12.5" text-anchor="middle" font-weight="700">bypass</text>
+  <text x="548" y="244" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">runs</text>
+  <text x="20" y="286" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">A hook that crashes with exit 1 does not block. Set onFailure to block, and keep deny rules.</text>
+</svg>

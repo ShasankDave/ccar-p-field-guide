@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="fig-d2-title fig-d2-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-d2-title">Cache breakpoints in request render order</title>
+  <desc id="fig-d2-desc">A request drawn top to bottom in render order: tools, system, shared manual, conversation history, and the new question. Breakpoints sit after system, after the shared manual and after the history. The question comes last and has no breakpoint. Notes say how often each block changes.</desc>
+  <text x="20" y="22" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RENDERED FIRST</text>
+  <text x="420" y="22" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">HOW OFTEN IT CHANGES</text>
+  <rect x="20" y="34" width="260" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="150" y="54" font-size="12.5" text-anchor="middle" font-weight="700">tools</text>
+  <text x="150" y="68" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">sorted by name</text>
+  <text x="420" y="60" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">changes with a release</text>
+  <rect x="20" y="88" width="260" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="150" y="108" font-size="12.5" text-anchor="middle" font-weight="700">system</text>
+  <text x="150" y="122" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">frozen text</text>
+  <text x="420" y="114" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">changes with a release</text>
+  <line x1="20" y1="137" x2="296" y2="137" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2"/>
+  <text x="302" y="141" font-size="11" fill="var(--m-rose-ink, #b0344d)">breakpoint</text>
+  <rect x="20" y="142" width="260" height="44" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="150" y="162" font-size="12.5" text-anchor="middle" font-weight="700">messages: manual</text>
+  <text x="150" y="176" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">shared document</text>
+  <text x="420" y="168" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">changes every week</text>
+  <line x1="20" y1="191" x2="296" y2="191" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2"/>
+  <text x="302" y="195" font-size="11" fill="var(--m-rose-ink, #b0344d)">breakpoint</text>
+  <rect x="20" y="196" width="260" height="44" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="150" y="216" font-size="12.5" text-anchor="middle" font-weight="700">messages: history</text>
+  <text x="150" y="230" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">earlier turns</text>
+  <text x="420" y="222" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">grows every turn</text>
+  <line x1="20" y1="245" x2="296" y2="245" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2"/>
+  <text x="302" y="249" font-size="11" fill="var(--m-rose-ink, #b0344d)">breakpoint</text>
+  <rect x="20" y="250" width="260" height="44" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="150" y="270" font-size="12.5" text-anchor="middle" font-weight="700">messages: question</text>
+  <text x="150" y="284" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">date, user, new text</text>
+  <text x="420" y="276" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">different every time</text>
+  <text x="20" y="316" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RENDERED LAST, NO BREAKPOINT</text>
+</svg>

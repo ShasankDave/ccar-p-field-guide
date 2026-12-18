@@ -1,0 +1,77 @@
+"""python -m unittest discover tests"""
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+
+TRACKER = ROOT / "skills/ccar-p-tracker/scripts/tracker.py"
+
+
+class Content(unittest.TestCase):
+    def test_blueprint(self):
+        domains = [build.parse_domain(k) for k in build.WEIGHTS]
+        self.assertEqual(sum(d["weight"] for d in domains), 100)
+        self.assertEqual([len(d["objectives"]) for d in domains], [6, 6, 8, 7, 6, 3, 3])
+        for d in domains:
+            for o in d["objectives"]:
+                self.assertTrue((ROOT / "recipes" / o["file"]).exists(), o["file"])
+                self.assertRegex(o["file"], rf"^r{o['id'].replace('.', '_')}_")
+
+    def test_every_fact_names_a_known_source(self):
+        for path in (ROOT / "content").glob("*.md"):
+            text = path.read_text()
+            self.assertLessEqual(set(re.findall(r"\[([a-z]+)\]", text)), set(build.SOURCES), path.name)
+            for line in re.findall(r"^- .+$", text, re.M):
+                self.assertRegex(line, r"\[[a-z]+\]$", f"{path.name}: {line[:60]}")
+
+    def test_links_inside_the_page(self):
+        page = (ROOT / "docs/index.html").read_text()
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        self.assertEqual({h for h in re.findall(r'href="#([^"]+)"', page)} - ids, set())
+
+
+class Tracker(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.file = pathlib.Path(self.folder.name) / "p.json"
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def run_it(self, *args, text=None):
+        return subprocess.run([sys.executable, str(TRACKER), "--file", str(self.file), *args], input=text, capture_output=True, text=True)
+
+    def test_stages_and_review(self):
+        self.assertIn("3.", self.run_it("status").stdout)
+        self.run_it("read", "3.8")
+        self.assertEqual(self.run_it("--repo", str(ROOT), "lab", "3.8").returncode, 0)
+        self.run_it("defend", "3.8")
+        self.run_it("missed", "3.8")
+        item = json.loads(self.file.read_text())["objectives"]["3.8"]
+        self.assertEqual((item["read"], item["lab"], item["defend"], item["missed"]), (True, True, False, 1))
+        self.assertTrue(self.run_it("next").stdout.startswith("3.8"))
+
+    def test_bad_input_changes_nothing(self):
+        self.run_it("read", "1.1")
+        before = self.file.read_text()
+        self.assertNotEqual(self.run_it("import", "-", text='{"exam":"other"}').returncode, 0)
+        self.assertNotEqual(self.run_it("read", "9.9").returncode, 0)
+        self.assertEqual(self.file.read_text(), before)
+
+    def test_export_import_round_trip(self):
+        self.run_it("read", "2.5")
+        line = self.run_it("export").stdout
+        self.file.unlink()
+        self.run_it("import", "-", text=line)
+        self.assertEqual(self.run_it("export").stdout, line)
+
+
+if __name__ == "__main__":
+    unittest.main()

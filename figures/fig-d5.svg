@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="fig-d5-title fig-d5-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-d5-title">Where untrusted content enters and where it is stopped</title>
+  <desc id="fig-d5-desc">On the left four untrusted sources: retrieved document, inbound email, MCP response and third-party Skill. The first three enter through a tool_result block. The Skill is reviewed and pinned before it loads. Claude proposes a tool call. The harness gate checks it and either runs a read, or holds a side effect for a person.</desc>
+  <defs><marker id="fig-d5-head-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-indigo-ink, #4b4f9e)"/></marker><marker id="fig-d5-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="fig-d5-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <text x="20" y="22" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">OUTSIDERS CAN WRITE</text>
+  <rect x="20" y="34" width="124" height="36" fill="var(--m-indigo-fill, #e9e9f6)" stroke="var(--m-indigo-ink, #4b4f9e)"/>
+  <text x="82" y="56.5" font-size="12.5" text-anchor="middle" font-weight="700">document</text>
+  <line x1="144" y1="52" x2="185" y2="100" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" marker-end="url(#fig-d5-head-indigo)"/>
+  <rect x="20" y="82" width="124" height="36" fill="var(--m-indigo-fill, #e9e9f6)" stroke="var(--m-indigo-ink, #4b4f9e)"/>
+  <text x="82" y="104.5" font-size="12.5" text-anchor="middle" font-weight="700">email</text>
+  <line x1="144" y1="100" x2="185" y2="100" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" marker-end="url(#fig-d5-head-indigo)"/>
+  <rect x="20" y="130" width="124" height="36" fill="var(--m-indigo-fill, #e9e9f6)" stroke="var(--m-indigo-ink, #4b4f9e)"/>
+  <text x="82" y="152.5" font-size="12.5" text-anchor="middle" font-weight="700">MCP response</text>
+  <line x1="144" y1="148" x2="185" y2="100" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" marker-end="url(#fig-d5-head-indigo)"/>
+  <rect x="186" y="76" width="118" height="48" fill="var(--m-indigo-fill, #e9e9f6)" stroke="var(--m-indigo-ink, #4b4f9e)"/>
+  <text x="245" y="98" font-size="12.5" text-anchor="middle" font-weight="700">tool_result</text>
+  <text x="245" y="112" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">data, not orders</text>
+  <rect x="20" y="222" width="124" height="48" fill="var(--m-indigo-fill, #e9e9f6)" stroke="var(--m-indigo-ink, #4b4f9e)"/>
+  <text x="82" y="244" font-size="12.5" text-anchor="middle" font-weight="700">Skill</text>
+  <text x="82" y="258" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">is instructions</text>
+  <rect x="186" y="222" width="118" height="48" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="245" y="244" font-size="12.5" text-anchor="middle" font-weight="700">review</text>
+  <text x="245" y="258" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">read and pin</text>
+  <line x1="144" y1="246" x2="185" y2="246" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" marker-end="url(#fig-d5-head-indigo)"/>
+  <rect x="346" y="76" width="98" height="48" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="395" y="98" font-size="12.5" text-anchor="middle" font-weight="700">Claude</text>
+  <text x="395" y="112" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">proposes</text>
+  <line x1="304" y1="100" x2="345" y2="100" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d5-head-ink)"/>
+  <line x1="304" y1="246" x2="395" y2="246" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <line x1="395" y1="246" x2="395" y2="125" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d5-head-ink)"/>
+  <rect x="498" y="76" width="122" height="48" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="559" y="98" font-size="12.5" text-anchor="middle" font-weight="700">harness</text>
+  <text x="559" y="112" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">your code decides</text>
+  <line x1="444" y1="100" x2="497" y2="100" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d5-head-ink)"/>
+  <rect x="498" y="162" width="122" height="40" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="559" y="186.5" font-size="12.5" text-anchor="middle" font-weight="700">read: runs</text>
+  <rect x="498" y="222" width="122" height="48" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="559" y="244" font-size="12.5" text-anchor="middle" font-weight="700">side effect</text>
+  <text x="559" y="258" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">held for a person</text>
+  <line x1="559" y1="124" x2="559" y2="161" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-d5-head-ink)"/>
+  <line x1="498" y1="112" x2="474" y2="112" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="474" y1="112" x2="474" y2="246" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="474" y1="246" x2="497" y2="246" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fig-d5-head-rose)"/>
+  <text x="20" y="308" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">The model may be fooled. The harness is the boundary that does not read the email.</text>
+</svg>

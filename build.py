@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Build docs/ from content/, recipes/ and figures/. Standard library only.
+
+    python build.py            run every recipe, then write the site
+    python build.py --check    also fail when the committed docs/ is out of date
+
+The page shows each recipe's real output, so a failing recipe stops the build.
+"""
+import html
+import io
+import json
+import keyword
+import pathlib
+import re
+import subprocess
+import sys
+import tokenize
+
+ROOT = pathlib.Path(__file__).parent
+SOURCES = json.loads((ROOT / "content/sources.json").read_text())
+ORDER = list(SOURCES)
+WEIGHTS = {"d1": 18, "d2": 13, "d3": 21, "d4": 17, "d5": 16, "d6": 7, "d7": 8}
+# Version 1.0 weights, as recorded by the community course that still follows it.
+OLD = {"d1": 17, "d2": 13, "d3": 19, "d4": 16, "d5": 14, "d6": 14, "d7": 7}
+SHORT = {"d1": "Design", "d2": "Models", "d3": "Integration", "d4": "Evaluation", "d5": "Safety", "d6": "Handoff", "d7": "Enablement"}
+
+CAPTIONS = {
+    "d1": ("Each runtime moves another layer from you to Anthropic.", "Read across a row to see who supplies that layer. From the Claude API skill."),
+    "d2": ("Breakpoints belong where the prompt stops repeating.", "Read top to bottom in render order. From Anthropic's prompt caching reference."),
+    "d3": ("One key per intent turns a lost reply into a harmless repeat.", "Read top to bottom. Built on the guide's duplicate-payment sample."),
+    "d4": ("A failure that never becomes a test case will come back.", "Read clockwise from the change. Based on Anthropic's guidance on agent evals."),
+    "d5": ("The harness stops what the model was talked into.", "Read left to right. From the Claude docs on prompt injection and tool results."),
+    "d6": ("Pinning makes release and rollback the same small change.", "Read left to right by day. The pass rates are an example. From the prompt versioning cookbook."),
+    "d7": ("Deny rules hold in every mode, and only exit code 2 makes a hook block.", "Read left to right, then down. From the Claude Code docs on hooks and permission modes."),
+    "arch": ("Every layer owns one control, and evaluation spans all of them.", "Read top to bottom. A synthesis of the official sources listed under Sources."),
+}
+
+
+def inline(text):
+    """Escape, then render `code`, **bold** and [source] marks."""
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`") and len(part) > 1:
+            out.append(f"<code>{html.escape(part[1:-1])}</code>")
+            continue
+        part = html.escape(part, quote=False)
+        part = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", part)
+        out.append(re.sub(r" ?\[([a-z]+)\]", cite, part))
+    return "".join(out)
+
+
+def cite(match):
+    key = match[1]
+    title = html.escape(SOURCES[key][0])
+    return f'<sup class="c"><a href="#s-{key}" title="{title}" aria-label="Source: {title}">{ORDER.index(key) + 1}</a></sup>'
+
+
+def plain(text):
+    return re.sub(r" ?\[[a-z]+\]", "", text).replace("`", "").replace("**", "")
+
+
+FIELDS = {"Exam asks.": "asks", "Decide.": "decide", "Do.": "do", "Avoid.": "avoid",
+          "Check yourself.": "q", "Answer.": "a", "Recipe.": "recipe"}
+
+
+def parse_domain(key):
+    text = (ROOT / f"content/{key}.md").read_text()
+    head, *blocks = re.split(r"^## ", text, flags=re.M)
+    title = re.search(r"^# Domain \d: (.+)$", head, re.M)[1]
+    intro = [p.strip() for p in head.split("\n\n")[1:] if p.strip()]
+    objectives = []
+    for block in blocks:
+        number, name = re.match(r"(\d\.\d) (.+)", block).groups()
+        o = {"id": number, "title": name, "know": re.findall(r"^- (.+)$", block, re.M)}
+        for label, field in FIELDS.items():
+            o[field] = re.search(rf"^\*\*{re.escape(label)}\*\* (.+)$", block, re.M)[1]
+        o["file"], o["recipe_text"] = re.match(r"`(\w+\.py)` (.+)", o["recipe"]).groups()
+        objectives.append(o)
+    return {"id": key, "title": title, "intro": intro, "weight": WEIGHTS[key], "objectives": objectives}
+
+
+def colour(source):
+    """Highlight Python with the tokenizer that ships with Python."""
+    out, (row, col), lines = [], (1, 0), source.splitlines(keepends=True)
+    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        (r, c), (er, ec) = tok.start, tok.end
+        while row < r:
+            if row <= len(lines):
+                out.append(html.escape(lines[row - 1][col:], quote=False))
+            row, col = row + 1, 0
+        if row <= len(lines):
+            out.append(html.escape(lines[row - 1][col:c], quote=False))
+        kind = {tokenize.STRING: "s", tokenize.COMMENT: "r"}.get(tok.type)
+        if tok.type == tokenize.NAME and keyword.iskeyword(tok.string):
+            kind = "k"
+        if getattr(tokenize, "FSTRING_START", -1) <= tok.type <= getattr(tokenize, "FSTRING_END", -2):
+            kind = "s"
+        text = "" if tok.type in (tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER) else html.escape(source_slice(lines, tok.start, tok.end), quote=False)
+        if text:
+            out.append(f'<span class="{kind}">{text}</span>' if kind else text)
+            row, col = er, ec
+    return "".join(out).rstrip()
+
+
+def source_slice(lines, start, end):
+    (r, c), (er, ec) = start, end
+    if r > len(lines):
+        return ""
+    if r == er:
+        return lines[r - 1][c:ec]
+    return lines[r - 1][c:] + "".join(lines[r:er - 1]) + (lines[er - 1][:ec] if er <= len(lines) else "")
+
+
+def run_recipe(name):
+    done = subprocess.run([sys.executable, name], cwd=ROOT / "recipes", capture_output=True, text=True, timeout=60)
+    if done.returncode:
+        raise SystemExit(f"{name} failed\n{done.stdout}{done.stderr}")
+    return re.sub(r"/\S*/release-kit-\w+", "/tmp/release-kit", done.stdout).strip("\n")
+
+
+def svg(name):
+    return (ROOT / f"figures/fig-{name}.svg").read_text()
+
+
+def figure(name):
+    claim, how = CAPTIONS[name]
+    return f'<figure class="fig"><div class="in">{svg(name)}</div><figcaption><b>{claim}</b> {how}</figcaption></figure>'
+
+
+def buttons(group, options):
+    return "".join(f'<button type="button" data-g="{group}" data-v="{v}" aria-pressed="false">{t}</button>' for v, t in options)
+
+
+TAPE = f"""<figure class="fig"><div class="mech"><h3>Move the breakpoint and watch six requests</h3>
+<div class="row"><span>Breakpoint</span>{buttons("mark", [("none", "None"), ("end", "At the end"), ("manual", "After the manual")])}</div>
+<div class="row"><span>Date on top</span>{buttons("stamp", [("no", "No"), ("yes", "Yes")])}</div>
+<div class="tape" id="tape"></div><p class="verdict" id="tape-v" aria-live="polite"></p></div>
+<figcaption><b>A cache only reads what was saved at the same place before.</b> Teal was read, amber was written, outlined was billed at full price. Rates are Sonnet 5.5: write 1.25 times, read 0.05 times.</figcaption></figure>"""
+
+NOISE = f"""<figure class="fig"><div class="mech"><h3>Two identical prompts, compared 120 times</h3>
+<div class="row"><span>Cases</span>{buttons("cases", [("25", "25"), ("50", "50"), ("100", "100"), ("200", "200")])}</div>
+<div class="row"><span>Trials each</span>{buttons("trials", [("1", "1"), ("2", "2"), ("5", "5"), ("10", "10")])}</div>
+<svg id="noise" viewBox="0 0 600 168" role="img" aria-label="Score gap in points for 120 comparisons"></svg>
+<p class="verdict" id="noise-v" aria-live="polite"></p></div>
+<figcaption><b>With few runs, identical prompts often look different.</b> Each dot is one comparison, placed by its gap in points. The amber band is the noise floor. Red dots passed the 4-point line by luck. A simulation with a true pass rate of 80% on both sides.</figcaption></figure>"""
+
+
+def ticks(o):
+    labels = (("read", "Read"), ("lab", "Recipe run"), ("defend", "Can defend it"))
+    return '<div class="ticks">' + "".join(
+        f'<label class="tick"><input type="checkbox" data-o="{o["id"]}" data-s="{s}">{t}</label>' for s, t in labels) + "</div>"
+
+
+def objective(o):
+    code = (ROOT / "recipes" / o["file"]).read_text()
+    know = "".join(f"<li>{inline(k)}</li>" for k in o["know"])
+    return f"""<article class="obj" id="o{o['id'].replace('.', '-')}"><header><h2><span>{o['id']}</span>{inline(o['title'])}</h2>{ticks(o)}</header>
+<div class="cols"><div><p class="asks">{inline(o['asks'])}</p><ul class="know">{know}</ul></div>
+<div><div class="rule"><h3>How to decide</h3><p>{inline(o['decide'])}</p></div><div class="rule"><h3>Best practice</h3><p>{inline(o['do'])}</p></div><div class="rule"><h3>Anti-pattern</h3><p>{inline(o['avoid'])}</p></div></div></div>
+<details><summary>Check yourself</summary><div class="body"><p>{inline(o['q'])}</p><details><summary>Show the answer</summary><div class="body"><p>{inline(o['a'])}</p></div></details></div></details>
+<details><summary>Recipe: {o['file']}</summary><div class="body"><p>{inline(o['recipe_text'])}</p><p><code>python recipes/{o['file']}</code></p>
+<div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details></article>"""
+
+
+def domain_section(d):
+    extra = {"d2": TAPE, "d4": NOISE}.get(d["id"], "")
+    intro = [re.sub(r"^Weight \d+%(, the largest domain)?\. \w+ objectives\. ", "", d["intro"][0])] + d["intro"][1:]
+    toc = "".join(f'<li><a href="#o{o["id"].replace(".", "-")}">{o["id"]} {inline(o["title"])}</a></li>' for o in d["objectives"])
+    return f"""<section id="{d['id']}"><div class="wrap"><div class="dhead"><div><p class="w">Domain {d['id'][1]}, {d['weight']}% of the exam, {len(d['objectives'])} objectives</p><h1>{inline(d['title'])}</h1></div><div>{"".join(f"<p>{inline(p)}</p>" for p in intro)}</div></div>
+<ol class="toc">{toc}</ol>{figure(d['id'])}{extra}{"".join(objective(o) for o in d['objectives'])}</div></section>"""
+
+
+def patterns_section():
+    text = (ROOT / "content/patterns.md").read_text()
+    out = []
+    for layer in re.split(r"^## ", text, flags=re.M)[1:]:
+        name, _, body = layer.partition("\n")
+        if "### " not in body:
+            items = "".join(f"<li>{inline(i)}</li>" for i in re.findall(r"^\d+\. (.+)$", body, re.M))
+            out.append(f'<div class="layer"><h2>{name}</h2><ol class="review">{items}</ol></div>')
+            continue
+        pairs = []
+        for pair in re.split(r"^### ", body, flags=re.M)[1:]:
+            title = pair.partition("\n")[0]
+            bad, good, objs = (re.search(rf"^\*\*{f}\.\*\* (.+)$", pair, re.M)[1] for f in ("Anti-pattern", "Best practice", "Objectives"))
+            links = ", ".join(f'<a href="#o{n.replace(".", "-")}">{n}</a>' for n in re.findall(r"\d\.\d", objs))
+            pairs.append(f'<div class="pair"><h3>{inline(title)}<small>Objectives {links}</small></h3><p class="bad">{inline(bad)}</p><p class="good">{inline(good)}</p></div>')
+        out.append(f'<div class="layer"><h2>{name}</h2>{"".join(pairs)}</div>')
+    return f"""<section id="patterns"><div class="wrap"><div class="dhead"><h1>Best practices and anti-patterns</h1><p>Eighteen designs you will meet in a review, each with the reason it fails and the design that replaces it.</p></div>
+{figure("arch")}
+<div class="sect"><h2>Remove a control and see what happens</h2><p>Claude proposes three calls: read an order, refund it, close the account. The reply to the refund gets lost. Switch off the gate or the key and run it again.</p>
+<iframe id="machine" data-src="machine.html" title="Isometric machine: a tool call passes a gate and a tool"></iframe></div>
+{"".join(out)}</div></section>"""
+
+
+def lab_section(domains):
+    meters = "".join(f'<span>{d["id"][1]}. {SHORT[d["id"]]}, {d["weight"]}%</span><div class="bar" data-meter="{d["id"]}"><i style="width:0"></i></div><span data-pct="{d["id"]}">0%</span>' for d in domains)
+    scope = '<option value="all">All domains</option>' + "".join(f'<option value="{d["id"]}">{d["id"][1]}. {SHORT[d["id"]]}</option>' for d in domains)
+    rows = "".join(f'<tr><td><a href="#o{o["id"].replace(".", "-")}">{o["id"]}</a></td><td><code>{o["file"]}</code></td><td>{inline(o["recipe_text"].partition(" Then try:")[0])}</td></tr>'
+                   for d in domains for o in d["objectives"])
+    return f"""<section id="lab"><div class="wrap"><div class="dhead"><h1>Lab</h1><p>Run the recipes, test yourself and keep score. The tracker skill does the same from your terminal.</p></div>
+<div class="sect"><h2>Your progress</h2><p id="overall"></p><div class="meter">{meters}</div><h3>Do next</h3><ol class="steps" id="next"></ol></div>
+<div class="sect"><h2>Drill</h2><div class="drill"><div class="btns"><label>Draw from <select id="scope" style="min-height:44px;padding:0 10px;background:var(--bg);border:1px solid var(--ink);font-size:16px">{scope}</select></label></div>
+<p class="q" id="q"></p><div class="btns"><button type="button" id="show">Show the answer</button></div>
+<div id="back" hidden><p id="a"></p><p style="margin:14px 0">From <a id="about" href="#lab"></a></p><div class="btns"><button type="button" id="knew">I had it</button><button type="button" id="missed">I missed it</button></div></div></div>
+<p>These are original practice questions, not exam items. A missed question comes up more often and clears "Can defend it".</p></div>
+<div class="sect"><h2>Run the recipes</h2><p>You need Python 3.9 or later and nothing else. Every recipe runs offline, checks its own result and exits with an error if a check fails.</p>
+<div class="code"><button type="button" data-copy>Copy</button><pre>cd ccar-p-field-guide
+python recipes/r3_8_reliability.py   # one recipe
+python recipes/run_all.py            # all {sum(len(d["objectives"]) for d in domains)}
+python recipes/run_all.py 3          # one domain</pre></div>
+<p>Two recipes (2.3 and 5.2) can also send their request to Claude. Install the <code>anthropic</code> package, set <code>ANTHROPIC_API_KEY</code> and add <code>--live</code>. That uses paid tokens.</p>
+<details class="more"><summary>All recipes</summary><div class="body"><table><thead><tr><th>No.</th><th>File</th><th>What you build</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
+<div class="sect"><h2>Track it with Claude</h2><p>The <code>ccar-p-tracker</code> skill is in the repository. It picks your next objective, runs the recipe before it marks it done, quizzes you one question at a time and keeps the score in <code>ccar-p-progress.json</code>.</p>
+<div class="code"><button type="button" data-copy>Copy</button><pre>npx skills add ShasankDave/ccar-p-field-guide --skill ccar-p-tracker</pre></div>
+<p>Then ask Claude "what should I study next for CCAR-P?" Without the skill, the script works alone:</p>
+<div class="code"><button type="button" data-copy>Copy</button><pre>python skills/ccar-p-tracker/scripts/tracker.py status
+python skills/ccar-p-tracker/scripts/tracker.py next
+python skills/ccar-p-tracker/scripts/tracker.py lab 3.8
+python skills/ccar-p-tracker/scripts/tracker.py missed 4.4</pre></div></div>
+<div class="sect"><h2>Move your progress</h2><p>This page keeps progress in this browser only. Copy it into <code>ccar-p-progress.json</code> for the skill, or paste the skill's file here.</p>
+<div class="split" style="margin-top:14px"><div><label for="export">Progress from this page</label><textarea id="export" readonly></textarea><div class="btns"><button type="button" data-copy="#export">Copy progress</button><button type="button" id="reset">Clear progress</button></div></div>
+<div><label for="import">Progress from the skill</label><textarea id="import" placeholder='{{"version":1,"exam":"CCAR-P", …'></textarea><div class="btns"><button type="button" id="load">Load progress</button></div><p id="said" role="status"></p></div></div></div></div></section>"""
+
+
+def plan_section(domains):
+    by = {d["id"]: d for d in domains}
+
+    def room(key):
+        return f'<a class="room" href="#{key}" data-room="{key}"><b>{html.escape(SHORT[key] if key != "d2" else "Models and context")}</b><i>{WEIGHTS[key]}%</i></a>'
+
+    columns = [["d3", "d1"], ["d4", "d5"], ["d2", "d7", "d6"]]
+    plan = "".join(f'<div style="grid-template-rows:{" ".join(f"{WEIGHTS[k]}fr" for k in col)}">{"".join(room(k) for k in col)}</div>' for col in columns)
+    dims = "".join(f"<span>{sum(WEIGHTS[k] for k in col)}%</span>" for col in columns)
+    facts = [("Questions", "70, of which 60 score"), ("Time", "120 minutes"), ("To pass", "720 of 1,000"), ("Fee", "$175"),
+             ("Valid for", "12 months"), ("Guide", "v1.1, 7 Dec 2026"), ("Objectives", str(sum(len(d["objectives"]) for d in domains))), ("Retake waits", "14, 30, 90 days")]
+    delta = "".join(f'<span>{SHORT[k]}</span><div class="bar" style="width:{WEIGHTS[k] / 21 * 100:.1f}%;--o:{OLD[k] / WEIGHTS[k] * 100:.1f}%"></div><span>{OLD[k]}% to {WEIGHTS[k]}%</span>' if OLD[k] <= WEIGHTS[k]
+                    else f'<span>{SHORT[k]}</span><div style="position:relative;width:{OLD[k] / 21 * 100:.1f}%;border-right:2px solid var(--ink);padding-block:3px;margin-block:-3px"><div class="bar" style="width:{WEIGHTS[k] / OLD[k] * 100:.1f}%;--o:-9999px;overflow:hidden"></div></div><span>{OLD[k]}% to {WEIGHTS[k]}%</span>' for k in WEIGHTS)
+    return f"""<section id="plan" class="on"><div class="wrap"><div class="hero"><div><h1>CCAR-P field guide</h1>
+<p>Study notes for Claude Certified Architect, Professional. All {sum(len(d["objectives"]) for d in domains)} objectives, with facts from official sources and a recipe you can run for each.</p>
+<p>Each room is an exam domain, drawn to its weight. Rooms fill with yellow as you work through them.</p></div>
+<div><div class="dims" aria-hidden="true">{dims}</div><div class="plan">{plan}</div></div></div>
+<dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl><p class="cap">{inline("From the exam guide. Some questions have more than one answer, and each says how many to pick. Check the official page before you book, because fees and policies change. [guide]")}</p>
+<div class="split"><div><h2>Integration grew, and handoff work was halved</h2><div class="delta">{delta}</div><p class="cap">Bars show the current weights. The black line marks version 1.0, as recorded by the community course, which still followed it on 18 December 2026. If your material uses the old weights, rebalance it.</p></div>
+<div><h2>How to use this guide</h2><ol class="steps"><li>Open the largest room you know least about and read one objective.</li><li>Run its recipe. Predict the output first, then do the "then try" change.</li><li>Answer the check question aloud, with the reason each other option loses.</li><li>Drill in the <a href="#lab">Lab</a> until nothing is marked missed.</li></ol>
+<p>Small numbers link to the source of a fact. Decision rules, questions and recipes are original study material built on those facts. They aren't exam content.</p></div></div></div></section>"""
+
+
+def sources_section():
+    items = "".join(f'<li id="s-{k}"><a href="{html.escape(url)}">{html.escape(title)}</a><span>{html.escape(note)}</span></li>' for k, (title, url, note) in SOURCES.items())
+    return f"""<section id="sources"><div class="wrap"><div class="dhead"><h1>Sources</h1><p>Only Anthropic and Model Context Protocol material, read on 17 and 18 December 2026. Prices, limits and betas change, so follow the link before you rely on a number.</p></div><ol class="src">{items}</ol></div></section>"""
+
+
+def build():
+    domains = [parse_domain(k) for k in WEIGHTS]
+    for d in domains:
+        for o in d["objectives"]:
+            o["output"] = run_recipe(o["file"])
+    data = {"domains": [{"id": d["id"], "weight": d["weight"]} for d in domains],
+            "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "q": plain(o["q"]), "a": plain(o["a"]),
+                            "share": round(d["weight"] / len(d["objectives"]), 2)} for d in domains for o in d["objectives"]]}
+    nav = [("plan", "Plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("patterns", "Patterns"), ("lab", "Lab"), ("sources", "Sources")]
+    page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
+<meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, architecture best practices and anti-patterns, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+{(ROOT / "site/style.css").read_text()}</style></head><body>
+<nav class="top" aria-label="Sections"><div class="wrap">{"".join(f'<a href="#{k}">{t}</a>' for k, t in nav)}</div></nav>
+<main>{plan_section(domains)}
+{chr(10).join(domain_section(d) for d in domains)}
+{patterns_section()}
+{lab_section(domains)}
+{sources_section()}</main>
+<footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions. Figures use the blueprint, motion and isometric skills from AI Engineering from Scratch (MIT).</p></div></footer>
+<script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>
+<script>
+{(ROOT / "site/app.js").read_text()}</script></body></html>
+"""
+    reference = {"exam": "CCAR-P", "guide": "1.1", "domains": [{"id": d["id"], "title": plain(d["title"]), "weight": d["weight"]} for d in domains],
+                 "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "asks": plain(o["asks"]), "recipe": f"recipes/{o['file']}",
+                                 "question": plain(o["q"]), "answer": plain(o["a"])} for d in domains for o in d["objectives"]]}
+    return {"docs/index.html": page, "docs/.nojekyll": "",
+            "skills/ccar-p-tracker/references/objectives.json": json.dumps(reference, indent=1, ensure_ascii=False) + "\n"}
+
+
+if __name__ == "__main__":
+    files = build()
+    if "--check" in sys.argv:
+        stale = [n for n, text in files.items() if not (ROOT / n).exists() or (ROOT / n).read_text() != text]
+        if stale:
+            raise SystemExit(f"out of date, run python build.py: {', '.join(stale)}")
+        print("docs/ is up to date")
+    else:
+        for name, text in files.items():
+            (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / name).write_text(text)
+        print(f"wrote {len(files)} files, index.html is {len(files['docs/index.html']) // 1024} KB")
