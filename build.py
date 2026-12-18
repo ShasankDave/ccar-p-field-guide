@@ -353,14 +353,19 @@ def build():
             "domains": [{"id": d["id"], "name": SHORT[d["id"]], "weight": d["weight"]} for d in domains],
             "objectives": [{"id": o["id"], "domain": d["id"], "title": plain(o["title"]), "q": plain(o["q"]), "a": plain(o["a"]),
                             "share": round(d["weight"] / len(d["objectives"]), 2)} for d in domains for o in d["objectives"]]}
-    nav = [("plan", "Overview"), ("week", "7-day plan")] + [(k, f"{k[1]} {SHORT[k]}") for k in WEIGHTS] + [("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]
+    def tabs(items):
+        return "".join(f'<a href="#{k}">{t}</a>' for k, t in items)
+
+    nav = (tabs([("plan", "Overview"), ("week", "7-day plan")])
+           + f'<div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub">{tabs((k, f"{k[1]}. {SHORT[k]}") for k in WEIGHTS)}</div></div>'
+           + tabs([("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
 {(ROOT / "site/style.css").read_text()}</style></head><body>
-<nav class="top" aria-label="Sections"><div class="wrap">{"".join(f'<a href="#{k}">{t}</a>' for k, t in nav)}</div></nav>
+<nav class="top" aria-label="Sections"><div class="wrap"><button type="button" id="menu" aria-expanded="false" aria-controls="links"><span id="here">Overview</span><span>Menu</span></button><div id="links">{nav}</div></div></nav>
 <main>{plan_section(domains)}
 {week_section(domains)}
 {chr(10).join(domain_section(d) for d in domains)}

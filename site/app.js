@@ -53,13 +53,27 @@ document.addEventListener('change', e => {
 });
 
 /* views: #plan, #week, #mock, #d1 to #d7, #patterns, #lab, #sources, and #o3-8 for one objective */
+/* the menu: one button on phones, a Domains list on wider screens */
+const fold = keep => ['#menu', '#domains'].forEach(b => { if (b !== keep) $(b).setAttribute('aria-expanded', 'false'); });
+addEventListener('click', e => {
+  const b = e.target.closest('#menu, #domains');
+  if (b) { fold('#' + b.id); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); }
+  else if (!e.target.closest('#links') || e.target.closest('#links a')) fold();
+});
+addEventListener('keydown', e => {
+  const open = e.key === 'Escape' && $('nav.top [aria-expanded=true]');
+  if (open) { fold(); open.focus(); }
+});
+
 function route() {
   const id = location.hash.slice(1) || 'plan';
   const target = document.getElementById(id);
   const view = target?.closest('main>section') || $('#plan');
   $$('main>section').forEach(s => s.classList.toggle('on', s === view));
   $$('nav.top a').forEach(a => { a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-  $('nav.top [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  $('#here').textContent = $('nav.top [aria-current]').textContent;
+  $('#domains').classList.toggle('in', /^d\d$/.test(view.id));
+  fold();
   if (view.id === 'patterns') { const f = $('#machine'); if (!f.src) f.src = f.dataset.src; }
   if (target && target !== view) target.scrollIntoView(); else scrollTo(0, 0);
   if (view.id === 'd2') tape();
