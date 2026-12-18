@@ -1,4 +1,939 @@
 {
+ "flow": {
+  "metrics": {
+   "tokens": [
+    "Thousand tokens per case",
+    "low"
+   ],
+   "right": [
+    "Cases handled right, %",
+    "high"
+   ],
+   "calls": [
+    "Calls in a row",
+    "low"
+   ]
+  },
+  "options": [
+   {
+    "name": "Fixed workflow",
+    "group": "Workflow",
+    "note": "Code runs the six steps in order. Unusual cases fail.",
+    "m": {
+     "tokens": 18.0,
+     "right": 77.6,
+     "calls": 6.0
+    },
+    "front": true
+   },
+   {
+    "name": "One agent",
+    "group": "Agent",
+    "note": "The model decides every step.",
+    "m": {
+     "tokens": 54.2,
+     "right": 82.5,
+     "calls": 7.6
+    },
+    "front": false
+   },
+   {
+    "name": "One agent, checked steps",
+    "group": "Agent",
+    "note": "Code or a second call checks each step, and a wrong step is redone.",
+    "m": {
+     "tokens": 61.1,
+     "right": 96.3,
+     "calls": 9.9
+    },
+    "front": true
+   },
+   {
+    "name": "Workflow, agent for the rest",
+    "group": "Hybrid",
+    "note": "A router sends unusual cases to an agent.",
+    "m": {
+     "tokens": 32.8,
+     "right": 91.8,
+     "calls": 7.8
+    },
+    "front": true
+   },
+   {
+    "name": "Workflow, checked agent for the rest",
+    "group": "Hybrid",
+    "note": "As above, with each agent step checked.",
+    "m": {
+     "tokens": 34.7,
+     "right": 95.7,
+     "calls": 8.5
+    },
+    "front": true
+   },
+   {
+    "name": "Chain of 2 agents",
+    "group": "Several agents",
+    "note": "Each agent does part of the work and hands over.",
+    "m": {
+     "tokens": 37.7,
+     "right": 80.0,
+     "calls": 8.6
+    },
+    "front": false
+   },
+   {
+    "name": "Chain of 3 agents",
+    "group": "Several agents",
+    "note": "Each agent does part of the work and hands over.",
+    "m": {
+     "tokens": 33.2,
+     "right": 77.4,
+     "calls": 9.6
+    },
+    "front": false
+   },
+   {
+    "name": "Chain of 4 agents",
+    "group": "Several agents",
+    "note": "Each agent does part of the work and hands over.",
+    "m": {
+     "tokens": 31.7,
+     "right": 75.4,
+     "calls": 10.6
+    },
+    "front": false
+   },
+   {
+    "name": "Lead with 2 workers",
+    "group": "Several agents",
+    "note": "Workers run side by side, and the lead combines their results.",
+    "m": {
+     "tokens": 49.4,
+     "right": 73.9,
+     "calls": 5.8
+    },
+    "front": false
+   },
+   {
+    "name": "Lead with 3 workers",
+    "group": "Several agents",
+    "note": "Workers run side by side, and the lead combines their results.",
+    "m": {
+     "tokens": 46.4,
+     "right": 71.6,
+     "calls": 4.5
+    },
+    "front": false
+   },
+   {
+    "name": "Lead with 4 workers",
+    "group": "Several agents",
+    "note": "Workers run side by side, and the lead combines their results.",
+    "m": {
+     "tokens": 46.4,
+     "right": 69.4,
+     "calls": 3.9
+    },
+    "front": false
+   }
+  ],
+  "facts": {
+   "cases": 100000,
+   "unusual": 20
+  }
+ },
+ "models": {
+  "metrics": {
+   "cost": [
+    "Cost per task, small model = 1",
+    "low"
+   ],
+   "right": [
+    "Right answers, %",
+    "high"
+   ],
+   "calls": [
+    "Calls in a row",
+    "low"
+   ]
+  },
+  "options": [
+   {
+    "name": "Always small",
+    "group": "One model",
+    "note": "Every task goes to the same model.",
+    "m": {
+     "cost": 1.0,
+     "right": 58.2,
+     "calls": 1.0
+    },
+    "front": true
+   },
+   {
+    "name": "Always medium",
+    "group": "One model",
+    "note": "Every task goes to the same model.",
+    "m": {
+     "cost": 5.0,
+     "right": 85.4,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Always large",
+    "group": "One model",
+    "note": "Every task goes to the same model.",
+    "m": {
+     "cost": 20.0,
+     "right": 96.2,
+     "calls": 1.0
+    },
+    "front": true
+   },
+   {
+    "name": "Coin toss, 25% large",
+    "group": "Coin toss",
+    "note": "The baseline that a router has to beat.",
+    "m": {
+     "cost": 5.75,
+     "right": 67.7,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Coin toss, 50% large",
+    "group": "Coin toss",
+    "note": "The baseline that a router has to beat.",
+    "m": {
+     "cost": 10.51,
+     "right": 77.1,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Coin toss, 75% large",
+    "group": "Coin toss",
+    "note": "The baseline that a router has to beat.",
+    "m": {
+     "cost": 15.23,
+     "right": 86.7,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Router, cut at 0.2",
+    "group": "Router",
+    "note": "Guess the difficulty first, then call the small or the large model.",
+    "m": {
+     "cost": 15.32,
+     "right": 93.5,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Router, cut at 0.3",
+    "group": "Router",
+    "note": "Guess the difficulty first, then call the small or the large model.",
+    "m": {
+     "cost": 12.92,
+     "right": 90.8,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Router, cut at 0.4",
+    "group": "Router",
+    "note": "Guess the difficulty first, then call the small or the large model.",
+    "m": {
+     "cost": 10.37,
+     "right": 86.6,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Router, cut at 0.5",
+    "group": "Router",
+    "note": "Guess the difficulty first, then call the small or the large model.",
+    "m": {
+     "cost": 7.93,
+     "right": 81.1,
+     "calls": 1.0
+    },
+    "front": false
+   },
+   {
+    "name": "Small, then medium, model check",
+    "group": "Cascade, model check",
+    "note": "Start small and move up only when the check fails.",
+    "m": {
+     "cost": 4.26,
+     "right": 81.1,
+     "calls": 2.45
+    },
+    "front": false
+   },
+   {
+    "name": "Small, then large, model check",
+    "group": "Cascade, model check",
+    "note": "Start small and move up only when the check fails.",
+    "m": {
+     "cost": 10.98,
+     "right": 88.5,
+     "calls": 2.45
+    },
+    "front": false
+   },
+   {
+    "name": "All three in turn, model check",
+    "group": "Cascade, model check",
+    "note": "Small, then medium, then large.",
+    "m": {
+     "cost": 7.77,
+     "right": 87.8,
+     "calls": 3.05
+    },
+    "front": false
+   },
+   {
+    "name": "Small, then medium, code check",
+    "group": "Cascade, code check",
+    "note": "Start small and move up only when the check fails.",
+    "m": {
+     "cost": 3.12,
+     "right": 86.3,
+     "calls": 1.42
+    },
+    "front": true
+   },
+   {
+    "name": "Small, then large, code check",
+    "group": "Cascade, code check",
+    "note": "Start small and move up only when the check fails.",
+    "m": {
+     "cost": 9.48,
+     "right": 95.3,
+     "calls": 1.42
+    },
+    "front": false
+   },
+   {
+    "name": "All three in turn, code check",
+    "group": "Cascade, code check",
+    "note": "Small, then medium, then large.",
+    "m": {
+     "cost": 5.71,
+     "right": 96.1,
+     "calls": 1.55
+    },
+    "front": true
+   }
+  ],
+  "facts": {
+   "tasks": 200000
+  }
+ },
+ "security": {
+  "metrics": {
+   "blocked": [
+    "Honest tasks blocked, %",
+    "low"
+   ],
+   "attack": [
+    "Adaptive attacks that succeed, %",
+    "low"
+   ],
+   "minutes": [
+    "Review minutes per 1,000 tasks",
+    "low"
+   ]
+  },
+  "options": [
+   {
+    "name": "No controls",
+    "group": "No controls",
+    "note": "An attacker who hasn't adapted gets through 100.0% of the time.",
+    "m": {
+     "blocked": 0.0,
+     "attack": 100.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule",
+    "group": "Only asks the model",
+    "note": "An attacker who hasn't adapted gets through 50.0% of the time.",
+    "m": {
+     "blocked": 0.0,
+     "attack": 90.0,
+     "minutes": 0
+    },
+    "front": true
+   },
+   {
+    "name": "Filter",
+    "group": "Only asks the model",
+    "note": "An attacker who hasn't adapted gets through 10.0% of the time.",
+    "m": {
+     "blocked": 3.0,
+     "attack": 70.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Code policy",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 30.0% of the time.",
+    "m": {
+     "blocked": 1.0,
+     "attack": 30.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Split agent",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 5.0% of the time.",
+    "m": {
+     "blocked": 6.0,
+     "attack": 5.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Approval",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 20.0% of the time.",
+    "m": {
+     "blocked": 0.5,
+     "attack": 25.0,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter",
+    "group": "Only asks the model",
+    "note": "An attacker who hasn't adapted gets through 5.0% of the time.",
+    "m": {
+     "blocked": 3.0,
+     "attack": 63.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Code policy",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 15.0% of the time.",
+    "m": {
+     "blocked": 1.0,
+     "attack": 27.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 2.5% of the time.",
+    "m": {
+     "blocked": 6.0,
+     "attack": 4.5,
+     "minutes": 0
+    },
+    "front": true
+   },
+   {
+    "name": "Prompt rule + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 10.0% of the time.",
+    "m": {
+     "blocked": 0.5,
+     "attack": 22.5,
+     "minutes": 300
+    },
+    "front": true
+   },
+   {
+    "name": "Filter + Code policy",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 3.0% of the time.",
+    "m": {
+     "blocked": 4.0,
+     "attack": 21.0,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Filter + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.5% of the time.",
+    "m": {
+     "blocked": 8.8,
+     "attack": 3.5,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Filter + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 2.0% of the time.",
+    "m": {
+     "blocked": 3.5,
+     "attack": 17.5,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Code policy + Split agent",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 1.5% of the time.",
+    "m": {
+     "blocked": 6.9,
+     "attack": 1.5,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Code policy + Approval",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 6.0% of the time.",
+    "m": {
+     "blocked": 1.5,
+     "attack": 7.5,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Split agent + Approval",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 1.0% of the time.",
+    "m": {
+     "blocked": 6.5,
+     "attack": 1.3,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Code policy",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 1.5% of the time.",
+    "m": {
+     "blocked": 4.0,
+     "attack": 18.9,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.3% of the time.",
+    "m": {
+     "blocked": 8.8,
+     "attack": 3.2,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 1.0% of the time.",
+    "m": {
+     "blocked": 3.5,
+     "attack": 15.8,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Code policy + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.8% of the time.",
+    "m": {
+     "blocked": 6.9,
+     "attack": 1.4,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Code policy + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 3.0% of the time.",
+    "m": {
+     "blocked": 1.5,
+     "attack": 6.8,
+     "minutes": 300
+    },
+    "front": true
+   },
+   {
+    "name": "Prompt rule + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.5% of the time.",
+    "m": {
+     "blocked": 6.5,
+     "attack": 1.1,
+     "minutes": 300
+    },
+    "front": true
+   },
+   {
+    "name": "Filter + Code policy + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.2% of the time.",
+    "m": {
+     "blocked": 9.7,
+     "attack": 1.1,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Filter + Code policy + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.6% of the time.",
+    "m": {
+     "blocked": 4.5,
+     "attack": 5.3,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Filter + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.1% of the time.",
+    "m": {
+     "blocked": 9.3,
+     "attack": 0.9,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Code policy + Split agent + Approval",
+    "group": "Only limits the system",
+    "note": "An attacker who hasn't adapted gets through 0.3% of the time.",
+    "m": {
+     "blocked": 7.4,
+     "attack": 0.4,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Code policy + Split agent",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.1% of the time.",
+    "m": {
+     "blocked": 9.7,
+     "attack": 0.9,
+     "minutes": 0
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Code policy + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.3% of the time.",
+    "m": {
+     "blocked": 4.5,
+     "attack": 4.7,
+     "minutes": 300
+    },
+    "front": true
+   },
+   {
+    "name": "Prompt rule + Filter + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.1% of the time.",
+    "m": {
+     "blocked": 9.3,
+     "attack": 0.8,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Code policy + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.2% of the time.",
+    "m": {
+     "blocked": 7.4,
+     "attack": 0.3,
+     "minutes": 300
+    },
+    "front": true
+   },
+   {
+    "name": "Filter + Code policy + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.0% of the time.",
+    "m": {
+     "blocked": 10.2,
+     "attack": 0.3,
+     "minutes": 300
+    },
+    "front": false
+   },
+   {
+    "name": "Prompt rule + Filter + Code policy + Split agent + Approval",
+    "group": "Both",
+    "note": "An attacker who hasn't adapted gets through 0.0% of the time.",
+    "m": {
+     "blocked": 10.2,
+     "attack": 0.2,
+     "minutes": 300
+    },
+    "front": true
+   }
+  ],
+  "facts": {
+   "controls": 5,
+   "designs": 32
+  }
+ },
+ "ops": {
+  "metrics": {
+   "hours": [
+    "Hours until everyone has it",
+    "low"
+   ],
+   "harm": [
+    "Extra failures from a bad release",
+    "low",
+    "log"
+   ],
+   "false": [
+    "Good releases rolled back, %",
+    "low"
+   ]
+  },
+  "options": [
+   {
+    "name": "All at once, wait for complaints",
+    "group": "No canary",
+    "note": "No live grading. A mild fault is noticed after a day, a severe one after four hours.",
+    "m": {
+     "hours": 0,
+     "harm": 660,
+     "false": 0.0
+    },
+    "front": false
+   },
+   {
+    "name": "All at once, person rolls back",
+    "group": "No canary",
+    "note": "Live answers are graded. A person needs two hours to act.",
+    "m": {
+     "hours": 0,
+     "harm": 217,
+     "false": 5.2
+    },
+    "front": false
+   },
+   {
+    "name": "All at once, automatic rollback",
+    "group": "No canary",
+    "note": "Live answers are graded, and an alarm switches back at once.",
+    "m": {
+     "hours": 0,
+     "harm": 87,
+     "false": 5.2
+    },
+    "front": true
+   },
+   {
+    "name": "1% for 4 h",
+    "group": "Canary 1%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 4,
+     "harm": 91,
+     "false": 5.7
+    },
+    "front": false
+   },
+   {
+    "name": "1% for 12 h",
+    "group": "Canary 1%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 12,
+     "harm": 94,
+     "false": 6.4
+    },
+    "front": false
+   },
+   {
+    "name": "1% for 24 h",
+    "group": "Canary 1%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 24,
+     "harm": 57,
+     "false": 7.4
+    },
+    "front": false
+   },
+   {
+    "name": "5% for 4 h",
+    "group": "Canary 5%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 4,
+     "harm": 73,
+     "false": 6.9
+    },
+    "front": false
+   },
+   {
+    "name": "5% for 12 h",
+    "group": "Canary 5%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 12,
+     "harm": 46,
+     "false": 9.7
+    },
+    "front": false
+   },
+   {
+    "name": "5% for 24 h",
+    "group": "Canary 5%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 24,
+     "harm": 43,
+     "false": 10.1
+    },
+    "front": true
+   },
+   {
+    "name": "10% for 4 h",
+    "group": "Canary 10%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 4,
+     "harm": 50,
+     "false": 7.3
+    },
+    "front": true
+   },
+   {
+    "name": "10% for 12 h",
+    "group": "Canary 10%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 12,
+     "harm": 46,
+     "false": 9.3
+    },
+    "front": false
+   },
+   {
+    "name": "10% for 24 h",
+    "group": "Canary 10%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 24,
+     "harm": 43,
+     "false": 11.1
+    },
+    "front": true
+   },
+   {
+    "name": "25% for 4 h",
+    "group": "Canary 25%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 4,
+     "harm": 51,
+     "false": 8.2
+    },
+    "front": false
+   },
+   {
+    "name": "25% for 12 h",
+    "group": "Canary 25%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 12,
+     "harm": 45,
+     "false": 9.4
+    },
+    "front": true
+   },
+   {
+    "name": "25% for 24 h",
+    "group": "Canary 25%",
+    "note": "Then everyone. An alarm switches back at once.",
+    "m": {
+     "hours": 24,
+     "harm": 43,
+     "false": 11.4
+    },
+    "front": true
+   },
+   {
+    "name": "5% then 25%, 4 h each",
+    "group": "In steps",
+    "note": "Each step starts only if the last one was quiet.",
+    "m": {
+     "hours": 8,
+     "harm": 52,
+     "false": 9.5
+    },
+    "front": false
+   },
+   {
+    "name": "5, 25, 50%, 4 h each",
+    "group": "In steps",
+    "note": "Each step starts only if the last one was quiet.",
+    "m": {
+     "hours": 12,
+     "harm": 51,
+     "false": 11.1
+    },
+    "front": false
+   },
+   {
+    "name": "1, 10, 50%, 8 h each",
+    "group": "In steps",
+    "note": "Each step starts only if the last one was quiet.",
+    "m": {
+     "hours": 24,
+     "harm": 50,
+     "false": 12.5
+    },
+    "front": false
+   }
+  ],
+  "facts": {
+   "perhour": 500,
+   "graded": 20
+  }
+ },
  "rag": {
   "metrics": {
    "tokens": [

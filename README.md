@@ -18,7 +18,7 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 
 A second site in `hub/`, for any model: https://shasankdave.github.io/ccar-p-field-guide/hub/
 
-Six areas (evals, context, RAG, tool calls, MCP and Skills, tuning). Each has four decisions, an experiment with a Pareto chart and an example decision record. Unlike the exam notes, it also uses papers, standards and other vendors.
+Ten areas: workflow or agent, evals, model choice, context, RAG, tool calls, MCP and Skills, security, production and tuning. Each has four or five decisions, an experiment with a Pareto chart and an example decision record. Unlike the exam notes, it also uses papers, standards and other vendors.
 
 ```
 python hub/labs/run.py    # run the experiments (pip install numpy scikit-learn)

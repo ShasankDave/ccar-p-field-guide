@@ -15,7 +15,7 @@ class Hub(unittest.TestCase):
     def test_every_area_is_complete(self):
         for key in hub.ORDER:
             a = hub.parse(key)
-            self.assertEqual(len(a["decisions"]), 4, key)
+            self.assertIn(len(a["decisions"]), (4, 5), key)
             for d in a["decisions"]:
                 self.assertEqual(set(d), {"title", "Choose", "Switch", "Avoid", "Evidence"}, d["title"])
             self.assertGreaterEqual(len(a["practices"]), 3)

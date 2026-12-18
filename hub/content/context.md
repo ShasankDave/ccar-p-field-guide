@@ -33,8 +33,14 @@ Switch: Use a subagent when a side task would pour in text that you won't need a
 Avoid: Splitting one line of reasoning across agents that can't see each other's work.
 Evidence: What each agent received and returned.
 
+### What does it remember between sessions?
+Choose: Little, on purpose: stable preferences and open tasks, each with a source and a date. Let the user see and delete them.
+Switch: Keep a fuller history when the job depends on it, with an expiry date.
+Avoid: Saving whatever the model finds interesting. Hostile text can end up in memory and come back later. [owasp]
+Evidence: Who or what wrote each memory, when, and who removed it.
+
 ### Practices
 - Set a token budget per section and measure it. | Wait for the limit error to tell you.
 - Keep big results in files and pass a reference. | Paste a whole log into the conversation.
 - Test recall at the length you really run. | Trust the advertised window size.
-sources: ctxeng oaicache gcache acache middle dbx
+sources: ctxeng owasp oaicache gcache acache middle dbx

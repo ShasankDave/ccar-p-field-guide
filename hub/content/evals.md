@@ -2,7 +2,7 @@ title: Eval stack
 nav: Evals
 pick: Code check, 200 × 3
 question: How will you know that a change made it better?
-stance: Build this first. Every other choice in this hub is a guess until you can measure it, and a small eval mostly measures luck.
+stance: Build this before you optimize anything. Every other choice in this hub is a guess until you can measure it, and a small eval mostly measures luck.
 finding: With 100 cases run once, a real 5-point drop was caught {{evals|Code check, 100 × 1|catch}}% of the time. 200 cases run three times caught it {{evals|Code check, 200 × 3|catch}}%. A judge that likes the new style missed almost every drop, and 800 cases didn't help.
 kind: Simulated
 method: 4,000 comparisons for each design. The current version passes 85% of cases and the new one 80%. Both run on the same cases, and the test allows 5% false alarms. The calibrated judge agrees with the truth 90% of the time. The biased one passes a quarter of the new version's failures.

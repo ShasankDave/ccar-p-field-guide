@@ -10,6 +10,10 @@ sys.path.insert(0, str(HERE))
 from common import frontier  # noqa: E402
 
 METRICS = {  # the first two are the chart's axes
+    "flow": {"tokens": ["Thousand tokens per case", "low"], "right": ["Cases handled right, %", "high"], "calls": ["Calls in a row", "low"]},
+    "models": {"cost": ["Cost per task, small model = 1", "low"], "right": ["Right answers, %", "high"], "calls": ["Calls in a row", "low"]},
+    "security": {"blocked": ["Honest tasks blocked, %", "low"], "attack": ["Adaptive attacks that succeed, %", "low"], "minutes": ["Review minutes per 1,000 tasks", "low"]},
+    "ops": {"hours": ["Hours until everyone has it", "low"], "harm": ["Extra failures from a bad release", "low", "log"], "false": ["Good releases rolled back, %", "low"]},
     "rag": {"tokens": ["Tokens sent per question", "low", "log"], "recall": ["Needed passages found, %", "high"], "build": ["Summaries to write", "low"]},
     "context": {"cost": ["Input billed per session, thousand tokens", "low"], "facts": ["Facts still available at the end, %", "high"], "peak": ["Largest context, thousand tokens", "low"]},
     "mcp": {"tokens": ["Tool tokens per request", "low", "log"], "reach": ["Right tool within reach, %", "high"], "extra": ["Extra model turns", "low"]},
