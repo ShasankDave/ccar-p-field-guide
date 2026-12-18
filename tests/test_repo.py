@@ -96,8 +96,9 @@ class Questions(unittest.TestCase):
     def test_every_topic_links_to_official_reading(self):
         want = [f"{o['id']}" for k in build.WEIGHTS for o in build.parse_domain(k)["objectives"]]
         want += ["F" + i for i in re.findall(r"^### (\d\.\d)", (ROOT / "content/foundations.md").read_text(), re.M)]
-        self.assertEqual(sorted(want), sorted(build.READING))
-        for i in want[:39]:
+        shapes = ["shape-" + a["id"] for a in build.architectures()[1]]
+        self.assertEqual(sorted(want + shapes), sorted(build.READING))
+        for i in want[:39] + shapes:
             self.assertGreaterEqual(len(build.READING[i]), 2, i)
 
     def test_options_are_fair(self):

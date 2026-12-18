@@ -25,9 +25,9 @@ OLD = {"d1": 17, "d2": 13, "d3": 19, "d4": 16, "d5": 14, "d6": 14, "d7": 7}
 SHORT = {"d1": "Design", "d2": "Models", "d3": "Integration", "d4": "Evaluation", "d5": "Safety", "d6": "Handoff", "d7": "Enablement"}
 
 BASES = {"P": "https://platform.claude.com/docs/en", "C": "https://code.claude.com/docs/en", "A": "https://www.anthropic.com",
-         "B": "https://github.com/anthropics/claude-cookbooks/blob/main", "M": "https://modelcontextprotocol.io"}
+         "B": "https://github.com/anthropics/claude-cookbooks/blob/main", "R": "https://claude.com/resources/articles", "M": "https://modelcontextprotocol.io"}
 READING = {}
-for _line in re.findall(r"^F?\d\.\d \| .+$", (ROOT / "content/reading.md").read_text(), re.M):
+for _line in re.findall(r"^(?:F?\d\.\d|shape-\w+) \| .+$", (ROOT / "content/reading.md").read_text(), re.M):
     _id, _title, _url, *_why = _line.split(" | ")
     READING.setdefault(_id, []).append((_title, BASES[_url[0]] + _url[1:], _why[0] if _why else ""))
 
@@ -76,7 +76,7 @@ def cited(*texts):
 
 
 def further(o):
-    """The official pages behind an objective, then two that go deeper."""
+    """Official pages that go deeper, then the ones behind the notes."""
     items = "".join(f"<li>{link(t, u)}<span>{inline(why)}</span></li>" for t, u, why in READING[o["id"]])
     return f'<div class="further"><h3>Go deeper</h3><ul>{items}</ul><p>Sources for these notes: {cited(*o["know"])}.</p></div>'
 
@@ -271,7 +271,8 @@ def architectures_section():
         points = "".join(f"<div><h3>{t}</h3><p>{inline(a[t])}</p></div>" for t in ("Use it when", "Choose another when", "How it breaks"))
         out.append(f'''<article class="shape recipe" id="shape-{a["id"]}-notes"><h2>{a["name"]}</h2><p>{inline(a["what"])}</p>
 <figure class="fig moves"><div class="in">{drawing}</div><figcaption><div><b>Example.</b> {inline(a["Example"])}</div><button type="button" data-replay>Play again</button></figcaption></figure>
-<div class="trio">{points}</div></article>''')
+<div class="trio">{points}</div>
+{further({"id": "shape-" + a["id"], "know": [a[t] for t in ("what", "Example", "Use it when", "Choose another when", "How it breaks")]})}</article>''')
     rows = "".join(f'<tr><td><a href="#shape-{a["id"]}-notes">{a["name"]}</a></td><td>{PATHS[a["Path"]]}</td><td>{a["Cost"]}</td></tr>' for a in shapes)
     cases = "".join(f'<details class="more"><summary>{html.escape(q, quote=False)}</summary><div class="body"><p><b><a href="#shape-{key}-notes">{names[key]}.</a></b> {html.escape(why, quote=False)}</p></div></details>' for q, key, why in quiz)
     toc = "".join(f'<li><a href="#shape-{k}-notes">{n}</a></li>' for k, n in names.items())

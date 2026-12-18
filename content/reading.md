@@ -1,7 +1,7 @@
 # Further reading
 
-One line each: objective, title, address, what it adds. `F` marks a Foundations statement. Official pages only.
-P = platform.claude.com/docs/en, C = code.claude.com/docs/en, B = claude-cookbooks, A = www.anthropic.com, M = modelcontextprotocol.io
+One line each: objective, title, address, what it adds. `F` marks a Foundations statement, `shape-` an agent architecture. Official pages only.
+P = platform.claude.com/docs/en, C = code.claude.com/docs/en, B = claude-cookbooks, A = www.anthropic.com, R = claude.com/resources/articles, M = modelcontextprotocol.io
 
 1.1 | Permission policies | P/managed-agents/permission-policies | How to let safe tools run and pause on the rest.
 1.1 | Handle approvals and user input | C/agent-sdk/user-input | The approval callback, if you run the agent yourself.
@@ -119,3 +119,23 @@ F5.4 | Effective harnesses for long-running agents | A/engineering/effective-har
 F5.4 | Explore the context window | C/context-window
 F5.5 | Define success criteria and build evaluations | P/test-and-evaluate/develop-tests
 F5.6 | Citations | P/build-with-claude/citations
+
+shape-augmented | Tool use with Claude | P/agents-and-tools/tool-use/overview | How one request offers tools and reads their results.
+shape-augmented | Cookbook: retrieval augmented generation | B/capabilities/retrieval_augmented_generation/guide.ipynb | Build retrieval, then measure and improve it.
+shape-augmented | Cookbook: context editing and memory | B/tool_use/memory_cookbook.ipynb | Keep facts between sessions and clear old results.
+shape-chain | Chain complex prompts | P/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts | When separate calls still beat one call that thinks.
+shape-chain | Common workflow patterns | R/common-workflow-patterns-for-ai-agents-and-when-to-use-them | Sequential, parallel and evaluator workflows, with when to avoid each.
+shape-route | Ticket routing | P/about-claude/use-case-guides/ticket-routing | A full guide: categories, prompt, model choice and evaluation.
+shape-route | Cookbook: classification | B/capabilities/classification/guide.ipynb | Raise a ticket classifier from 70% to over 95% accuracy.
+shape-parallel | Parallel tool use | P/agents-and-tools/tool-use/parallel-tool-use | Several tool calls in one turn, and how to return the results.
+shape-parallel | Common workflow patterns | R/common-workflow-patterns-for-ai-agents-and-when-to-use-them | When independent work is worth running at once, and when not.
+shape-orchestrator | Multi-agent coordination patterns | R/multi-agent-coordination-patterns | Five ways to coordinate agents, including teams, a message bus and shared state.
+shape-orchestrator | When to fold subagents into one loop | R/building-agents-when-to-fold-subagents-into-your-main-agent-loop | Signs that you need several agents, and signs that you don't.
+shape-orchestrator | Cookbook: coordinate a specialist team | B/managed_agents/CMA_coordinate_specialist_team.ipynb | A coordinator and its specialists in Managed Agents.
+shape-orchestrator | Prompt of a research lead | B/patterns/agents/prompts/research_lead_agent.md | How Anthropic tells a lead to plan and delegate.
+shape-evaluator | Define outcomes | P/managed-agents/define-outcomes | Give an agent a rubric that a separate grader applies.
+shape-evaluator | Cookbook: agents that verify their work | B/managed_agents/CMA_verify_with_outcome_grader.ipynb | The same loop with a grader that Managed Agents runs.
+shape-agent | Build a tool-using agent | P/agents-and-tools/tool-use/build-a-tool-using-agent | From one tool call to a production loop, step by step.
+shape-agent | How the agent loop works | C/agent-sdk/agent-loop | Turns, limits and results in the Agent SDK.
+shape-agent | Cookbook: fix failing tests | B/managed_agents/CMA_iterate_fix_failing_tests.ipynb | The example above as a real agent you can run.
+shape-agent | Harnesses for long-running agents | A/engineering/effective-harnesses-for-long-running-agents | Keep an agent on track across many sessions.
