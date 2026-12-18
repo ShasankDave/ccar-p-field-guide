@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" role="img" data-seconds="5.05" aria-labelledby="shape-augmented-title shape-augmented-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="shape-augmented-title">One model with retrieval, tools and memory</title>
+  <desc id="shape-augmented-desc">A question reaches Claude. Claude asks retrieval for a document, calls a tool, and reads memory, each going out and back. Then it gives one answer. There is a single model in the middle and no other model call is planned.</desc>
+  <defs><marker id="shape-augmented-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="268" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="20" y="34" width="124" height="50" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="82" y="63.5" font-size="12.5" text-anchor="middle" font-weight="700">question</text>
+  <rect x="250" y="26" width="140" height="66" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="320" y="57" font-size="12.5" text-anchor="middle" font-weight="700">Claude</text>
+  <text x="320" y="71" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">decides what it needs</text>
+  <rect x="496" y="34" width="124" height="50" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="558" y="63.5" font-size="12.5" text-anchor="middle" font-weight="700">answer</text>
+  <line x1="144" y1="59" x2="249" y2="59" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-augmented-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.333;0.422;0.833;1" dur="0.9s" begin="0s" fill="freeze"/><animateMotion path="M144 59 L250 59" begin="0.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="20" y="188" width="160" height="50" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="100" y="211" font-size="12.5" text-anchor="middle" font-weight="700">retrieval</text>
+  <text x="100" y="225" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">finds the passage</text>
+  <line x1="272" y1="92" x2="92" y2="187" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-augmented-head-ink)"/>
+  <line x1="108" y1="188" x2="288" y2="93" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#shape-augmented-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.625;0.675;0.906;1" dur="1.6s" begin="0s" fill="freeze"/><animateMotion path="M272 92 L92 187" begin="1s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <circle r="5.5" fill="var(--m-teal-ink, #18696a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.714;0.752;0.929;1" dur="2.1s" begin="0s" fill="freeze"/><animateMotion path="M108 188 L288 93" begin="1.5s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="240" y="188" width="160" height="50" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="320" y="211" font-size="12.5" text-anchor="middle" font-weight="700">tools</text>
+  <text x="320" y="225" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">look up or act</text>
+  <line x1="312" y1="92" x2="312" y2="187" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-augmented-head-ink)"/>
+  <line x1="328" y1="188" x2="328" y2="93" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#shape-augmented-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.778;0.807;0.944;1" dur="2.7s" begin="0s" fill="freeze"/><animateMotion path="M312 92 L312 187" begin="2.1s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.813;0.838;0.953;1" dur="3.2s" begin="0s" fill="freeze"/><animateMotion path="M328 188 L328 93" begin="2.6s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="460" y="188" width="160" height="50" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="540" y="211" font-size="12.5" text-anchor="middle" font-weight="700">memory</text>
+  <text x="540" y="225" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">keeps the facts</text>
+  <line x1="352" y1="92" x2="532" y2="187" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-augmented-head-ink)"/>
+  <line x1="548" y1="188" x2="368" y2="93" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#shape-augmented-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.842;0.863;0.961;1" dur="3.8s" begin="0s" fill="freeze"/><animateMotion path="M352 92 L532 187" begin="3.2s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <circle r="5.5" fill="var(--m-teal-ink, #18696a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.86;0.879;0.965;1" dur="4.3s" begin="0s" fill="freeze"/><animateMotion path="M548 188 L368 93" begin="3.7s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="390" y1="59" x2="495" y2="59" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-augmented-head-ink)"/>
+  <circle r="5.5" fill="var(--m-green-ink, #336b40)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.88;0.896;0.97;1" dur="5s" begin="0s" fill="freeze"/><animateMotion path="M390 59 L496 59" begin="4.4s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+</svg>

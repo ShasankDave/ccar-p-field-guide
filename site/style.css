@@ -93,6 +93,9 @@ pre .s{color:var(--m-green-ink)}pre .k{color:var(--m-violet-ink)}pre .r{color:va
 /* the recipe: one picture, with its code folded below */
 .recipe{margin-top:32px}.recipe>p{max-width:72ch;margin-top:4px;color:var(--soft)}.recipe .fig{margin:16px 0 0}.recipe figcaption{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.recipe figcaption>div{flex:1 1 24em;max-width:80ch}
 @media(max-width:600px){.recipe .in::before{content:"Swipe sideways to see the whole picture";position:sticky;left:0;display:block;width:max-content;padding:2px 6px 8px;font-size:14px;color:var(--soft)}}
+/* agent architectures */
+.shape{margin-top:0;padding:44px 0;border-top:2px solid var(--ink)}.toc+.shape{margin-top:44px}.shape>p{color:inherit}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:22px}.trio h3{font-size:16px;margin-bottom:3px}.see{margin-top:20px;font-weight:600}
+@media(max-width:800px){.trio{grid-template-columns:minmax(0,1fr)}}
 
 /* motion figures */
 .mech{padding:18px}.mech .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.mech .row>span{color:var(--soft);width:7em}

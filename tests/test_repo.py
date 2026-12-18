@@ -55,6 +55,17 @@ class Content(unittest.TestCase):
                 with self.subTest(o["id"]):
                     self.assertEqual({n for n in drawn - derived.get(o["id"], set()) if bare(n) not in known}, set())
 
+    def test_architectures_are_complete(self):
+        _, shapes, quiz = build.architectures()
+        self.assertEqual(len(shapes), 7)
+        for a in shapes:
+            self.assertEqual(set(a), {"id", "name", "what", "Example", "Use it when", "Choose another when", "How it breaks", "Cost", "Path"}, a["id"])
+            for field in ("what", "Example", "Use it when"):
+                if (a["id"], field) != ("augmented", "Example"):
+                    self.assertRegex(a[field], r"\[[a-z]+\]$", f"{a['id']}: {field} needs a source")
+            self.assertIn("data-seconds", (ROOT / f"figures/shape-{a['id']}.svg").read_text())
+        self.assertEqual({key for _, key, _ in quiz}, {a["id"] for a in shapes})
+
     def test_page_has_search(self):
         page = (ROOT / "docs/index.html").read_text()
         self.assertIn("data-search", page)

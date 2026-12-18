@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378" role="img" data-seconds="4.7" aria-labelledby="shape-parallel-title shape-parallel-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="shape-parallel-title">Two ways to run calls at the same time</title>
+  <desc id="shape-parallel-desc">Top, sectioning: one market change is analysed for customers, employees, investors and suppliers in four calls at the same time, and code joins the four results. Bottom, voting: three calls review the same code. Two say unsafe and one says safe, so code flags it.</desc>
+  <defs><marker id="shape-parallel-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <rect width="640" height="378" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="20" y="20" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">SECTIONING: DIFFERENT PARTS</text>
+  <rect x="20" y="84" width="130" height="48" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="85" y="106" font-size="12.5" text-anchor="middle" font-weight="700">market change</text>
+  <text x="85" y="120" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">one event</text>
+  <rect x="496" y="82" width="124" height="52" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="558" y="106" font-size="12.5" text-anchor="middle" font-weight="700">join</text>
+  <text x="558" y="120" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">your code</text>
+  <rect x="236" y="32" width="170" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="52.5" font-size="12.5" text-anchor="middle" font-weight="700">customers</text>
+  <line x1="150" y1="108" x2="235" y2="48" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.333;0.422;0.833;1" dur="0.9s" begin="0s" fill="freeze"/><animateMotion path="M150 108 L236 48" begin="0.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="48" x2="495" y2="108" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.684;0.726;0.921;1" dur="1.9s" begin="0s" fill="freeze"/><animateMotion path="M406 48 L496 108" begin="1.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="236" y="72" width="170" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="92.5" font-size="12.5" text-anchor="middle" font-weight="700">employees</text>
+  <line x1="150" y1="108" x2="235" y2="88" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.333;0.422;0.833;1" dur="0.9s" begin="0s" fill="freeze"/><animateMotion path="M150 108 L236 88" begin="0.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="88" x2="495" y2="108" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.703;0.743;0.926;1" dur="2.02s" begin="0s" fill="freeze"/><animateMotion path="M406 88 L496 108" begin="1.42s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="236" y="112" width="170" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="132.5" font-size="12.5" text-anchor="middle" font-weight="700">investors</text>
+  <line x1="150" y1="108" x2="235" y2="128" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.333;0.422;0.833;1" dur="0.9s" begin="0s" fill="freeze"/><animateMotion path="M150 108 L236 128" begin="0.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="128" x2="495" y2="108" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.757;0.93;1" dur="2.14s" begin="0s" fill="freeze"/><animateMotion path="M406 128 L496 108" begin="1.54s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="236" y="152" width="170" height="32" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="172.5" font-size="12.5" text-anchor="middle" font-weight="700">suppliers</text>
+  <line x1="150" y1="108" x2="235" y2="168" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.333;0.422;0.833;1" dur="0.9s" begin="0s" fill="freeze"/><animateMotion path="M150 108 L236 168" begin="0.3s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="168" x2="495" y2="108" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-violet-ink, #5b4fa3)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.735;0.77;0.934;1" dur="2.26s" begin="0s" fill="freeze"/><animateMotion path="M406 168 L496 108" begin="1.66s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="20" y1="206" x2="620" y2="206" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="20" y="228" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">VOTING: SAME QUESTION</text>
+  <rect x="20" y="278" width="130" height="48" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="85" y="300" font-size="12.5" text-anchor="middle" font-weight="700">code change</text>
+  <text x="85" y="314" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">is it unsafe?</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.915;1" dur="4.7s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <rect x="496" y="276" width="124" height="52" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="558" y="300" font-size="12.5" text-anchor="middle" font-weight="700">2 of 3</text>
+  <text x="558" y="314" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">flag it</text>
+  </g>
+  <rect x="236" y="240" width="170" height="36" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="262.5" font-size="12.5" text-anchor="middle" font-weight="700">review 1</text>
+  <line x1="150" y1="302" x2="235" y2="258" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.813;0.838;0.953;1" dur="3.2s" begin="0s" fill="freeze"/><animateMotion path="M150 302 L236 258" begin="2.6s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="258" x2="495" y2="302" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-rose-ink, #b0344d)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.857;0.876;0.964;1" dur="4.2s" begin="0s" fill="freeze"/><animateMotion path="M406 258 L496 302" begin="3.6s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.897;1" dur="3.9s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="398" y="262" font-size="11" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">unsafe</text>
+  </g>
+  <rect x="236" y="284" width="170" height="36" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="306.5" font-size="12.5" text-anchor="middle" font-weight="700">review 2</text>
+  <line x1="150" y1="302" x2="235" y2="302" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.813;0.838;0.953;1" dur="3.2s" begin="0s" fill="freeze"/><animateMotion path="M150 302 L236 302" begin="2.6s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="302" x2="495" y2="302" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-green-ink, #336b40)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.861;0.88;0.965;1" dur="4.32s" begin="0s" fill="freeze"/><animateMotion path="M406 302 L496 302" begin="3.72s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.9;1" dur="4.02s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="398" y="306" font-size="11" text-anchor="end" fill="var(--m-green-ink, #336b40)">safe</text>
+  </g>
+  <rect x="236" y="328" width="170" height="36" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="321" y="350.5" font-size="12.5" text-anchor="middle" font-weight="700">review 3</text>
+  <line x1="150" y1="302" x2="235" y2="346" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.813;0.838;0.953;1" dur="3.2s" begin="0s" fill="freeze"/><animateMotion path="M150 302 L236 346" begin="2.6s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <line x1="406" y1="346" x2="495" y2="302" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-parallel-head-ink)"/>
+  <circle r="5.5" fill="var(--m-rose-ink, #b0344d)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.865;0.883;0.966;1" dur="4.44s" begin="0s" fill="freeze"/><animateMotion path="M406 346 L496 302" begin="3.84s" dur="0.45s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.903;1" dur="4.14s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <text x="398" y="350" font-size="11" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">unsafe</text>
+  </g>
+</svg>

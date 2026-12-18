@@ -52,5 +52,8 @@
   "workspaces": ["Workspaces", "https://platform.claude.com/docs/en/manage-claude/workspaces", "Claude Platform docs. Keys, members and limits."],
   "files": ["Files API: tenants and audit logging", "https://platform.claude.com/docs/en/build-with-claude/files", "Claude Platform docs. Workspace isolation and the Activity Feed."],
   "cachedocs": ["Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", "Claude Platform docs. Who shares a cache."],
-  "cmamemory": ["Managed Agents: memory stores", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/managed-agents-memory.md", "anthropics/skills. Versions, audit trail and redaction."]
+  "cmamemory": ["Managed Agents: memory stores", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/managed-agents-memory.md", "anthropics/skills. Versions, audit trail and redaction."],
+  "workflows": ["Cookbook: basic workflows", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/basic_workflows.ipynb", "anthropics/claude-cookbooks. Chaining, routing and parallel calls."],
+  "orchestrators": ["Cookbook: orchestrator and workers", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/orchestrator_workers.ipynb", "anthropics/claude-cookbooks. Subtasks decided at run time."],
+  "evaluators": ["Cookbook: evaluator and optimizer", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/evaluator_optimizer.ipynb", "anthropics/claude-cookbooks. A generate and judge loop."]
 }

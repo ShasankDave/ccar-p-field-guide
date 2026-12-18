@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" data-seconds="4.9" aria-labelledby="shape-chain-title shape-chain-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="shape-chain-title">Four fixed steps with a gate after the first</title>
+  <desc id="shape-chain-desc">A quarterly report goes through four model calls in a fixed order: extract the numbers, convert them to percentages, sort them, and format a table. After the first call, code checks the result at a gate. A good result goes on. A bad one stops early.</desc>
+  <defs><marker id="shape-chain-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="shape-chain-head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-rose-ink, #b0344d)"/></marker></defs>
+  <rect width="640" height="250" fill="var(--m-panel, #f3f1e8)"/>
+  <rect x="20" y="40" width="70" height="50" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="55" y="69.5" font-size="12.5" text-anchor="middle" font-weight="700">report</text>
+  <rect x="112" y="40" width="90" height="50" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="157" y="63" font-size="12.5" text-anchor="middle" font-weight="700">extract</text>
+  <text x="157" y="77" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">the numbers</text>
+  <line x1="90" y1="65" x2="111" y2="65" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-chain-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.353;0.447;0.824;1" dur="0.85s" begin="0s" fill="freeze"/><animateMotion path="M80 65 L122 65" begin="0.3s" dur="0.4s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.692;1" dur="1.3s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="157" y1="90" x2="157" y2="118" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="112" y="118" width="90" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="157" y="137" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">92 points</text>
+  </g>
+  <rect x="224" y="40" width="84" height="50" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="266" y="63" font-size="12.5" text-anchor="middle" font-weight="700">gate</text>
+  <text x="266" y="77" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">code checks</text>
+  <line x1="202" y1="65" x2="223" y2="65" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-chain-head-ink)"/>
+  <circle r="5.5" fill="var(--m-blue-ink, #2f5d9a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.686;0.731;0.914;1" dur="1.75s" begin="0s" fill="freeze"/><animateMotion path="M192 65 L234 65" begin="1.2s" dur="0.4s" fill="freeze" calcMode="linear"/></circle>
+  <rect x="330" y="40" width="82" height="50" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="371" y="63" font-size="12.5" text-anchor="middle" font-weight="700">convert</text>
+  <text x="371" y="77" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">to percent</text>
+  <line x1="308" y1="65" x2="329" y2="65" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-chain-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.792;0.823;0.943;1" dur="2.65s" begin="0s" fill="freeze"/><animateMotion path="M298 65 L340 65" begin="2.1s" dur="0.4s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.871;1" dur="3.1s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="371" y1="90" x2="371" y2="118" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="330" y="118" width="82" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="371" y="137" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">92%</text>
+  </g>
+  <rect x="434" y="40" width="82" height="50" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="475" y="63" font-size="12.5" text-anchor="middle" font-weight="700">sort</text>
+  <text x="475" y="77" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">high to low</text>
+  <line x1="412" y1="65" x2="433" y2="65" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-chain-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.845;0.868;0.958;1" dur="3.55s" begin="0s" fill="freeze"/><animateMotion path="M402 65 L444 65" begin="3s" dur="0.4s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.9;1" dur="4s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="475" y1="90" x2="475" y2="118" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="434" y="118" width="82" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="475" y="137" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">92, 87, 78</text>
+  </g>
+  <rect x="538" y="40" width="82" height="50" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="579" y="63" font-size="12.5" text-anchor="middle" font-weight="700">format</text>
+  <text x="579" y="77" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">as a table</text>
+  <line x1="516" y1="65" x2="537" y2="65" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#shape-chain-head-ink)"/>
+  <circle r="5.5" fill="var(--m-ink, #1a1a1a)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.876;0.894;0.966;1" dur="4.45s" begin="0s" fill="freeze"/><animateMotion path="M506 65 L548 65" begin="3.9s" dur="0.4s" fill="freeze" calcMode="linear"/></circle>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.918;1" dur="4.9s" begin="0s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.23 1 0.32 1"/>
+  <line x1="579" y1="90" x2="579" y2="118" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="538" y="118" width="82" height="30" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="579" y="137" font-size="11.5" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif">a table</text>
+  </g>
+  <line x1="266" y1="90" x2="266" y2="185" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#shape-chain-head-rose)"/>
+  <rect x="206" y="186" width="120" height="44" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)" stroke-dasharray="5 4"/>
+  <text x="266" y="206" font-size="12.5" text-anchor="middle" font-weight="700">stop early</text>
+  <text x="266" y="220" font-size="11" text-anchor="middle" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">or repeat the step</text>
+  <text x="344" y="212" font-size="11" class="m-serif" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" fill="var(--m-ink-soft, #4a4a4a)">Each call reads the result before it.</text>
+</svg>

@@ -199,6 +199,9 @@ def ticks(o):
         f'<label class="tick"><input type="checkbox" data-o="{o["id"]}" data-s="{s}">{t}</label>' for s, t in labels) + "</div>"
 
 
+SEE = {k: '<p class="see"><a href="#architectures">See all seven agent architectures in motion</a></p>' for k in ("1.3", "1.4")}
+
+
 def objective(o):
     code = (ROOT / "recipes" / o["file"]).read_text()
     runs = "subprocess" not in code  # the browser has no processes to start
@@ -208,7 +211,7 @@ def objective(o):
     return f"""<article class="obj" id="o{o['id'].replace('.', '-')}"><header><h2><span>{o['id']}</span>{inline(o['title'])}</h2>{ticks(o)}</header>
 <div class="cols"><div><p class="asks">{inline(o['asks'])}</p><ul class="know">{know}</ul></div>
 <div><div class="rule"><h3>How to decide</h3><p>{inline(o['decide'])}</p></div><div class="rule"><h3>Best practice</h3><p>{inline(o['do'])}</p></div><div class="rule"><h3>Anti-pattern</h3><p>{inline(o['avoid'])}</p></div></div></div>
-{recipe_figure(o)}
+{SEE.get(o["id"], "")}{recipe_figure(o)}
 <details><summary>Code: {o['file']}</summary><div class="body"><p><code>python recipes/{o['file']}</code></p>{note}
 <div class="code tall"><div class="btns">{play}<button type="button" data-copy>Copy</button></div><pre tabindex="0">{colour(code)}</pre></div><h3>What it prints</h3><pre class="printed" tabindex="0">{html.escape(o['output'], quote=False)}</pre></div></details>
 <details><summary>Check yourself</summary><div class="body"><p>{inline(o['q'])}</p><details><summary>Show the answer</summary><div class="body"><p>{inline(o['a'])}</p></div></details></div></details>
@@ -235,6 +238,46 @@ def foundations_section():
         out.append(f'<div class="layer"><h2>{group.partition(chr(10))[0]}</h2>{"".join(rows)}</div>')
     return f"""<section id="foundations"><div class="wrap"><div class="dhead"><h1>Foundations primer</h1><p>{inline(head.strip().split(chr(10) * 2)[1])}</p></div>
 <p class="cap">The red cross marks the trap. Numbers here follow the Foundations guide, not the Professional one. <a href="#mock">Take the 12-question check</a></p>{"".join(out)}</div></section>"""
+
+
+def architectures():
+    head, *blocks = re.split(r"^## ", (ROOT / "content/architectures.md").read_text(), flags=re.M)
+    shapes, quiz = [], []
+    for block in blocks:
+        top, *lines = block.strip().split("\n")
+        if top == "quiz":
+            quiz = [tuple(p.strip() for p in line.split(" | ")) for line in lines]
+            continue
+        a = dict(zip(("id", "name"), top.split(" | ")), what=lines[0])
+        for line in lines[1:]:
+            label, text = re.match(r"\*\*(.+?)\.\*\* (.+)", line).groups()
+            a[label] = text
+        shapes.append(a)
+    return head.strip().split("\n\n")[1], shapes, quiz
+
+
+PATHS = {"code": "Your code", "lead": "The lead model, within your structure", "model": "The model"}
+
+
+def architectures_section():
+    intro, shapes, quiz = architectures()
+    names = {a["id"]: a["name"] for a in shapes}
+    out = []
+    for a in shapes:
+        drawing = (ROOT / f"figures/shape-{a['id']}.svg").read_text()
+        points = "".join(f"<div><h3>{t}</h3><p>{inline(a[t])}</p></div>" for t in ("Use it when", "Choose another when", "How it breaks"))
+        out.append(f'''<article class="shape recipe" id="shape-{a["id"]}-notes"><h2>{a["name"]}</h2><p>{inline(a["what"])}</p>
+<figure class="fig moves"><div class="in">{drawing}</div><figcaption><div><b>Example.</b> {inline(a["Example"])}</div><button type="button" data-replay>Play again</button></figcaption></figure>
+<div class="trio">{points}</div></article>''')
+    rows = "".join(f'<tr><td><a href="#shape-{a["id"]}-notes">{a["name"]}</a></td><td>{PATHS[a["Path"]]}</td><td>{a["Cost"]}</td></tr>' for a in shapes)
+    cases = "".join(f'<details class="more"><summary>{html.escape(q, quote=False)}</summary><div class="body"><p><b><a href="#shape-{key}-notes">{names[key]}.</a></b> {html.escape(why, quote=False)}</p></div></details>' for q, key, why in quiz)
+    toc = "".join(f'<li><a href="#shape-{k}-notes">{n}</a></li>' for k, n in names.items())
+    return f"""<section id="architectures"><div class="wrap"><div class="dhead"><h1>Agent architectures</h1><p>{inline(intro)}</p></div>
+<ol class="toc">{toc}<li><a href="#shape-compare">Side by side</a></li></ol>{"".join(out)}
+<div class="sect" id="shape-compare"><h2>Side by side</h2><div class="scroll"><table class="stack"><thead><tr><th>Architecture</th><th>Who decides the path</th><th>What you pay</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="cap">{inline("The token multiples are Anthropic's own measurements from 2025. [multi] The shapes also combine: a router can send one kind of request to a chain and another to an agent. [agents]")}</p></div>
+<div class="sect"><h2>Which one is it?</h2><p>Name the architecture before you open the answer. Original practice, not exam questions.</p>{cases}
+<p>Next: <a href="#o1-3">1.3, choosing the pattern</a>, <a href="#o1-4">1.4, orchestrators and subagents</a> and <a href="#o1-6">1.6, where the agent runs</a>.</p></div></div></section>"""
 
 
 def patterns_section():
@@ -354,6 +397,7 @@ def plan_section(domains):
 <div class="sect" id="coverage"><h2>Is this all you need?</h2><p style="max-width:72ch">For the syllabus, yes. For passing, no site can promise that. Checked against both exam guides on 18 December 2026.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What the guide asks for</th><th>Here</th><th>Where</th></tr></thead><tbody>
 <tr><td>All 39 Professional objectives</td><td>Covered</td><td><a href="#d1">Domains 1 to 7</a></td></tr>
+<tr><td>Agent architectures, behind objectives 1.3 and 1.4</td><td>Covered, each in motion</td><td><a href="#architectures">Architectures</a></td></tr>
 <tr><td>Foundations scope, treated as known</td><td>Covered, as a primer</td><td><a href="#foundations">Foundations</a></td></tr>
 <tr><td>Practice with diagrams, configs, logs and eval results</td><td>Covered</td><td><a href="#mock">Artifact clinic</a> and 39 recipes</td></tr>
 <tr><td>Anthropic API against Bedrock, Vertex AI and Foundry</td><td>Covered</td><td><a href="#o1-6">1.6</a> and <a href="#o5-5">5.5</a></td></tr>
@@ -382,7 +426,7 @@ def build():
 
     nav = (tabs([("plan", "Overview"), ("week", "7-day plan")])
            + f'<div class="drop"><button type="button" id="domains" aria-expanded="false" aria-controls="sub">Domains</button><div id="sub">{tabs((k, f"{k[1]}. {SHORT[k]}") for k in WEIGHTS)}</div></div>'
-           + tabs([("foundations", "Foundations"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
+           + tabs([("foundations", "Foundations"), ("architectures", "Architectures"), ("patterns", "Patterns"), ("lab", "Lab"), ("mock", "Mock exam"), ("sources", "Sources")]))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P field guide</title>
 <meta name="claude:search" content="Exam prep notes for Claude Certified Architect, Professional (CCAR-P), guide v1.1. Covers all 39 objectives in seven domains with official sources, runnable Python recipes, best practices and anti-patterns, a seven-day plan, timed mock exams, a drill and a progress tracker. Looks like an architect's floor plan in black, white and yellow.">
@@ -394,17 +438,18 @@ def build():
 {week_section(domains)}
 {chr(10).join(domain_section(d) for d in domains)}
 {foundations_section()}
+{architectures_section()}
 {patterns_section()}
 {lab_section(domains)}
 {mock_section(domains)}
 {sources_section()}</main>
-<footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions. Figures use the blueprint, motion and isometric skills from AI Engineering from Scratch (MIT).</p></div></footer>
+<footer><div class="wrap"><p>An independent study guide. Not affiliated with or endorsed by Anthropic, and not a source of exam questions.</p></div></footer>
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>
 <script>
 {(ROOT / "site/app.js").read_text()}</script>
 <script>
 {(ROOT / "site/practice.js").read_text()}</script>
-<script>window.SEARCH = {{name:"the exam guide",tries:["prompt caching","3.8","hooks"],sets:[["Objective",".obj","h2"],["Foundations","#foundations .pair","h3"],["Pattern","#patterns .pair","h3"],["Exam fact","#plan .facts div","dt"],["Study day","#week .day","summary b"],["Help",".sect:not(#mock .sect):not(#lab details *)","h2"],["Source","#sources .src li","a"]]}};
+<script>window.SEARCH = {{name:"the exam guide",tries:["prompt caching","3.8","hooks"],sets:[["Objective",".obj","h2"],["Foundations","#foundations .pair","h3"],["Architecture",".shape","h2"],["Pattern","#patterns .pair","h3"],["Exam fact","#plan .facts div","dt"],["Study day","#week .day","summary b"],["Help",".sect:not(#mock .sect):not(#lab details *)","h2"],["Source","#sources .src li","a"]]}};
 {(ROOT / "shared/search.js").read_text()}</script></body></html>
 """
     reference = {"exam": "CCAR-P", "guide": "1.1", "domains": [{"id": d["id"], "title": plain(d["title"]), "weight": d["weight"]} for d in domains],
