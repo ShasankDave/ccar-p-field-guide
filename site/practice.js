@@ -26,7 +26,7 @@ function start(kind) {
   const core = all.filter(i => !BANK[i].set);
   if (kind === 'diagnostic') pool = DATA.domains.flatMap(d => { const seen = new Set(); return shuffle(core.filter(i => domainOf(BANK[i]) === d.id)).filter(i => !seen.has(BANK[i].o) && seen.add(BANK[i].o)).slice(0, 2); });
   else if (kind === 'full') pool = core;
-  else if (kind === 'found' || kind === 'artifact') pool = all.filter(i => BANK[i].set === kind);
+  else if (['found', 'artifact', 'hard'].includes(kind)) pool = all.filter(i => BANK[i].set === kind);
   else if (kind === 'missed') pool = all.filter(i => of(BANK[i].o, true)?.missed);
   else pool = core.filter(i => domainOf(BANK[i]) === kind);
   if (!pool.length) { $('#mock-note').textContent = 'Nothing is marked missed. Take a quiz first, or pick another set.'; return; }
@@ -48,12 +48,12 @@ function finish() {
   past = past.slice(-20);
   store(PAST, past); store(QUIZ, quiz); save(); drawQuiz(true); scrollTo(0, 0);
 }
-const label = kind => ({ diagnostic: 'Diagnostic', full: 'Full mock', missed: 'Missed questions', found: 'Foundations check', artifact: 'Artifact clinic' })[kind] || `${nameOf(kind)} quiz`;
+const label = kind => ({ diagnostic: 'Diagnostic', full: 'Full mock', missed: 'Missed questions', found: 'Foundations check', artifact: 'Artifact clinic', hard: 'Hard scenarios' })[kind] || `${nameOf(kind)} quiz`;
 
 function drawQuiz(focus) {
   clearInterval(clock);
   $('#mock-start').hidden = !!quiz; $('#mock-run').hidden = !quiz || quiz.done; $('#mock-end').hidden = !quiz?.done;
-  $('#mock-past').replaceChildren(...past.slice().reverse().map(p => el('li', {}, `${p.day}: ${DATA.domains.some(d => d.id === p.kind) || ['diagnostic', 'full', 'missed', 'found', 'artifact'].includes(p.kind) ? label(p.kind) : 'Quiz'}, ${Number(p.right)} of ${Number(p.of)} (${Math.round(p.right / p.of * 100)}%)`)));
+  $('#mock-past').replaceChildren(...past.slice().reverse().map(p => el('li', {}, `${p.day}: ${DATA.domains.some(d => d.id === p.kind) || ['diagnostic', 'full', 'missed', 'found', 'artifact', 'hard'].includes(p.kind) ? label(p.kind) : 'Quiz'}, ${Number(p.right)} of ${Number(p.of)} (${Math.round(p.right / p.of * 100)}%)`)));
   $('#mock-past-box').hidden = !past.length;
   if (!quiz) return;
   if (quiz.done) return drawResult(focus);

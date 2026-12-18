@@ -66,19 +66,19 @@
      "foundations"
     ],
     [
-     50,
+     60,
      "Read the six objectives in Domain 1. Say each decision rule aloud.",
      "d1"
+    ],
+    [
+     35,
+     "Read the seven agent architectures, then name the one in each of the eight cases.",
+     "architectures"
     ],
     [
      45,
      "Run the six recipes. Predict the result before you press Run.",
      "d1"
-    ],
-    [
-     20,
-     "Read the patterns, and run the machine without its controls.",
-     "patterns"
     ],
     [
      20,
@@ -95,7 +95,7 @@
    ],
    "blocks": [
     [
-     65,
+     75,
      "Read the eight objectives in Domain 3.",
      "d3"
     ],
@@ -129,7 +129,7 @@
    ],
    "blocks": [
     [
-     50,
+     60,
      "Read the six objectives in Domain 2.",
      "d2"
     ],
@@ -142,6 +142,11 @@
      10,
      "Move the cache breakpoint. Predict the cost before each click.",
      "d2"
+    ],
+    [
+     20,
+     "Read the patterns, and run the machine without its controls.",
+     "patterns"
     ],
     [
      30,
@@ -168,7 +173,7 @@
    ],
    "blocks": [
     [
-     55,
+     65,
      "Read the seven objectives in Domain 4.",
      "d4"
     ],
@@ -207,7 +212,7 @@
    ],
    "blocks": [
     [
-     50,
+     60,
      "Read the six objectives in Domain 5.",
      "d5"
     ],
@@ -247,7 +252,7 @@
    ],
    "blocks": [
     [
-     45,
+     55,
      "Read the six objectives in Domains 6 and 7.",
      "d6"
     ],
@@ -281,6 +286,11 @@
     [
      30,
      "Answer your missed questions again.",
+     "mock"
+    ],
+    [
+     40,
+     "Take the hard scenarios. Say why each other option loses before you look.",
      "mock"
     ],
     [

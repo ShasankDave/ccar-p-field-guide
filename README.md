@@ -8,7 +8,7 @@ Study notes and hands-on recipes for **Claude Certified Architect, Professional*
 - **Architecture patterns.** Eighteen anti-patterns with their replacements, and an interactive machine.
 - **A Foundations primer.** All 30 Foundations task statements, which the Professional exam assumes.
 - **A 7-day plan.** Timed steps for each day, with a go or no-go before the exam.
-- **Mock exams.** 60 original questions, split by exam weight and timed at the real pace, plus a Foundations check and an artifact clinic.
+- **Mock exams.** 60 original questions, split by exam weight and timed at the real pace, plus a Foundations check, an artifact clinic and 14 hard scenarios.
 - **A lab.** Run and edit recipes in the page, drill, track progress, or use the skill from your terminal.
 
 **Read it online: https://shasankdave.github.io/ccar-p-field-guide/** or open `docs/index.html` in a browser.

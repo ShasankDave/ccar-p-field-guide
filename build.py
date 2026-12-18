@@ -346,7 +346,7 @@ python skills/ccar-p-tracker/scripts/tracker.py missed 4.4</pre></div></div>
 
 def week_section(domains):
     days = json.loads((ROOT / "content/week.json").read_text())
-    links = {"foundations": "Foundations", "mock": "Mock exam", "lab": "Lab", "patterns": "Patterns", "sources": "Sources", "week": "Exam day"}
+    links = {"foundations": "Foundations", "mock": "Mock exam", "lab": "Lab", "architectures": "Architectures", "patterns": "Patterns", "sources": "Sources", "week": "Exam day"}
     out = []
     for n, day in enumerate(days):
         steps = "".join(
@@ -359,7 +359,7 @@ def week_section(domains):
 <div class="rule" style="margin-top:28px"><h3>Is a week enough for you?</h3><p>{inline("This is a review sprint for people who already build with Claude. The guide recommends three or more years in architecture or platform work and at least six months with Claude in production, and it treats the Foundations scope as known. Foundations itself is recommended, not required. If that isn't you yet, take two days for each day here. No plan can promise a pass. [guide]")}</p></div>
 <div class="btns" style="margin:28px 0 10px;align-items:center"><label for="week-start">Start on</label><input type="date" id="week-start" class="field"><button type="button" id="week-today">Start today</button></div><p id="week-line" role="status"></p>
 <div class="days">{"".join(out)}</div>
-<div class="sect" id="exam-day"><h2>Exam day</h2><ul class="know"><li>{inline("Bring a valid, unexpired photo ID from your government. The name must match your registration exactly. [guide]")}</li><li>{inline("Online, clear the desk: no notes, phone, watch, headphones or second screen, and stay in view of the camera. [guide]")}</li><li>{inline("You have 120 minutes for 70 questions, about 1 minute 40 each. Flag the hard ones and come back. [guide]")}</li><li>{inline("Each question says how many answers to select. Count them before you move on. [guide]")}</li><li>{inline("The guide doesn't say whether blanks are penalized. Read the instructions on screen, and leave none unless they tell you to. [guide]")}</li><li>{inline("If you fail, you wait 14 days before a second try and pay again. That is why day 6 has a no-go. [guide]")}</li></ul></div></div></section>"""
+<div class="sect" id="exam-day"><h2>Exam day</h2><ul class="know"><li>{inline("Bring a valid, unexpired photo ID from your government. The name must match your registration exactly. [guide]")}</li><li>{inline("Online, clear the desk: no notes, phone, watch, headphones or second screen, and stay in view of the camera. [guide]")}</li><li>{inline("You have 120 minutes for 70 questions, about 1 minute 40 each. Flag the hard ones and come back. [guide]")}</li><li>{inline("Ten of the 70 questions don't count, and nobody tells you which. If one seems strange, answer it and move on. [guide]")}</li><li>{inline("Need to move the exam? The deadline is 1 hour before an online exam and 48 hours before one at a test center. [guide]")}</li><li>{inline("Each question says how many answers to select. Count them before you move on. [guide]")}</li><li>{inline("The guide doesn't say whether blanks are penalized. Read the instructions on screen, and leave none unless they tell you to. [guide]")}</li><li>{inline("If you fail, you wait 14 days before a second try and pay again. That is why day 6 has a no-go. [guide]")}</li></ul></div></div></section>"""
 
 
 def mock_section(domains):
@@ -370,8 +370,9 @@ def mock_section(domains):
 <div class="choose"><div><h2>Diagnostic</h2><p>14 questions, 24 minutes. Two from each domain, to show where to start.</p><button type="button" class="go" data-mock="diagnostic">Start the diagnostic</button></div>
 <div><h2>Full mock</h2><p>All {count} questions, {round(count * 120 / 70)} minutes. Save it for day 6. If you skip the quizzes below until then, only the 14 diagnostic questions repeat.</p><button type="button" class="go" data-mock="full">Start the full mock</button></div>
 <div><h2>Missed questions</h2><p>Everything from objectives you have marked missed. A right answer clears one miss.</p><button type="button" class="go" data-mock="missed">Review missed questions</button></div></div>
-<div class="choose two"><div><h2>Foundations check</h2><p>12 questions, 21 minutes. Tests the knowledge the Professional exam takes for granted.</p><button type="button" class="go" data-mock="found">Start the check</button></div>
-<div><h2>Artifact clinic</h2><p>10 questions, 17 minutes. Find the fault in a log, a config, a decision record or an eval result, as the guide advises you to practise.</p><button type="button" class="go" data-mock="artifact">Start the clinic</button></div></div>
+<div class="choose more"><div><h2>Foundations check</h2><p>12 questions, 21 minutes. Tests the knowledge the Professional exam takes for granted.</p><button type="button" class="go" data-mock="found">Start the check</button></div>
+<div><h2>Artifact clinic</h2><p>10 questions, 17 minutes. Find the fault in a log, a config, a decision record or an eval result, as the guide advises you to practise.</p><button type="button" class="go" data-mock="artifact">Start the clinic</button></div>
+<div><h2>Hard scenarios</h2><p>14 questions, 24 minutes. Longer cases in which every option sounds reasonable. Closest to the judgment that the exam asks for.</p><button type="button" class="go" data-mock="hard">Start the hard set</button></div></div>
 <div class="sect"><h2>One domain</h2><div class="btns">{quizzes}</div><p>For after the full mock. These come from the same questions, so taking them first would inflate your mock score.</p><p id="mock-note" role="status"></p></div>
 <div class="sect" id="mock-past-box" hidden><h2>Your results</h2><ul class="know" id="mock-past"></ul></div>
 <p class="cap">Written for this guide from the official sources. They are not exam questions. Scores are plain percentages, and the real exam uses a scaled score.</p></div>
@@ -412,6 +413,7 @@ def plan_section(domains):
 <tr><td>Agent architectures, behind objectives 1.3 and 1.4</td><td>Covered, each in motion</td><td><a href="#architectures">Architectures</a></td></tr>
 <tr><td>Foundations scope, treated as known</td><td>Covered, as a primer</td><td><a href="#foundations">Foundations</a></td></tr>
 <tr><td>Practice with diagrams, configs, logs and eval results</td><td>Covered</td><td><a href="#mock">Artifact clinic</a> and 39 recipes</td></tr>
+<tr><td>Scenario judgment, where several options sound right</td><td>Covered, with original questions</td><td><a href="#mock">Full mock</a> and the hard scenarios</td></tr>
 <tr><td>Anthropic API against Bedrock, Vertex AI and Foundry</td><td>Covered</td><td><a href="#o1-6">1.6</a> and <a href="#o5-5">5.5</a></td></tr>
 <tr><td>The guide's own sample questions</td><td>Not copied</td><td><a href="{html.escape(SOURCES["guide"][1])}">Section 7 of the guide</a>, on day 7</td></tr>
 <tr><td>Prices, limits and betas on the day you sit</td><td>May have changed</td><td><a href="#sources">Linked sources</a></td></tr>

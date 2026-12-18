@@ -55,5 +55,7 @@
   "cmamemory": ["Managed Agents: memory stores", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/managed-agents-memory.md", "anthropics/skills. Versions, audit trail and redaction."],
   "workflows": ["Cookbook: basic workflows", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/basic_workflows.ipynb", "anthropics/claude-cookbooks. Chaining, routing and parallel calls."],
   "orchestrators": ["Cookbook: orchestrator and workers", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/orchestrator_workers.ipynb", "anthropics/claude-cookbooks. Subtasks decided at run time."],
-  "evaluators": ["Cookbook: evaluator and optimizer", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/evaluator_optimizer.ipynb", "anthropics/claude-cookbooks. A generate and judge loop."]
+  "evaluators": ["Cookbook: evaluator and optimizer", "https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/evaluator_optimizer.ipynb", "anthropics/claude-cookbooks. A generate and judge loop."],
+  "harness": ["Harness audit", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md", "anthropics/skills. Finding code that was written for older models."],
+  "cli": ["Anthropic CLI: authentication", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/anthropic-cli.md", "anthropics/skills. Credentials for people and for automated jobs."]
 }
